@@ -2,7 +2,7 @@
 set -euo pipefail
 
 cat << 'EOF'
-SuperVibe Skill - External Skills, Tools & MCP Installer Guide
+Q-Yay - External Skills, Tools & MCP Installer Guide
 ===============================================================
 Pasang hanya yang dibutuhkan (prinsip anti-bloat: maksimal 1 per kategori).
 Selalu baca SKILL.md dan LICENSE repositori sumber sebelum memasang.

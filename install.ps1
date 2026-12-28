@@ -1,11 +1,11 @@
 <#
 .SYNOPSIS
-    Installer lintas AI coding agent untuk SuperVibe Skill di Windows PowerShell.
+    Installer lintas AI coding agent untuk Q-Yay di Windows PowerShell.
     Menggunakan Directory Junction (tidak memerlukan hak Administrator).
 
 .EXAMPLE
     .\install.ps1
-    .\install.ps1 supervibe-router lean-engineering-workflow vibe-coding-security-guard
+    .\install.ps1 q-yay-router lean-engineering-workflow vibe-coding-security-guard
     .\install.ps1 -WithVendor
     .\install.ps1 -Copy
 #>
@@ -113,5 +113,5 @@ else {
 }
 
 Write-Host ""
-Write-Host "Selesai. SuperVibe Skill siap digunakan!" -ForegroundColor Cyan
-Write-Host 'Coba ketik ke agent kamu: "Pakai supervibe-router untuk bikin fitur X"'
+Write-Host "Selesai. Q-Yay siap digunakan!" -ForegroundColor Cyan
+Write-Host 'Coba ketik ke agent kamu: "Pakai q-yay-router untuk bikin fitur X"'

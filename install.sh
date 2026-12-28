@@ -29,7 +29,7 @@ Opsi:
 
 Contoh:
   ./install.sh
-  ./install.sh supervibe-router lean-engineering-workflow vibe-coding-security-guard
+  ./install.sh q-yay-router lean-engineering-workflow vibe-coding-security-guard
   ./install.sh --with-vendor
 EOF
 }
@@ -84,5 +84,5 @@ else
 fi
 
 echo ""
-echo "Selesai. SuperVibe Skill siap digunakan!"
-echo 'Coba ketik ke agent kamu: "Pakai supervibe-router untuk bikin fitur X"'
+echo "Selesai. Q-Yay siap digunakan!"
+echo 'Coba ketik ke agent kamu: "Pakai q-yay-router untuk bikin fitur X"'

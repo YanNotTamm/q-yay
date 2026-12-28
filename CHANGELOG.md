@@ -1,6 +1,11 @@
-# Changelog - SuperVibe Skill
+# Changelog - Q-Yay
 
-Seluruh pembaruan signifikan pada paket **SuperVibe Skill** dicatat di sini.
+Seluruh pembaruan signifikan pada paket **Q-Yay** dicatat di sini.
+
+## v1.2.0 (2026-12-28) - Rebrand to Q-Yay & English Skills
+
+- **Rebranding ke Q-Yay**: Mengganti identitas dari *SuperVibe Skill* menjadi **Q-Yay**, merename router menjadi `skills/q-yay-router/SKILL.md` (`q-yay-router`), aset logo menjadi `assets/q-yay-logo.png`, serta memperbarui dokumentasi, lisensi, dan skrip installer ke `YanNotTamm/q-yay`.
+- **English Core Skills**: Menerjemahkan seluruh **21 `SKILL.md`** ke bahasa Inggris teknis yang ringkas & hemat token (~12.9% lebih ringan) agar lebih cepat dipahami AI coding agent.
 
 ## v1.1.0 (2026-12-28) - Router, Bilingual Docs, Cross-Platform Installers & Submodules
 

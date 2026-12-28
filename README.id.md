@@ -1,8 +1,8 @@
 
 
-# SuperVibe Skill
+# Q-Yay
 <p align="center">
-  <img src="assets/supervibe-logo.png" alt="SuperVibe Skill Logo" width="240" />
+  <img src="assets/q-yay-logo.png" alt="Q-Yay Logo" width="240" />
 </p>
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/English-Read_EN-1E293B?style=for-the-badge" alt="Read in English" /></a>
@@ -18,12 +18,12 @@
 ### Opsi 1 (Tercepat): 1 Perintah Lintas OS via `npx skills`
 
 ```bash
-# Direkomendasikan: install semua skill (supervibe-router + 20 core skills pendamping)
-npx skills add YanNotTamm/supervibe-skill
+# Direkomendasikan: install semua skill (q-yay-router + 20 core skills pendamping)
+npx skills add YanNotTamm/q-yay
 
-# Atau install core skill mandiri (catatan: supervibe-router membutuhkan core skills di sebelahnya)
-npx skills add YanNotTamm/supervibe-skill --skill lean-engineering-workflow
-npx skills add YanNotTamm/supervibe-skill --skill vibe-coding-security-guard
+# Atau install core skill mandiri (catatan: q-yay-router membutuhkan core skills di sebelahnya)
+npx skills add YanNotTamm/q-yay --skill lean-engineering-workflow
+npx skills add YanNotTamm/q-yay --skill vibe-coding-security-guard
 ```
 
 ### Opsi 2: Clone Repo & Link Otomatis ke Semua AI Coding Agent
@@ -33,12 +33,12 @@ Skrip installer otomatis menautkan skill dari `skills/` ke direktori skill stand
 **macOS / Linux / Git Bash (`install.sh`):**
 
 ```bash
-git clone https://github.com/YanNotTamm/supervibe-skill.git
-cd supervibe-skill
+git clone https://github.com/YanNotTamm/q-yay.git
+cd q-yay
 ./install.sh
 
 # Opsional: pasang skill tertentu saja (disarankan agar konteks tetap ringan)
-./install.sh supervibe-router lean-engineering-workflow vibe-coding-security-guard
+./install.sh q-yay-router lean-engineering-workflow vibe-coding-security-guard
 
 # Opsional: sekalian unduh 20 repo upstream di vendor-skills/ (shallow submodule)
 ./install.sh --with-vendor
@@ -47,19 +47,19 @@ cd supervibe-skill
 **Windows PowerShell (`install.ps1`, tanpa perlu Run as Administrator):**
 
 ```powershell
-git clone https://github.com/YanNotTamm/supervibe-skill.git
-cd supervibe-skill
+git clone https://github.com/YanNotTamm/q-yay.git
+cd q-yay
 .\install.ps1
 
 # Opsional: pasang skill tertentu saja atau sertakan vendor-skills/
-.\install.ps1 supervibe-router lean-engineering-workflow
+.\install.ps1 q-yay-router lean-engineering-workflow
 .\install.ps1 -WithVendor
 
 # Jika diblokir oleh ExecutionPolicy bawaan Windows:
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-> **Catatan tentang `vendor-skills/`:** Untuk menghormati lisensi, atribusi, dan riwayat commit pembuat asli sekaligus menjaga ukuran repositori tetap ringan (`< 1 MB`), 20 repositori upstream di dalam `vendor-skills/` ditautkan sebagai **Git Submodule** (`.gitmodules`). Clone awal hanya mengunduh inti **SuperVibe Skill**; gunakan `--with-vendor` / `-WithVendor` hanya bila kamu membutuhkan skrip, dataset, atau aset lengkap dari repositori upstream.
+> **Catatan tentang `vendor-skills/`:** Untuk menghormati lisensi, atribusi, dan riwayat commit pembuat asli sekaligus menjaga ukuran repositori tetap ringan (`< 1 MB`), 20 repositori upstream di dalam `vendor-skills/` ditautkan sebagai **Git Submodule** (`.gitmodules`). Clone awal hanya mengunduh inti **Q-Yay**; gunakan `--with-vendor` / `-WithVendor` hanya bila kamu membutuhkan skrip, dataset, atau aset lengkap dari repositori upstream.
 
 ### Opsi 3: Tool, Skill & MCP Eksternal (Opsional)
 
@@ -72,26 +72,26 @@ chmod +x install-external.sh
 
 ---
 
-## Cara Pakai Cepat dengan `supervibe-router`
+## Cara Pakai Cepat dengan `q-yay-router`
 
-Dengan [`skills/supervibe-router/SKILL.md`](skills/supervibe-router/SKILL.md), di proyek mana pun kamu cukup bilang ke AI coding agent:
+Dengan [`skills/q-yay-router/SKILL.md`](skills/q-yay-router/SKILL.md), di proyek mana pun kamu cukup bilang ke AI coding agent:
 
-> **"Pakai supervibe-router untuk bikin fitur X"**
+> **"Pakai q-yay-router untuk bikin fitur X"**
 
 Agent akan otomatis mengenali tahap pengembangan lalu membuka hanya **1–3 direktori skill (`skills/`) & aset upstream (`vendor-skills/`) yang paling tepat**, sehingga konteks tetap ringan dan fokus.
 
 Contoh prompt singkat:
-- *"Pakai supervibe-router untuk merancang fitur checkout & pembayaran yang aman."*
-- *"Pakai supervibe-router untuk polish UI dashboard SaaS dan rapikan halaman login OTP."*
-- *"Pakai supervibe-router untuk audit keamanan dan testing browser sebelum deploy."*
+- *"Pakai q-yay-router untuk merancang fitur checkout & pembayaran yang aman."*
+- *"Pakai q-yay-router untuk polish UI dashboard SaaS dan rapikan halaman login OTP."*
+- *"Pakai q-yay-router untuk audit keamanan dan testing browser sebelum deploy."*
 
 ---
 
-## Katalog 21 Skill dalam SuperVibe Skill (1 Router + 20 Core Skills)
+## Katalog 21 Skill dalam Q-Yay (1 Router + 20 Core Skills)
 
 | No | Nama Skill | Kategori | Fokus Utama |
 | :--- | :--- | :--- | :--- |
-| 00 | `supervibe-router` | Orchestrator / Router | Master orchestrator & peta direktori (13 tahap dev) untuk otomatis membuka 1–3 skill di `skills/` dan aset di `vendor-skills/` yang paling relevan |
+| 00 | `q-yay-router` | Orchestrator / Router | Master orchestrator & peta direktori (13 tahap dev) untuk otomatis membuka 1–3 skill di `skills/` dan aset di `vendor-skills/` yang paling relevan |
 | 01 | `mobile-app-feel-ui` | Frontend / Mobile UI | 12 pola aplikasi mobile (Bottom Sheet, Bottom Nav, Scroll Snap, Swipe, Pull to Refresh, Skeleton, FAB, Sticky Header, Toast, Stepper, Speed Dial, Hub & Spoke) + safe-area & `100dvh` |
 | 02 | `premium-web-effects` | Frontend / Polish & Animasi | 16 efek micro-interaction, taktil (*Hold to Confirm*, *Before-After Slider*, *Drag to Reorder*), *Scroll Pinning*, *Parallax*, *Horizontal Scroll*, plus Vanta.js, Rough Notation & Lottie |
 | 03 | `ux-handoff-checklist` | UX / Usability & Audit | 4 UX Laws (Jakob, Fitts, Proximity, Miller), borderless separation, 3-pilar error handler manusiawi, 3 langkah polish UI buatan AI, & 5 aturan layar Settings |
@@ -118,9 +118,9 @@ Contoh prompt singkat:
 ## Struktur Direktori
 
 ```text
-supervibe-skill/
+q-yay/
 ├── assets/
-│   └── supervibe-logo.png
+│   └── q-yay-logo.png
 ├── README.md                         # Dokumentasi utama (English)
 ├── README.id.md                      # Dokumentasi Bahasa Indonesia
 ├── CHANGELOG.md
@@ -130,7 +130,7 @@ supervibe-skill/
 ├── install.ps1                       # Installer Windows PowerShell (tanpa Admin)
 ├── install-external.sh
 ├── skills/
-│   ├── supervibe-router/             # Master Orchestrator & peta direktori skill
+│   ├── q-yay-router/                 # Master Orchestrator & peta direktori skill
 │   │   └── SKILL.md
 │   ├── mobile-app-feel-ui/
 │   │   ├── SKILL.md
@@ -191,7 +191,7 @@ supervibe-skill/
 
 ## Kredit Upstream & Atribusi
 
-**SuperVibe Skill** dibangun di atas, mengintegrasikan praktik terbaik, dan berinteroperasi dengan berbagai proyek open-source, MCP server, library, framework, serta standar teknis dari komunitas. Seluruh hak cipta dan lisensi masing-masing proyek tetap berada pada pembuat aslinya.
+**Q-Yay** dibangun di atas, mengintegrasikan praktik terbaik, dan berinteroperasi dengan berbagai proyek open-source, MCP server, library, framework, serta standar teknis dari komunitas. Seluruh hak cipta dan lisensi masing-masing proyek tetap berada pada pembuat aslinya.
 
 ### 1. External Agent Skills, Plugins & MCP Servers (22 Proyek Upstream)
 
@@ -414,4 +414,4 @@ supervibe-skill/
 
 ## Lisensi
 
-Seluruh berkas `SKILL.md`, skrip instalasi, dan dokumentasi asli di dalam **SuperVibe Skill** dirilis di bawah lisensi **MIT** (lihat berkas `LICENSE`). Seluruh tool, skill, MCP server, dan library eksternal yang dirujuk tetap tunduk pada lisensi masing-masing proyek aslinya.
+Seluruh berkas `SKILL.md`, skrip instalasi, dan dokumentasi asli di dalam **Q-Yay** dirilis di bawah lisensi **MIT** (lihat berkas `LICENSE`). Seluruh tool, skill, MCP server, dan library eksternal yang dirujuk tetap tunduk pada lisensi masing-masing proyek aslinya.

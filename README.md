@@ -1,8 +1,8 @@
 
 
-# SuperVibe Skill
+# Q-Yay
 <p align="center">
-  <img src="assets/supervibe-logo.png" alt="SuperVibe Skill Logo" width="240" />
+  <img src="assets/q-yay-logo.png" alt="Q-Yay Logo" width="240" />
 </p>
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/English-Active-0EA5E9?style=for-the-badge" alt="English (Active)" /></a>
@@ -18,12 +18,12 @@
 ### Option 1 (Fastest): 1-Command Cross-OS Install via `npx skills`
 
 ```bash
-# Recommended: install all skills (supervibe-router + 20 sibling core skills)
-npx skills add YanNotTamm/supervibe-skill
+# Recommended: install all skills (q-yay-router + 20 sibling core skills)
+npx skills add YanNotTamm/q-yay
 
-# Or install standalone core skills only (note: supervibe-router needs sibling core skills to route to)
-npx skills add YanNotTamm/supervibe-skill --skill lean-engineering-workflow
-npx skills add YanNotTamm/supervibe-skill --skill vibe-coding-security-guard
+# Or install standalone core skills only (note: q-yay-router needs sibling core skills to route to)
+npx skills add YanNotTamm/q-yay --skill lean-engineering-workflow
+npx skills add YanNotTamm/q-yay --skill vibe-coding-security-guard
 ```
 
 ### Option 2: Clone Repo & Auto-Link to All AI Coding Agents
@@ -33,12 +33,12 @@ The installer scripts automatically link skills from `skills/` into the standard
 **macOS / Linux / Git Bash (`install.sh`):**
 
 ```bash
-git clone https://github.com/YanNotTamm/supervibe-skill.git
-cd supervibe-skill
+git clone https://github.com/YanNotTamm/q-yay.git
+cd q-yay
 ./install.sh
 
 # Optional: install specific skills only (recommended to keep context lean)
-./install.sh supervibe-router lean-engineering-workflow vibe-coding-security-guard
+./install.sh q-yay-router lean-engineering-workflow vibe-coding-security-guard
 
 # Optional: also fetch the 20 upstream repos in vendor-skills/ (shallow submodules)
 ./install.sh --with-vendor
@@ -47,19 +47,19 @@ cd supervibe-skill
 **Windows PowerShell (`install.ps1`, no Run as Administrator required):**
 
 ```powershell
-git clone https://github.com/YanNotTamm/supervibe-skill.git
-cd supervibe-skill
+git clone https://github.com/YanNotTamm/q-yay.git
+cd q-yay
 .\install.ps1
 
 # Optional: install specific skills only or include vendor-skills/
-.\install.ps1 supervibe-router lean-engineering-workflow
+.\install.ps1 q-yay-router lean-engineering-workflow
 .\install.ps1 -WithVendor
 
 # If blocked by PowerShell ExecutionPolicy:
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-> **About `vendor-skills/`:** To respect upstream licenses, attribution, and commit history while keeping this repository lightweight (`< 1 MB`), the 20 upstream repositories inside `vendor-skills/` are registered as **Git Submodules** (`.gitmodules`). Initial clones only download the **SuperVibe Skill** core; pass `--with-vendor` / `-WithVendor` only when you need full scripts, datasets, or assets from the upstream repositories.
+> **About `vendor-skills/`:** To respect upstream licenses, attribution, and commit history while keeping this repository lightweight (`< 1 MB`), the 20 upstream repositories inside `vendor-skills/` are registered as **Git Submodules** (`.gitmodules`). Initial clones only download the **Q-Yay** core; pass `--with-vendor` / `-WithVendor` only when you need full scripts, datasets, or assets from the upstream repositories.
 
 ### Option 3: External Tools, Skills & MCPs (Optional)
 
@@ -72,26 +72,26 @@ chmod +x install-external.sh
 
 ---
 
-## Quick Start with `supervibe-router`
+## Quick Start with `q-yay-router`
 
-With [`skills/supervibe-router/SKILL.md`](skills/supervibe-router/SKILL.md), in any project you only need to tell your AI coding agent:
+With [`skills/q-yay-router/SKILL.md`](skills/q-yay-router/SKILL.md), in any project you only need to tell your AI coding agent:
 
-> **"Use supervibe-router to build feature X"**
+> **"Use q-yay-router to build feature X"**
 
 The agent automatically identifies the development stage and opens only the **1–3 most relevant skill directories (`skills/`) & upstream assets (`vendor-skills/`)**, keeping context lean and focused.
 
 Quick example prompts:
-- *"Use supervibe-router to design a secure checkout & payment flow."*
-- *"Use supervibe-router to polish our SaaS dashboard UI and refine the OTP login screen."*
-- *"Use supervibe-router to run a pre-deploy security audit and browser testing."*
+- *"Use q-yay-router to design a secure checkout & payment flow."*
+- *"Use q-yay-router to polish our SaaS dashboard UI and refine the OTP login screen."*
+- *"Use q-yay-router to run a pre-deploy security audit and browser testing."*
 
 ---
 
-## Catalog of 21 Skills in SuperVibe Skill (1 Router + 20 Core Skills)
+## Catalog of 21 Skills in Q-Yay (1 Router + 20 Core Skills)
 
 | No | Skill Name | Category | Primary Focus |
 | :--- | :--- | :--- | :--- |
-| 00 | `supervibe-router` | Orchestrator / Router | Master orchestrator & directory map (13 dev stages) that automatically opens the 1–3 most relevant skills in `skills/` and assets in `vendor-skills/` |
+| 00 | `q-yay-router` | Orchestrator / Router | Master orchestrator & directory map (13 dev stages) that automatically opens the 1–3 most relevant skills in `skills/` and assets in `vendor-skills/` |
 | 01 | `mobile-app-feel-ui` | Frontend / Mobile UI | 12 mobile app patterns (Bottom Sheet, Bottom Nav, Scroll Snap, Swipe, Pull to Refresh, Skeleton, FAB, Sticky Header, Toast, Stepper, Speed Dial, Hub & Spoke) + safe-area & `100dvh` |
 | 02 | `premium-web-effects` | Frontend / Polish & Motion | 16 micro-interaction & tactile effects (*Hold to Confirm*, *Before-After Slider*, *Drag to Reorder*), *Scroll Pinning*, *Parallax*, *Horizontal Scroll*, plus Vanta.js, Rough Notation & Lottie |
 | 03 | `ux-handoff-checklist` | UX / Usability & Audit | 4 UX Laws (Jakob, Fitts, Proximity, Miller), borderless separation, 3-pillar human-friendly error handler, 3-step AI-generated UI polish, & 5 Settings screen rules |
@@ -118,9 +118,9 @@ Quick example prompts:
 ## Directory Structure
 
 ```text
-supervibe-skill/
+q-yay/
 ├── assets/
-│   └── supervibe-logo.png
+│   └── q-yay-logo.png
 ├── README.md                         # Primary documentation (English)
 ├── README.id.md                      # Bahasa Indonesia documentation
 ├── CHANGELOG.md
@@ -130,7 +130,7 @@ supervibe-skill/
 ├── install.ps1                       # Windows PowerShell installer (no Admin required)
 ├── install-external.sh
 ├── skills/
-│   ├── supervibe-router/             # Master Orchestrator & skill directory map
+│   ├── q-yay-router/                 # Master Orchestrator & skill directory map
 │   │   └── SKILL.md
 │   ├── mobile-app-feel-ui/
 │   │   ├── SKILL.md
@@ -191,7 +191,7 @@ supervibe-skill/
 
 ## Upstream Credits & Attribution
 
-**SuperVibe Skill** builds upon, integrates best practices from, and interoperates with open-source projects, MCP servers, libraries, frameworks, and technical standards from the community. All copyrights and licenses remain with their original authors.
+**Q-Yay** builds upon, integrates best practices from, and interoperates with open-source projects, MCP servers, libraries, frameworks, and technical standards from the community. All copyrights and licenses remain with their original authors.
 
 ### 1. External Agent Skills, Plugins & MCP Servers (22 Upstream Projects)
 
@@ -414,4 +414,4 @@ supervibe-skill/
 
 ## License
 
-All original `SKILL.md` files, installer scripts, and documentation inside **SuperVibe Skill** are released under the **MIT** license (see `LICENSE`). All referenced external tools, skills, MCP servers, and libraries remain subject to their respective original licenses.
+All original `SKILL.md` files, installer scripts, and documentation inside **Q-Yay** are released under the **MIT** license (see `LICENSE`). All referenced external tools, skills, MCP servers, and libraries remain subject to their respective original licenses.

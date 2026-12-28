@@ -1,18 +1,18 @@
 ---
-name: supervibe-router
-description: Master orchestrator and directory map for the SuperVibe Skill pack. Use at the start of any software development, UI/UX design, backend, 3D, security audit, or debugging task, or whenever the user mentions SuperVibe, asks which skill/tool to use, or builds a full-stack app from scratch.
+name: q-yay-router
+description: Master orchestrator and directory map for Q-Yay. Use at the start of any software development, UI/UX design, backend, 3D, security audit, or debugging task, or whenever the user mentions Q-Yay, asks which skill/tool to use, or builds a full-stack app from scratch.
 ---
 
-# SuperVibe Skill Router (Master Orchestrator)
+# Q-Yay Router (Master Orchestrator)
 
-Central routing map for selecting and loading only the 1-3 most relevant skills from `skills/` (Core SuperVibe) or `vendor-skills/` (full upstream repositories with `scripts/`, `references/`, `data/`, and `assets/`) based on the active development stage.
+Central routing map for selecting and loading only the 1-3 most relevant skills from `skills/` (Core Q-Yay) or `vendor-skills/` (full upstream repositories with `scripts/`, `references/`, `data/`, and `assets/`) based on the active development stage.
 
 ## Mandatory Routing Rules
 
 1. **Never load all skills at once**: Pick at most 1-3 skills matching the active task to keep context lean.
 2. **Prefer `skills/` (Core) for fast guidance**: Open `vendor-skills/` only when you need full upstream scripts, templates, datasets, hooks, or deep reference docs.
 3. **Verify paths before reading**: Always read the target `SKILL.md` (and any relevant `references/` or `scripts/`) before writing code.
-4. **Cross-install path resolution**: When invoked from another project (via `npx skills`, `./install.sh`, or `.\install.ps1`), resolve core skills as sibling directories relative to `supervibe-router/SKILL.md` (`../<skill-name>/SKILL.md`), and resolve `vendor-skills/` relative to the repo root (`../../vendor-skills/...`) only if present locally. If `vendor-skills/` is not cloned (`--with-vendor` / `-WithVendor` was not run), fall back directly to the matching core skill (`../<skill-name>/SKILL.md`) without failing.
+4. **Cross-install path resolution**: When invoked from another project (via `npx skills`, `./install.sh`, or `.\install.ps1`), resolve core skills as sibling directories relative to `q-yay-router/SKILL.md` (`../<skill-name>/SKILL.md`), and resolve `vendor-skills/` relative to the repo root (`../../vendor-skills/...`) only if present locally. If `vendor-skills/` is not cloned (`--with-vendor` / `-WithVendor` was not run), fall back directly to the matching core skill (`../<skill-name>/SKILL.md`) without failing.
 
 ## Directory Map by Development Stage
 
