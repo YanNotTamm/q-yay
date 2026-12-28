@@ -1,9 +1,9 @@
+
+
+# SuperVibe Skill
 <p align="center">
   <img src="assets/supervibe-logo.png" alt="SuperVibe Skill Logo" width="240" />
 </p>
-
-# SuperVibe Skill
-
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/English-Read_EN-1E293B?style=for-the-badge" alt="Read in English" /></a>
   <a href="README.id.md"><img src="https://img.shields.io/badge/Bahasa_Indonesia-Aktif-F59E0B?style=for-the-badge" alt="Bahasa Indonesia (Aktif)" /></a>
