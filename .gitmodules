@@ -1,0 +1,60 @@
+[submodule "vendor-skills/agent-browser"]
+	path = vendor-skills/agent-browser
+	url = https://github.com/vercel-labs/agent-browser.git
+[submodule "vendor-skills/antialgorithm"]
+	path = vendor-skills/antialgorithm
+	url = https://github.com/mankidev/antialgorithm.git
+[submodule "vendor-skills/anti-slop"]
+	path = vendor-skills/anti-slop
+	url = https://github.com/miqdadbadjuber/anti-slop.git
+[submodule "vendor-skills/better-auth"]
+	path = vendor-skills/better-auth
+	url = https://github.com/better-auth/skills.git
+[submodule "vendor-skills/caveman"]
+	path = vendor-skills/caveman
+	url = https://github.com/JuliusBrussee/caveman.git
+[submodule "vendor-skills/claude-mem"]
+	path = vendor-skills/claude-mem
+	url = https://github.com/thedotmack/claude-mem.git
+[submodule "vendor-skills/claude-shorts-skills"]
+	path = vendor-skills/claude-shorts-skills
+	url = https://github.com/fahniazz/claude-shorts-skills.git
+[submodule "vendor-skills/codegraph"]
+	path = vendor-skills/codegraph
+	url = https://github.com/colbymchenry/codegraph.git
+[submodule "vendor-skills/cursor-plugins"]
+	path = vendor-skills/cursor-plugins
+	url = https://github.com/cursor/plugins.git
+[submodule "vendor-skills/humanizer"]
+	path = vendor-skills/humanizer
+	url = https://github.com/blader/humanizer.git
+[submodule "vendor-skills/mattpocock"]
+	path = vendor-skills/mattpocock
+	url = https://github.com/mattpocock/skills.git
+[submodule "vendor-skills/playwright-skill"]
+	path = vendor-skills/playwright-skill
+	url = https://github.com/lackeyjb/playwright-skill.git
+[submodule "vendor-skills/ponytail"]
+	path = vendor-skills/ponytail
+	url = https://github.com/DietrichGebert/ponytail.git
+[submodule "vendor-skills/scrolltide-ai-studio"]
+	path = vendor-skills/scrolltide-ai-studio
+	url = https://github.com/scrolltide/ai-studio-skill.git
+[submodule "vendor-skills/sculta"]
+	path = vendor-skills/sculta
+	url = https://github.com/wrong-nebula/sculta.git
+[submodule "vendor-skills/sprite-stacking"]
+	path = vendor-skills/sprite-stacking
+	url = https://github.com/loktar00/sprite-stacking.git
+[submodule "vendor-skills/superpowers"]
+	path = vendor-skills/superpowers
+	url = https://github.com/obra/superpowers.git
+[submodule "vendor-skills/ui-ux-pro-max"]
+	path = vendor-skills/ui-ux-pro-max
+	url = https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git
+[submodule "vendor-skills/vibesec"]
+	path = vendor-skills/vibesec
+	url = https://github.com/BehiSecc/VibeSec-Skill.git
+[submodule "vendor-skills/visualize"]
+	path = vendor-skills/visualize
+	url = https://github.com/Aaryan1524/Visualize.git

@@ -1,0 +1,14 @@
+# Changelog - SuperVibe Skill
+
+Seluruh pembaruan signifikan pada paket **SuperVibe Skill** dicatat di sini.
+
+## v1.0.0 (2026-12-28) - Initial Packaged Release (Blueprint v0.30.0)
+
+Rilis kemasan perdana **SuperVibe Skill** sebagai repositori All-in-One lintas AI coding agent dengan **20 skill terkurasi**, **2 file referensi pendamping**, skrip instalasi lintas agent (`install.sh`), panduan instalasi tool eksternal (`install-external.sh`), dan atribusi lengkap untuk seluruh tool, skill, MCP, library, serta standar teknis eksternal.
+
+### Ringkasan Cakupan Modul
+
+- **Frontend, Mobile & UI/UX Design (11 Skill)**: `mobile-app-feel-ui` (12 pola mobile inti), `premium-web-effects` (16 efek interaksi + 3 library visual), `ux-handoff-checklist` (4 UX laws, borderless hierarchy, error handler, AI-UI polish, settings screen), `ui-pagination-patterns` (8 gaya UI + performa cursor/sargable backend), `draggable-dashboard-grid`, `visual-layout-escape-hatch`, `interactive-login-auth-ui` (5 preset auth/OTP), `ui-selection-controls`, `responsive-layout-foundations`, `desktop-navigation-patterns` (7 pola desktop + 8 gaya sidebar), `ui-color-and-spacing` (4 level warna, 8pt spacing, concentric corner radius, softer shadows, format angka/uang `tabular-nums`, ikon seragam), `perceived-performance-ux` (5 pola speed feel + 16 loader berbasis kode), dan `saas-webapp-ui-patterns` (Modal vs Side Drawer, Bulk Actions, Inline Edit, Kanban, Data Table, Tooltip).
+- **3D & Creative Engineering (1 Skill)**: `procedural-3d-sculta-workflow` (pipeline headless 4 modul pure-Rust `wrong.systems` + routing Three.js vs Blender/Mixamo).
+- **Backend, Caching & Transaction Safety (2 Skill)**: `redis-cache-aside-architecture` dan `idempotent-transactions-prg` (Idempotency Key + PRG `303 See Other`).
+- **Engineering Discipline, Architecture, Security & Dev Tools (4 Skill)**: `lean-engineering-workflow` (7 pilar disiplin, Guard Clauses, S.O.L.I.D., anti-Fat Controller, `antislop` + `DESIGN.md`, 19 referensi eksternal), `codegraph-local-indexing` (SQLite codebase graph MCP lintas agent), `vibe-coding-security-guard` (11 pilar AppSec, OWASP A04:2025, mitigasi serangan web kritis, OpenHack, 4 pagar anti-prompt-injection), dan `vibe-coding-framework-selector`.

@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cat << 'EOF'
+SuperVibe Skill - External Skills, Tools & MCP Installer Guide
+===============================================================
+Pasang hanya yang dibutuhkan (prinsip anti-bloat: maksimal 1 per kategori).
+Selalu baca SKILL.md dan LICENSE repositori sumber sebelum memasang.
+
+1. Engineering & Agent Workflow Skills:
+   npx skills add obra/superpowers
+   npx skills add mattpocock/skills
+   npx skills add DietrichGebert/ponytail
+   npx skills add JuliusBrussee/caveman
+   npx skills add blader/humanizer
+   npx skills add mankidev/antialgorithm
+   npx antislop-ai
+
+2. UI/UX, Scroll & Visual Skills:
+   npx skills add nextlevelbuilder/ui-ux-pro-max-skill
+   git clone https://github.com/scrolltide/ai-studio-skill.git
+   git clone https://github.com/Aaryan1524/Visualize.git ~/.claude/skills/visualize
+   git clone https://github.com/loktar00/sprite-stacking.git
+
+3. 3D Pipeline & Video Shorts:
+   npx skills add wrong-nebula/sculta
+   npx -p sculta-3d sculta-mcp
+   git clone https://github.com/fahniazz/claude-shorts-skills.git
+
+4. Codebase Indexing, Browser QA & Security Tools:
+   npx @colbymchenry/codegraph install
+   npx skills add BehiSecc/VibeSec-Skill
+   npx skills add lackeyjb/playwright-skill
+   npx @playwright/mcp@latest
+   git clone https://github.com/openhackai/openhack.git
+EOF
