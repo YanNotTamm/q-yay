@@ -45,6 +45,10 @@ Pilih hanya pola yang relevan dengan tujuan layar (jangan memaksakan semua pola 
    - Hormati `@media (prefers-reduced-motion: reduce)` untuk animasi transisi dan shimmer.
    - Uji z-index: `Sticky Header < Bottom Navigation < FAB < Backdrop < Bottom Sheet < Toast`.
 
+## Referensi Mendalam
+
+- Baca [`references/mobile-ui-patterns.md`](references/mobile-ui-patterns.md) saat membutuhkan katalog detail pola, spesifikasi implementasi, atau contoh kode komponen mobile.
+
 ## Gotchas (Jebakan Umum)
 
 - **Menumpuk semua 8 efek di satu layar**: Membuat UI penuh sesak. Gunakan seperlunya sesuai fungsi layar.

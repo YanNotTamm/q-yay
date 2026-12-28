@@ -12,6 +12,7 @@ Peta utama untuk memilih dan membaca hanya 1-3 skill paling relevan dari `skills
 1. **Jangan memuat semua skill sekaligus**: Pilih maksimal 1-3 skill yang paling cocok dengan tugas aktif agar konteks tetap ringan.
 2. **Prioritaskan `skills/` (Core) untuk panduan cepat**, dan buka `vendor-skills/` ketika membutuhkan skrip, template, dataset, hooks, atau panduan mendalam dari repo upstream.
 3. **Verifikasi path sebelum membaca**: Selalu baca `SKILL.md` target (dan `references/` atau `scripts/` di dalamnya jika diperlukan) sebelum menulis kode.
+4. **Resolusi path lintas mode instalasi**: Saat dipakai dari proyek lain (via `npx skills`, `./install.sh`, atau `.\install.ps1`), akses core skill sebagai folder saudara relatif terhadap lokasi `supervibe-router/SKILL.md` (`../<nama-skill>/SKILL.md`), dan akses `vendor-skills/` relatif dari root repo (`../../vendor-skills/...`) hanya jika direktori tersebut tersedia secara lokal. Jika `vendor-skills/` belum diunduh (`--with-vendor` / `-WithVendor` belum dijalankan), langsung gunakan core skill padanannya (`../<nama-skill>/SKILL.md`) tanpa gagal.
 
 ## Peta Direktori Berdasarkan Tahap Pengembangan
 

@@ -55,6 +55,10 @@ Tambahkan **maksimal 1 untuk bagian Hero** agar halaman terasa hidup tanpa berub
 4. **Hormati preferensi aksesibilitas & performa**: Bungkus animasi gerak, smooth scroll, dan background WebGL dengan `@media (prefers-reduced-motion: reduce)` agar halaman tetap ringan dan nyaman.
 5. **Validasi performa**: Pastikan tidak ada lag frame (tetap 60fps), elemen Scroll Reveal tidak pernah macet di `opacity: 0`, dan teks tetap mudah dibaca (>= 4.5:1) di atas efek cahaya/WebGL.
 
+## Referensi Mendalam
+
+- Baca [`references/microinteractions.md`](references/microinteractions.md) saat membutuhkan detail implementasi micro-interaction, resep taktil, atau pola animasi scroll.
+
 ## Gotchas (Jebakan Umum)
 
 - **Menumpuk semua efek & ketiga library sekaligus**: Kebanyakan efek justru terlihat seperti *AI slop* baru dan membuat browser berat/panas. Pilih 1 focal point untuk hero.

@@ -14,6 +14,8 @@ Selalu baca SKILL.md dan LICENSE repositori sumber sebelum memasang.
    npx skills add JuliusBrussee/caveman
    npx skills add blader/humanizer
    npx skills add mankidev/antialgorithm
+   npx skills add cursor/plugins
+   npx skills add thedotmack/claude-mem
    npx antislop-ai
 
 2. UI/UX, Scroll & Visual Skills:
@@ -27,10 +29,12 @@ Selalu baca SKILL.md dan LICENSE repositori sumber sebelum memasang.
    npx -p sculta-3d sculta-mcp
    git clone https://github.com/fahniazz/claude-shorts-skills.git
 
-4. Codebase Indexing, Browser QA & Security Tools:
+4. Auth, Codebase Indexing, Browser QA & Security Tools:
+   npx skills add better-auth/skills
    npx @colbymchenry/codegraph install
    npx skills add BehiSecc/VibeSec-Skill
    npx skills add lackeyjb/playwright-skill
+   npx skills add vercel-labs/agent-browser
    npx @playwright/mcp@latest
    git clone https://github.com/openhackai/openhack.git
 EOF

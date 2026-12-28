@@ -18,11 +18,11 @@
 ### Opsi 1 (Tercepat): 1 Perintah Lintas OS via `npx skills`
 
 ```bash
-# Install semua skill (1 router + 20 core skills)
+# Direkomendasikan: install semua skill (supervibe-router + 20 core skills pendamping)
 npx skills add YanNotTamm/supervibe-skill
 
-# Atau install skill spesifik (mis. cukup router-nya saja)
-npx skills add YanNotTamm/supervibe-skill --skill supervibe-router
+# Atau install core skill mandiri (catatan: supervibe-router membutuhkan core skills di sebelahnya)
+npx skills add YanNotTamm/supervibe-skill --skill lean-engineering-workflow
 npx skills add YanNotTamm/supervibe-skill --skill vibe-coding-security-guard
 ```
 
@@ -54,13 +54,16 @@ cd supervibe-skill
 # Opsional: pasang skill tertentu saja atau sertakan vendor-skills/
 .\install.ps1 supervibe-router lean-engineering-workflow
 .\install.ps1 -WithVendor
+
+# Jika diblokir oleh ExecutionPolicy bawaan Windows:
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
 > **Catatan tentang `vendor-skills/`:** Untuk menghormati lisensi, atribusi, dan riwayat commit pembuat asli sekaligus menjaga ukuran repositori tetap ringan (`< 1 MB`), 20 repositori upstream di dalam `vendor-skills/` ditautkan sebagai **Git Submodule** (`.gitmodules`). Clone awal hanya mengunduh inti **SuperVibe Skill**; gunakan `--with-vendor` / `-WithVendor` hanya bila kamu membutuhkan skrip, dataset, atau aset lengkap dari repositori upstream.
 
 ### Opsi 3: Tool, Skill & MCP Eksternal (Opsional)
 
-Untuk melihat perintah instalasi resmi dari 19 repo eksternal terkurasi (MCP server, CLI pentest, library scroll, visualisasi 3D, dll.):
+Untuk melihat perintah instalasi resmi dari seluruh 22 proyek upstream/eksternal terkurasi (MCP server, CLI pentest, library scroll, visualisasi 3D, dll.):
 
 ```bash
 chmod +x install-external.sh

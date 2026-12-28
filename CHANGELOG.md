@@ -2,6 +2,14 @@
 
 Seluruh pembaruan signifikan pada paket **SuperVibe Skill** dicatat di sini.
 
+## v1.1.0 (2026-12-28) - Router, Bilingual Docs, Cross-Platform Installers & Submodules
+
+- **Master Orchestrator (`supervibe-router`)**: Menambahkan `skills/supervibe-router/SKILL.md` (total menjadi **21 skill**: 1 router + 20 core skills) lengkap dengan resolusi path saudara (`../<nama-skill>/SKILL.md`) dan fallback otomatis jika `vendor-skills/` belum diunduh.
+- **Logo & Identitas Visual**: Menambahkan logo **SuperVibe Skill** (`assets/supervibe-logo.png`, dioptimasi untuk tampilan tajam dan ringan di README).
+- **Dokumentasi 2 Bahasa**: Menjadikan `README.md` (English) sebagai dokumentasi utama dan menambahkan `README.id.md` (Bahasa Indonesia) dengan tombol pindah bahasa, serta menyatukan bagian *Upstream Credits & Attribution* (22 proyek upstream + tabel `<details>` bebas redundansi).
+- **Installer Lintas OS & Etika Open-Source**: Menambahkan installer native Windows PowerShell (`install.ps1` berbasis Directory Junction tanpa hak Admin + panduan `ExecutionPolicy Bypass`), dukungan `--with-vendor` / `--help` pada `install.sh`, `.gitmodules` (20 repositori upstream sebagai Git Submodule), `.gitignore`, `.gitattributes`, dan melengkapi daftar `install-external.sh` hingga mencakup seluruh 22 proyek upstream.
+- **Tautan Referensi & Konsistensi**: Menautkan file `references/mobile-ui-patterns.md` di `mobile-app-feel-ui` dan `references/microinteractions.md` di `premium-web-effects`, serta menormalkan line ending `LF` di seluruh `SKILL.md` dan skrip `.sh`.
+
 ## v1.0.0 (2026-12-28) - Initial Packaged Release (Blueprint v0.30.0)
 
 Rilis kemasan perdana **SuperVibe Skill** sebagai repositori All-in-One lintas AI coding agent dengan **20 skill terkurasi**, **2 file referensi pendamping**, skrip instalasi lintas agent (`install.sh`), panduan instalasi tool eksternal (`install-external.sh`), dan atribusi lengkap untuk seluruh tool, skill, MCP, library, serta standar teknis eksternal.

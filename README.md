@@ -18,11 +18,11 @@
 ### Option 1 (Fastest): 1-Command Cross-OS Install via `npx skills`
 
 ```bash
-# Install all skills (1 router + 20 core skills)
+# Recommended: install all skills (supervibe-router + 20 sibling core skills)
 npx skills add YanNotTamm/supervibe-skill
 
-# Or install specific skills (e.g., just the router)
-npx skills add YanNotTamm/supervibe-skill --skill supervibe-router
+# Or install standalone core skills only (note: supervibe-router needs sibling core skills to route to)
+npx skills add YanNotTamm/supervibe-skill --skill lean-engineering-workflow
 npx skills add YanNotTamm/supervibe-skill --skill vibe-coding-security-guard
 ```
 
@@ -54,13 +54,16 @@ cd supervibe-skill
 # Optional: install specific skills only or include vendor-skills/
 .\install.ps1 supervibe-router lean-engineering-workflow
 .\install.ps1 -WithVendor
+
+# If blocked by PowerShell ExecutionPolicy:
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
 > **About `vendor-skills/`:** To respect upstream licenses, attribution, and commit history while keeping this repository lightweight (`< 1 MB`), the 20 upstream repositories inside `vendor-skills/` are registered as **Git Submodules** (`.gitmodules`). Initial clones only download the **SuperVibe Skill** core; pass `--with-vendor` / `-WithVendor` only when you need full scripts, datasets, or assets from the upstream repositories.
 
 ### Option 3: External Tools, Skills & MCPs (Optional)
 
-To view the official installation commands for 19 curated external repositories (MCP servers, pentest CLIs, scroll libraries, 3D visualization tools, etc.):
+To view the official installation commands for all 22 curated upstream/external projects (MCP servers, pentest CLIs, scroll libraries, 3D visualization tools, etc.):
 
 ```bash
 chmod +x install-external.sh
