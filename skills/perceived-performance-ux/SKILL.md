@@ -5,46 +5,46 @@ description: Design asynchronous UI states that feel fast, forgiving, and trustw
 
 # Perceived Performance UX (Fast Feel & Trust Design)
 
-Improve how fast and trustworthy an application feels (not just raw server latency) by choosing the right perceived-performance interaction for each asynchronous user action.
+Improve how fast and trustworthy an app feels (beyond raw server latency) by pairing each asynchronous action with the right perceived-performance pattern.
 
-## Kapan Digunakan
+## When to Use
 
-- Saat mendesain status loading, pengiriman pesan/email, tombol like/bookmark, pencarian harga/driver, generasi AI, atau verifikasi keamanan/transaksi.
-- Saat user meminta aplikasi terasa lebih instan, lebih jujur saat memuat, atau lebih menenangkan pada aksi berisiko tinggi.
-- Selaras dengan `mobile-app-feel-ui` (Skeleton Loading) dan `ux-handoff-checklist` (Error Handler).
+- Loading states, email/message sending, like/bookmark toggles, price/driver searches, AI generation, or security/payment verification flows.
+- Making an app feel instant, honest during waits, or reassuring during high-stakes actions.
+- Pairs with `mobile-app-feel-ui` (Skeleton Loading) and `ux-handoff-checklist` (Error Handling).
 
-## 5 Pola Perceived Performance
+## 5 Perceived-Performance Patterns
 
-| No | Pola | Tujuan Psikologis | Kapan Dipakai & Referensi | Standar Implementasi Teknis |
+| No | Pattern | Psychological Goal | When to Use & Reference | Technical Standard |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Skeleton Loading** | **Kerasa cepat** (alihkan fokus dari menunggu ke bentuk konten) | Muat feed, profil, kartu produk, atau dashboard data | Tampilkan placeholder berbentuk struktur konten asli dengan shimmer halus untuk mencegah *Cumulative Layout Shift (CLS)* |
-| 2 | **Optimistic UI** | **Kerasa instan (0 ms)** | Aksi ringan berpeluang sukses tinggi: *Like*, *Bookmark*, centang todo, kirim pesan chat (*Instagram / Mike Krieger, 2011*) | Perbarui state UI seketika (`0 ms`) sebelum respons server kembali; wajib siapkan **rollback otomatis** + toast error jika request gagal |
-| 3 | **Undo Send (Ruang Tunggu)** | **Kerasa aman & memaafkan** | Aksi pengiriman atau hapus yang sering bikin menyesal: kirim email, hapus item, arsip (*Yuzo Fujishima, Gmail Labs 2009*) | Tahan eksekusi API di *grace period* `5-10 detik` dengan snackbar **`Urungkan (Undo)`** dan timer yang bisa dibatalkan sebelum dikirim permanen |
-| 4 | **Labor Illusion** | **Kerasa kerja & dipercaya** | Proses kompleks/bernilai tinggi: pencarian driver, perbandingan tiket/harga, audit data, generasi AI (*Buell & Norton, HBS 2011*) | Tampilkan checklist tahapan kerja nyata secara bertahap (`[done] Cek ketersediaan` -> `[done] Cocokkan rute` -> `[active] Konfirmasi`), atau tampilkan opsi transparan langsung (model inDrive) |
-| 5 | **Deliberate Verification** | **Kerasa aman & teliti** | Aksi berisiko tinggi: verifikasi biometrik/login perbankan, transfer dana besar, cek keamanan (*studi perbankan / Wells Fargo*) | Tampilkan indikator progres verifikasi singkat yang jelas agar pengguna yakin sistem benar-benar memeriksa keamanan, bukan melewatkan validasi |
+| 1 | **Skeleton Loading** | **Feels fast** (shifts focus from waiting to content shape) | Feeds, profiles, product cards, data dashboards | Content-shaped placeholders with subtle shimmer to prevent *Cumulative Layout Shift (CLS)* |
+| 2 | **Optimistic UI** | **Feels instant (0 ms)** | Low-risk, high-success actions: *Like*, *Bookmark*, todo check, chat send (*Instagram / Mike Krieger, 2011*) | Update UI immediately (`0 ms`) before server response; implement **automatic rollback** + error toast on failure |
+| 3 | **Undo Send (Grace Period)** | **Feels safe & forgiving** | Regret-prone send/delete actions: send email, delete item, archive (*Yuzo Fujishima, Gmail Labs 2009*) | Hold API execution for a `5-10s` grace period with an **`Undo`** snackbar and cancellable timer |
+| 4 | **Labor Illusion** | **Feels diligent & trustworthy** | Complex/high-value jobs: driver matching, fare comparisons, data audits, AI generation (*Buell & Norton, HBS 2011*) | Show honest staged progress (`[done] Checking availability` -> `[done] Matching route` -> `[active] Confirming`), or show live transparent options |
+| 5 | **Deliberate Verification** | **Feels secure & thorough** | High-risk flows: banking/biometric login, large transfers, security checks (*banking UX research / Wells Fargo*) | Display brief explicit verification steps so users trust security checks actually ran instead of skipping validation |
 
-## Katalog 16 Loader Berbasis Kode (Pure CSS / SVG / Canvas)
+## Catalog of 16 Code-Based Loaders (Pure CSS / SVG / Canvas)
 
-Prinsip utama: **hilangkan waktu tunggu dulu** (pakai caching, Optimistic UI, prefetch). Jika menunggu tak terhindarkan, ganti spinner default kaku dengan loader berbasis kode ringan (bukan GIF/video berat) sesuai konteksnya:
+Primary rule: **eliminate wait time first** (caching, Optimistic UI, prefetching). When waiting is unavoidable, replace stiff default spinners with lightweight code-drawn loaders (no heavy GIFs/videos):
 
-| Kategori Konteks | Pilihan Gaya Loader (Drawn in Code) | Kapan Paling Tepat |
+| Context Category | Loader Styles (Drawn in Code) | Best Fit |
 | :--- | :--- | :--- |
-| **Transisi Aksi & Tombol** | **Button Morph**, **Check Morph** | Submit form, bayar, atau simpan: tombol berubah jadi indikator muat lalu *morph* ke ikon centang sukses di tempat yang sama |
-| **Progres Terukur (Determinate)** | **Liquid Fill**, **Odometer**, **Skeleton Sweep** | Upload file, sinkronisasi angka/saldo, atau memuat struktur layout kartu (*Skeleton Sweep*) |
-| **AI / Proses Berpikir** | **Thinking Text**, **Pulse Bars**, **Card Shuffle** | Streaming jawaban AI, pemrosesan multi-opsi, atau merakit rekomendasi |
-| **Ambient / Indeterminate Ringkas** | **Comet Ring**, **Elastic Dots**, **Tilted Orbit**, **Infinity Trace**, **Grid Ripple**, **Halftone Blob**, **Hourglass Flip**, **Newton's Cradle** | Muat awal komponen atau modal singkat; pilih 1 gaya yang selaras dengan karakter brand dan wajib hormati `prefers-reduced-motion` |
+| **Action & Button Transitions** | **Button Morph**, **Check Morph** | Form submits, payments, saves: button morphs into loader then checkmark in place |
+| **Determinate Progress** | **Liquid Fill**, **Odometer**, **Skeleton Sweep** | File uploads, balance/counter sync, or card-layout loading (*Skeleton Sweep*) |
+| **AI / Thinking States** | **Thinking Text**, **Pulse Bars**, **Card Shuffle** | Streaming AI responses, multi-option ranking, or building recommendations |
+| **Compact Ambient / Indeterminate** | **Comet Ring**, **Elastic Dots**, **Tilted Orbit**, **Infinity Trace**, **Grid Ripple**, **Halftone Blob**, **Hourglass Flip**, **Newton's Cradle** | Initial component/modal loads; pick 1 brand-matched style and respect `prefers-reduced-motion` |
 
-## Alur Pemilihan Pola
+## Pattern Selection Flow
 
-1. **Aksi baca / muat halaman** -> gunakan **Skeleton Loading** (jangan spinner kosong di tengah layar kosong).
-2. **Aksi tulis ringan & reversibel** (like, toggle, bookmark) -> gunakan **Optimistic UI** dengan *rollback* aman.
-3. **Aksi tulis yang rawan salah pencet** (kirim email, hapus data) -> gunakan **Undo Send** (ruang tunggu 5-10 detik) daripada popup konfirmasi berulang.
-4. **Aksi komputasi berat / pencarian / matching / AI** -> gunakan **Labor Illusion** dengan tahapan progres yang jujur.
-5. **Aksi keamanan / finansial sensitif** -> gunakan **Deliberate Verification** dengan status pemeriksaan yang eksplisit.
+1. **Read / page load** -> **Skeleton Loading** (avoid centered blank-screen spinners).
+2. **Lightweight reversible write** (like, toggle, bookmark) -> **Optimistic UI** with safe rollback.
+3. **Regret-prone write** (send email, delete row) -> **Undo Send** (5-10s grace period) instead of repetitive confirm popups.
+4. **Heavy compute / search / matching / AI** -> **Labor Illusion** with truthful progress stages.
+5. **Sensitive security / financial action** -> **Deliberate Verification** with explicit check status.
 
-## Gotchas (Jebakan Umum)
+## Gotchas
 
-- **Optimistic UI tanpa *rollback***: Jika request server gagal (offline/timeout) tapi ikon hati tetap merah, state lokal dan database jadi tidak sinkron. Wajib kembalikan state semula dan tampilkan pesan error singkat.
-- **Memalsukan delay Labor Illusion pada aksi rutin**: Jangan menambahkan jeda palsu 2-3 detik untuk sekadar berpindah tab, membuka menu, atau menyimpan pengaturan sederhana. Gunakan hanya pada proses asinkron multi-tahap yang nyata.
-- **Undo Send tidak ikut mengeksekusi saat tab ditutup**: Jika user menutup halaman di tengah ruang tunggu 5 detik, pastikan ada penanganan `visibilitychange`/`pagehide` atau kirim langsung sesuai sifat aksinya agar aksi tidak hilang diam-diam.
-- **Over-friction pada verifikasi harian**: Jangan memperlambat aksi rutin non-sensitif; simpan *deliberate verification* khusus untuk login berisiko, pembayaran, atau perubahan keamanan akun.
+- **Optimistic UI without rollback**: If the request fails (offline/timeout) while the heart stays red, UI and DB diverge. Always revert state and show a concise error toast.
+- **Faking Labor Illusion delays on routine actions**: Never add fake 2-3s waits to tab switches, menu opens, or simple saves. Use only for genuine multi-step async work.
+- **Undo Send dropping actions on tab close**: Handle `visibilitychange`/`pagehide` (or flush immediately where appropriate) so queued actions do not vanish silently if the user closes the tab mid-grace-period.
+- **Over-friction on everyday actions**: Reserve *deliberate verification* strictly for risky logins, payments, or account-security edits.

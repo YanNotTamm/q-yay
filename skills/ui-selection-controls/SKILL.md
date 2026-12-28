@@ -5,39 +5,39 @@ description: Choose and build the exact UI selection or action-menu component in
 
 # UI Selection Controls & Action Menus
 
-Stop defaulting to a generic gray `<select>` box whenever a user says "make a dropdown". Match the control to the number of options and whether the user is picking a value or triggering an action.
+Stop defaulting to a generic gray `<select>` box whenever a user says "make a dropdown". Match the control to option count and whether the user is picking a value or triggering an action.
 
-## Rumus Pemilihan Cepat
+## Quick Selection Formula
 
-- **Opsi 2-5 (nilai eksklusif)** → **tampilkan semua langsung** dengan **Segmented Control** (jangan sembunyikan di balik klik).
-- **Opsi 5-15 (pilih 1 nilai)** → gunakan **Select**.
-- **Opsi > 15 (daftar panjang)** → **biarkan user mengetik** dengan **Combobox** atau **Autocomplete**.
-- **Memicu perintah/aksi (bukan memilih nilai form)** → gunakan **Menu (`...`)**, **Context Menu**, atau **Command Palette (`⌘K` / `Ctrl+K`)**.
+- **2-5 mutually exclusive options** -> **show all upfront** with a **Segmented Control** (do not hide behind a click).
+- **5-15 options (pick 1 value)** -> use **Select**.
+- **> 15 options (long list)** -> **let users type** with a **Combobox** or **Autocomplete**.
+- **Triggering commands/actions (not picking form values)** -> use an **Action Menu (`...`)**, **Context Menu**, or **Command Palette (`Cmd+K` / `Ctrl+K`)**.
 
-## Matriks 8 Komponen Pilihan & Aksi
+## 8 Selection & Action Components
 
-| No | Komponen | Fungsi Utama | Kapan Dipakai | Standar Aksesibilitas & Interaksi |
+| No | Component | Core Function | When to Use | Accessibility & Interaction Standard |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Select** | Memilih 1 opsi dari daftar tertutup pendek | 5-15 opsi tetap (misal: kategori, metode bayar, zona waktu) | Native `<select>` (ringan) atau custom `role="listbox"` dengan navigasi `ArrowUp/Down`, `Enter`, `Escape` |
-| 2 | **Combobox** | Input ketik untuk menyaring daftar panjang lalu memilih opsi valid | > 15 opsi (misal: daftar kota/provinsi, negara, daftar produk) | `role="combobox"` + `aria-expanded` + pesan *"Tidak ditemukan"* saat hasil filter kosong |
-| 3 | **Multi-select** | Memilih banyak item sekaligus yang muncul sebagai *chips/tags* | Filter tag, penerima pesan, kategori ganda | Setiap chip punya tombol `x` tersendiri dan tombol `Backspace` di input kosong menghapus chip terakhir |
-| 4 | **Autocomplete** | Saran dinamis muncul saat user mengetik (mendukung pencarian bebas/async) | Pencarian alamat, search bar katalog, pencarian user dari API | Debounce input `200-300ms`, tampilkan loading/empty state ringan, sorot potongan kata yang cocok |
-| 5 | **Segmented Control** | 2-5 opsi eksklusif yang semuanya terlihat sejajar | Switch tampilan (*List / Grid*), periode (*Harian / Mingguan / Bulanan*), tema | Indikator pil aktif bergeser mulus; dukung `role="radiogroup"` atau tab keyboard |
-| 6 | **Menu (Action Menu)** | Daftar aksi di balik tombol titik tiga (`...`) atau tombol aksi | Aksi sekunder per baris tabel/kartu (*Edit, Duplikat, Hapus*) | `role="menu"` & `role="menuitem"`, pisahkan aksi destruktif (merah) dengan divider di bagian bawah |
-| 7 | **Context Menu** | Menu aksi kontekstual lewat klik kanan (atau *long-press* di mobile) | Workspace, file manager, canvas, tabel canggih | Posisikan ulang otomatis (*viewport clamping*) agar menu tidak terpotong tepi kanan/bawah layar |
-| 8 | **Command Palette** | Pusat pencarian & eksekusi seluruh aksi/navigasi aplikasi via keyboard | Aplikasi produktivitas, dashboard admin, developer tools | Buka dengan `⌘K` / `Ctrl+K` + tombol trigger terlihat di header, fuzzy search, tampilkan hint shortcut di sisi kanan |
+| 1 | **Select** | Pick 1 option from a short closed list | 5-15 fixed options (category, payment method, timezone) | Native `<select>` (lightweight) or custom `role="listbox"` with `ArrowUp/Down`, `Enter`, `Escape` |
+| 2 | **Combobox** | Type to filter a long list and select a valid option | > 15 options (cities/states, countries, product catalog) | `role="combobox"` + `aria-expanded` + *"No results found"* empty state |
+| 3 | **Multi-select** | Pick multiple items shown as chips/tags | Tag filters, recipients, multiple categories | Each chip has its own `x` button; `Backspace` on empty input removes last chip |
+| 4 | **Autocomplete** | Dynamic suggestions appear while typing (free-text/async) | Address lookup, catalog search, API user lookup | Debounce `200-300ms`, lightweight loading/empty state, highlight matching substrings |
+| 5 | **Segmented Control** | 2-5 mutually exclusive options all visible side by side | View switch (*List / Grid*), period (*Daily / Weekly / Monthly*), theme | Smooth sliding active pill; support `role="radiogroup"` or keyboard tabs |
+| 6 | **Menu (Action Menu)** | Action list behind a three-dot (`...`) or action button | Per-row secondary actions (*Edit, Duplicate, Delete*) | `role="menu"` & `role="menuitem"`, separate destructive actions (red) below a divider at the bottom |
+| 7 | **Context Menu** | Contextual menu on right-click (or mobile *long-press*) | Workspaces, file managers, canvases, advanced tables | Auto-clamp position inside viewport so menu never clips off right/bottom edges |
+| 8 | **Command Palette** | Keyboard-first search & execution hub for all routes/actions | Productivity apps, admin dashboards, developer tools | Open with `Cmd+K` / `Ctrl+K` + visible header trigger, fuzzy search, right-aligned shortcut hints |
 
-## Alur Kerja Implementasi
+## Implementation Workflow
 
-1. **Bedakan "Pilih Nilai" vs "Jalankan Aksi"**: Jika elemen berada di dalam form untuk menyimpan data, pilih dari kelompok 1-5; jika untuk menjalankan perintah langsung, pilih dari kelompok 6-8.
-2. **Hitung jumlah opsi**: Terapkan rumus cepat (`< 5` tampilkan semua, `5-15` Select, `> 15` Combobox/Autocomplete).
-3. **Pastikan ergonomi keyboard & mobile**:
-   - Keyboard: `ArrowUp/Down` pindah sorotan, `Enter` pilih, `Escape` tutup, dan klik di luar area menutup panel.
-   - Mobile: untuk `Select`, `Combobox`, atau `Action Menu` yang daftarnya panjang di HP, tampilkan sebagai **Bottom Sheet** (selaras dengan skill `mobile-app-feel-ui`).
+1. **Separate "Pick Value" vs "Run Action"**: Form data inputs come from groups 1-5; direct commands come from groups 6-8.
+2. **Count options**: Apply the formula (`< 5` show all, `5-15` Select, `> 15` Combobox/Autocomplete).
+3. **Ensure keyboard & mobile ergonomics**:
+   - Keyboard: `ArrowUp/Down` moves highlight, `Enter` selects, `Escape` closes, outside click dismisses.
+   - Mobile: render long `Select`, `Combobox`, or `Action Menu` lists as a **Bottom Sheet** (aligned with `mobile-app-feel-ui`).
 
-## Gotchas (Jebakan Umum)
+## Gotchas
 
-- **Menyembunyikan 2-3 opsi di dalam Dropdown**: Memaksa user melakukan 2 klik untuk sesuatu yang bisa dilihat dalam 1 pandangan. Ganti ke **Segmented Control**.
-- **Daftar 100+ item tanpa kolom ketik**: Memaksa user menggulir panjang di `<select>`. Wajib ganti ke **Combobox** dengan filter ketik.
-- **Memakai Select untuk aksi (seperti Edit/Hapus)**: Membingungkan screen reader dan UX. Gunakan **Action Menu (`...`)**.
-- **Memblokir klik kanan di seluruh halaman untuk Context Menu**: Batasi `oncontextmenu` hanya pada zona target (misal item file/kartu) agar klik kanan bawaan browser tetap berfungsi normal di area teks lainnya.
+- **Hiding 2-3 options inside a Dropdown**: Forces 2 clicks for choices readable at a glance. Use a **Segmented Control**.
+- **100+ items with no search input**: Forces endless scrolling in `<select>`. Switch to a searchable **Combobox**.
+- **Using `<select>` for actions (Edit/Delete)**: Breaks screen-reader semantics and UX. Use an **Action Menu (`...`)**.
+- **Hijacking right-click globally for Context Menu**: Restrict `oncontextmenu` strictly to target items (files/cards) so native browser context menus still work on normal text.

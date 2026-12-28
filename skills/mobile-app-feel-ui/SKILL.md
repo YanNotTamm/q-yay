@@ -5,54 +5,54 @@ description: Design and build mobile-first web interfaces that feel like native 
 
 # Mobile App-Feel UI
 
-Transform standard responsive web pages into native-feeling mobile experiences by applying explicit mobile interaction patterns instead of generic "make it mobile-friendly" CSS stacking.
+Turn standard responsive web pages into native-feeling mobile experiences using explicit mobile interaction patterns instead of generic stacked CSS.
 
-## Kapan Digunakan
+## When to Use
 
-- User meminta pembuatan web app, katalog, toko online, dashboard, atau PWA yang diakses dominan lewat HP.
-- User mengeluh tampilan web di HP terasa seperti "halaman panjang biasa" dan ingin terasa seperti aplikasi native.
-- User menyebut salah satu dari 8 pola UI mobile: bottom sheet, bottom navigation, scroll snap, swipe to dismiss, pull to refresh, skeleton loading, floating action button, atau sticky header.
-- Jangan gunakan untuk halaman desktop-only (misal: IDE kompleks, spreadsheet layar lebar) kecuali user secara khusus meminta versi mobile-nya.
+- Web apps, catalogs, storefronts, dashboards, or PWAs used primarily on phones.
+- Mobile views that feel like "long desktop pages" and need native app ergonomics.
+- Any mention of bottom sheet, bottom navigation, scroll snap, swipe to dismiss, pull to refresh, skeleton loading, floating action button (FAB), sticky header, toast, stepper, speed dial, or hub-and-spoke.
+- Skip for desktop-only apps (e.g., complex IDEs, wide spreadsheets) unless a mobile view is explicitly requested.
 
-## 12 Pola UI Mobile Inti
+## 12 Core Mobile UI Patterns
 
-Pilih hanya pola yang relevan dengan tujuan layar (jangan memaksakan semua pola sekaligus di satu halaman):
+Pick only the patterns suited to the screen's goal (do not cram every pattern onto one page):
 
-| No | Nama Pola | Kapan Dipakai | Standar Implementasi Teknis |
+| No | Pattern | When to Use | Technical Standard |
 | :--- | :--- | :--- | :--- |
-| 1 | **Bottom Sheet** | Detail item, filter, opsi cepat, keranjang/checkout di HP (pengganti modal tengah yang sulit dijangkau ibu jari) | Panel `fixed bottom-0` dengan `border-radius` atas, *drag handle* di puncak, backdrop gelap, transisi `transform: translateY()`, dan bisa ditutup dengan klik backdrop atau tarik ke bawah |
-| 2 | **Bottom Navigation** | Navigasi utama aplikasi dengan 3-5 menu inti yang sering berpindah | Bar `fixed bottom-0` setinggi 56-64px + `padding-bottom: env(safe-area-inset-bottom)`, ikon + label ringkas, indikator tab aktif jelas, dan beri `padding-bottom` pada konten utama agar tidak tertutup |
-| 3 | **Scroll Snap** | Carousel produk, banner promo, kartu kategori horizontal, atau slide onboarding | Container `overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;` dengan item `scroll-snap-align: start` atau `center`; sembunyikan scrollbar kasar di mobile |
-| 4 | **Swipe to Dismiss** | Menutup toast/notifikasi, menghapus item dari daftar/keranjang, atau menutup bottom sheet | Gunakan Pointer/Touch Events (`pointerdown`, `pointermove`, `pointerup`) dengan ambang batas (*threshold*) geser (misal 30-40% lebar/tinggi) plus animasi *spring/snap-back* jika dilepas sebelum batas |
-| 5 | **Pull to Refresh** | Feed, daftar pesanan, atau data dinamis yang perlu dimuat ulang manual | Deteksi tarikan ke bawah hanya saat `scrollTop === 0`, tampilkan indikator spinner/panah dengan efek resistensi (*rubber-band*), lalu panggil fungsi reload data dan reset posisi dengan mulus |
-| 6 | **Skeleton Loading** | Transisi saat fetch data API, gambar, atau daftar produk sedang dimuat | Tampilkan placeholder berbentuk struktur konten asli (kotak/lingkaran) dengan animasi shimmer halus (`@keyframes`) agar mencegah *Cumulative Layout Shift (CLS)* daripada spinner kosong di tengah layar |
-| 7 | **Floating Action Button (FAB)** | Satu aksi utama paling sering dilakukan di layar (tambah data, pesan cepat, keranjang, chat) | Tombol melayang `fixed` di kanan bawah (di atas Bottom Navigation jika ada, misal `bottom: calc(76px + env(safe-area-inset-bottom))`), ukuran minimal 56x56px, bayangan jelas, maksimal 1 FAB per layar |
-| 8 | **Sticky Header** | Judul halaman, tombol kembali, pencarian, atau tab kategori yang harus tetap terlihat saat scroll | Gunakan `position: sticky; top: 0; z-index: 40;` dengan latar semi-transparan + `backdrop-filter: blur(12px)` dan batas bawah tipis agar konten di bawahnya terasa mengalir rapi |
-| 9 | **Toast** | Konfirmasi cepat tanpa memblokir layar (misal "Disimpan", "Tautan disalin", atau tombol *Undo*) | Tampilkan `role="status"` melayang di atas Bottom Nav selama 3-5 detik, bisa di-swipe untuk menutup, dan jangan pakai untuk pesan error kritis yang butuh aksi panjang |
-| 10 | **Stepper** | Memecah form mobile panjang (checkout, registrasi, pengajuan) menjadi langkah bertahap | Tampilkan indikator langkah ringkas (misal `Langkah 2 dari 4`), simpan state antar langkah, dan jaga 1 topik fokus per layar agar form tidak terasa melelahkan |
-| 11 | **Speed Dial** | Memperluas 1 FAB utama menjadi 2-4 aksi cepat yang masih satu keluarga (misal Tambah Catatan / Foto / Tugas) | Saat FAB ditekan, munculkan tombol aksi vertikal ke atas dengan label teks jelas + backdrop tipis; batasi maksimal 4 aksi agar tidak penuh sesak |
-| 12 | **Hub & Spoke** | Layar beranda *superapp* atau layanan multi-fitur independen (Bayar, Scan, Tagihan, Riwayat) | Sajikan grid ikon rapi (3-4 kolom) di halaman Home yang masing-masing membuka alur mandiri dengan tombol kembali jelas ke Hub; cocok saat fitur tidak perlu sering berpindah antar tab |
+| 1 | **Bottom Sheet** | Item details, filters, quick options, cart/checkout on phones (replaces hard-to-reach center modals) | `fixed bottom-0` panel with top `border-radius`, top drag handle, dark backdrop, `transform: translateY()` transition, dismiss via backdrop click or swipe down |
+| 2 | **Bottom Navigation** | Primary navigation with 3-5 core destinations | `fixed bottom-0` bar (`56-64px` height) + `padding-bottom: env(safe-area-inset-bottom)`, icon + short label, clear active state, plus matching `padding-bottom` on main content |
+| 3 | **Scroll Snap** | Product carousels, promo banners, horizontal category cards, onboarding slides | `overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;` with `scroll-snap-align: start` or `center`; hide coarse mobile scrollbars |
+| 4 | **Swipe to Dismiss** | Dismissing toasts/notifications, deleting list/cart rows, closing bottom sheets | Pointer/Touch Events (`pointerdown`, `pointermove`, `pointerup`) with 30-40% drag threshold + spring snap-back if released early |
+| 5 | **Pull to Refresh** | Feeds, order lists, or dynamic data needing manual refresh | Trigger pull only when `scrollTop === 0`, show rubber-band spinner/arrow resistance, run reload callback, and reset smoothly |
+| 6 | **Skeleton Loading** | Transitions while API data, images, or product lists load | Render content-shaped placeholders with subtle shimmer `@keyframes` to prevent *Cumulative Layout Shift (CLS)* instead of a centered spinner |
+| 7 | **Floating Action Button (FAB)** | One dominant primary action (add item, quick order, cart, chat) | `fixed` bottom-right above Bottom Nav (`bottom: calc(76px + env(safe-area-inset-bottom))`), `>= 56x56px`, clear shadow, max 1 FAB per screen |
+| 8 | **Sticky Header** | Page title, back button, search, or category tabs staying visible on scroll | `position: sticky; top: 0; z-index: 40;` with translucent surface + `backdrop-filter: blur(12px)` and subtle bottom border |
+| 9 | **Toast** | Non-blocking quick confirmation ("Saved", "Link copied", or *Undo*) | `role="status"` floating above Bottom Nav for 3-5s, swipe-dismissible; never use for critical errors requiring extended user action |
+| 10 | **Stepper** | Breaking long mobile forms (checkout, signup, applications) into steps | Show compact progress (e.g., `Step 2 of 4`), preserve state across steps, keep one focused topic per screen |
+| 11 | **Speed Dial** | Expanding 1 primary FAB into 2-4 related quick actions (Note / Photo / Task) | Reveal vertical action buttons upward with clear text labels + light backdrop on tap; cap at 4 actions |
+| 12 | **Hub & Spoke** | *Superapp* home screens or independent multi-service launchers (Pay, Scan, Bills, History) | Clean 3-4 column icon grid on Home opening independent flows with clear back navigation to the Hub |
 
-## Alur Kerja Implementasi
+## Implementation Workflow
 
-1. **Audit kebutuhan layar**: Tentukan peran layar (feed, katalog, detail, form, atau dashboard) lalu pilih 3-5 pola paling tepat dari tabel di atas.
-2. **Terapkan kerangka navigasi & ruang aman**: Pasang Sticky Header dan Bottom Navigation (jika multi-halaman) dengan `env(safe-area-inset-bottom)` dan `env(safe-area-inset-top)` agar tidak terpotong poni layar atau gesture bar iOS/Android.
-3. **Bangun interaksi utama di zona ibu jari**: Ganti modal/dropdown kaku di mobile menjadi Bottom Sheet; pakai Scroll Snap untuk daftar kartu horizontal; tambahkan FAB hanya jika ada satu aksi primer yang dominan.
-4. **Tambahkan umpan balik & loading state**: Sediakan Skeleton Loading untuk area data asinkron, Swipe to Dismiss untuk item/notifikasi yang bisa dibuang, serta Pull to Refresh hanya pada tampilan feed/list dinamis.
-5. **Validasi ergonomi mobile**:
-   - Semua target sentuh (tombol, tab, handle) minimal `44x44px`.
-   - Tidak ada *horizontal overflow* yang tidak disengaja di viewport `375px` dan `390px`.
-   - Hormati `@media (prefers-reduced-motion: reduce)` untuk animasi transisi dan shimmer.
-   - Uji z-index: `Sticky Header < Bottom Navigation < FAB < Backdrop < Bottom Sheet < Toast`.
+1. **Audit screen purpose**: Classify the screen (feed, catalog, detail, form, or dashboard) and pick the 3-5 best-fit patterns above.
+2. **Set navigation & safe areas**: Add Sticky Header and Bottom Navigation (if multi-page) with `env(safe-area-inset-top)` and `env(safe-area-inset-bottom)` to clear notches and OS gesture bars.
+3. **Place primary actions in the thumb zone**: Replace stiff mobile modals/dropdowns with Bottom Sheets; use Scroll Snap for horizontal card strips; add a FAB only for a single dominant action.
+4. **Add feedback & loading states**: Include Skeleton Loading for async regions, Swipe to Dismiss for dismissible rows/toasts, and Pull to Refresh only on dynamic feeds/lists.
+5. **Validate mobile ergonomics**:
+   - All touch targets (buttons, tabs, drag handles) `>= 44x44px`.
+   - Zero unintended horizontal overflow at `375px` and `390px` viewports.
+   - Respect `@media (prefers-reduced-motion: reduce)` for transitions and shimmer.
+   - Verify z-index order: `Sticky Header < Bottom Navigation < FAB < Backdrop < Bottom Sheet < Toast`.
 
-## Referensi Mendalam
+## Deep Reference
 
-- Baca [`references/mobile-ui-patterns.md`](references/mobile-ui-patterns.md) saat membutuhkan katalog detail pola, spesifikasi implementasi, atau contoh kode komponen mobile.
+- Read [`references/mobile-ui-patterns.md`](references/mobile-ui-patterns.md) for safe-area CSS tokens, z-index layer order, and ergonomic minimums.
 
-## Gotchas (Jebakan Umum)
+## Gotchas
 
-- **Menumpuk semua 8 efek di satu layar**: Membuat UI penuh sesak. Gunakan seperlunya sesuai fungsi layar.
-- **Konflik Pull to Refresh dengan browser**: Browser HP (Chrome/Safari) punya pull-to-refresh bawaan. Pasang `overscroll-behavior-y: contain` pada kontainer scroll jika membuat custom pull-to-refresh agar halaman tidak ikut reload penuh.
-- **Konten terbawah tertutup Bottom Navigation atau FAB**: Selalu tambahkan ruang bawah (`padding-bottom`) pada kontainer utama minimal setinggi Bottom Nav + jarak aman.
-- **Scroll bocor saat Bottom Sheet terbuka**: Kunci scroll pada `body` (`overflow: hidden`) saat Bottom Sheet aktif agar halaman di belakang tidak ikut bergerak ketika user menggeser isi sheet.
-- **Viewport height (`100vh`) loncat di browser HP**: Gunakan `100dvh` (*dynamic viewport height*) agar layout tidak terpotong address bar Safari/Chrome mobile.
+- **Stacking too many patterns on one screen**: Crowds the UI. Pick only what fits the screen's job.
+- **Pull-to-Refresh fighting the browser**: Mobile Chrome/Safari include native pull-to-refresh. Apply `overscroll-behavior-y: contain` on the scroll container when implementing custom pull-to-refresh.
+- **Bottom content obscured by Bottom Nav or FAB**: Always add `padding-bottom` on the main container at least matching Bottom Nav height + safe-area inset.
+- **Background scroll leak while Bottom Sheet is open**: Lock `body` scroll (`overflow: hidden`) while the sheet is active.
+- **`100vh` jumping on mobile browsers**: Use `100dvh` (*dynamic viewport height*) so layouts do not clip behind collapsing address bars.

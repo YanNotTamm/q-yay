@@ -5,38 +5,38 @@ description: Set up and use CodeGraph (100% local, MIT-licensed codebase knowled
 
 # CodeGraph Local Indexing (Cross-Agent Token Saver)
 
-Index a repository once into a 100% local SQLite knowledge graph (functions, call graph, imports, routes, and file dependencies) and query the graph first via MCP across any coding agent instead of burning dozens of blind `grep` and file-read tool calls.
+Index a repository once into a 100% local SQLite knowledge graph (functions, call graph, imports, routes, and file dependencies) and query the graph first via MCP across any coding agent instead of burning dozens of blind `grep` and file-read calls.
 
-## Kapan Digunakan
+## When to Use
 
-- Saat bekerja di codebase menengah hingga besar di mana coding agent sering melakukan 15-40 kali pemanggilan `grep`/`read` hanya untuk melacak alur fungsi atau dependensi.
-- Saat user ingin menghemat pemakaian token/biaya langganan di **semua coding agent** (Claude Code, Cursor, Codex CLI, Gemini CLI, Windsurf, OpenCode, Copilot, Antigravity, dll.) dengan data tetap **100% lokal** (tanpa API key atau kirim kode ke server eksternal).
-- Sebelum melakukan refactor lintas file agar seluruh pemanggil fungsi (*callers*) dan dampak perubahan langsung terlihat akurat.
+- Medium-to-large codebases where agents otherwise make 15-40 `grep`/`read` calls just to trace function flows or dependencies.
+- Cutting token/subscription cost across **all coding agents** (Claude Code, Cursor, Codex CLI, Gemini CLI, Windsurf, OpenCode, Copilot, Antigravity) while keeping code **100% local** (no API key, no external uploads).
+- Before cross-file refactors so all callers and blast radius are visible upfront.
 
-## Alur Setup Lintas Semua Coding Agent (3 Langkah)
+## Cross-Agent Setup (3 Steps)
 
-1. **Install CLI CodeGraph (bundel mandiri, tanpa syarat build native)**:
+1. **Install the CodeGraph CLI (standalone bundle, no native build prerequisites)**:
    - macOS / Linux: `curl -fsSL https://raw.githubusercontent.com/colbymchenry/codegraph/main/install.sh | sh`
    - Windows (PowerShell): `irm https://raw.githubusercontent.com/colbymchenry/codegraph/main/install.ps1 | iex`
-   - Atau via npm: `npm i -g @colbymchenry/codegraph` (buka terminal baru setelah install agar `codegraph` terbaca di `PATH`).
-2. **Sambungkan ke semua coding agent yang terpasang**:
-   - Jalankan `codegraph install` (atau `npx @colbymchenry/codegraph` untuk install + wire sekaligus; atau non-interaktif `codegraph install --yes` / `codegraph install --target=claude,cursor,codex,gemini --yes`).
-   - Installer otomatis mendaftarkan MCP server standar (`codegraph serve --mcp`) ke agent yang terdeteksi dan menambahkan blok instruksi ringkas ke `CLAUDE.md` / `AGENTS.md` / `GEMINI.md`.
-   - **Restart coding agent** agar koneksi MCP aktif.
-3. **Inisialisasi peta di setiap folder proyek (sekali per repo)**:
-   - Jalankan `cd <folder-proyek> && codegraph init`.
-   - Perintah ini membuat folder lokal `.codegraph/` dan langsung mengaktifkan *auto-sync* (file watcher otomatis memperbarui peta tiap kali ada file diubah/dihapus).
+   - Or via npm: `npm i -g @colbymchenry/codegraph` (open a new terminal so `codegraph` is on `PATH`).
+2. **Wire it into every installed coding agent**:
+   - Run `codegraph install` (or `npx @colbymchenry/codegraph` to install + wire in one command; non-interactive: `codegraph install --yes` or `codegraph install --target=claude,cursor,codex,gemini --yes`).
+   - Registers the MCP server (`codegraph serve --mcp`) in detected agents and appends concise instructions to `CLAUDE.md` / `AGENTS.md` / `GEMINI.md`.
+   - **Restart the coding agent** to activate MCP.
+3. **Initialize the graph per project (once per repo)**:
+   - Run `cd <project-dir> && codegraph init`.
+   - Creates local `.codegraph/` and enables *auto-sync* (file watcher updates the graph on edits/deletes).
 
-## Aturan Kerja Agent Saat `.codegraph/` Tersedia
+## Agent Workflow When `.codegraph/` Exists
 
-1. **Tanya peta CodeGraph terlebih dahulu**: Sebelum membuka banyak file secara acak dengan `grep` atau `cat`, gunakan tool MCP CodeGraph untuk menemukan definisi fungsi, seluruh pemanggil (*callers*), rantai *import*, dan *route handler* yang terkait.
-2. **Baca hanya file target yang relevan**: Setelah peta menunjuk lokasi eksak simbol dan barisnya, baru buka file yang benar-benar perlu dibaca atau diedit.
-3. **Cek dampak sebelum refactor**: Query seluruh *dependents/callers* dari simbol yang diubah agar tidak ada referensi patah yang terlewat.
+1. **Query the graph first**: Before running broad `grep`/`cat` sweeps, call CodeGraph MCP tools to locate symbol definitions, callers, import chains, and route handlers.
+2. **Read only relevant target files**: Once the graph returns exact files and line numbers, read/edit only those files.
+3. **Check impact before refactoring**: Query all dependents/callers of any modified symbol so no broken references slip through.
 
-## Gotchas (Jebakan Umum)
+## Gotchas
 
-- **Mengira `codegraph install` sudah mengindeks proyek**: `codegraph install` hanya menyambungkan konfigurasi MCP ke coding agent. Wajib jalankan `codegraph init` di dalam direktori proyek agar folder `.codegraph/` dan grafnya terbentuk.
-- **Lupa memasukkan `.codegraph/` ke `.gitignore`**: Indeks SQLite lokal di `.codegraph/` hanya untuk mesin lokal. Tambahkan `.codegraph/` ke `.gitignore` agar tidak mengotori commit Git.
-- **Indeks basi setelah upgrade versi CLI**: Setelah menjalankan `codegraph upgrade`, cek `codegraph status`; jika proyek masih memakai format indeks versi lama, jalankan `codegraph index` untuk membangun ulang graf.
-- **Menguji klaim hemat token secara realistis**: Angka penghematan token sangat bergantung pada ukuran repo dan jenis tugas (paling terasa pada codebase multi-file menengah/besar, tidak signifikan pada proyek 1-3 file kecil).
-- **Cara lepas bersih jika tidak dipakai lagi**: Jalankan `codegraph uninstall` untuk mencabut config MCP & blok instruksi di semua agent, lalu `codegraph uninit` di folder proyek bila ingin menghapus `.codegraph/`.
+- **Assuming `codegraph install` indexes projects**: `codegraph install` only wires MCP config into agents. You must still run `codegraph init` inside each repo to build `.codegraph/`.
+- **Forgetting `.codegraph/` in `.gitignore`**: The local SQLite index is machine-local only. Add `.codegraph/` to `.gitignore`.
+- **Stale index after CLI upgrades**: After `codegraph upgrade`, check `codegraph status`; if the index uses an older schema, run `codegraph index` to rebuild.
+- **Unrealistic token-saving expectations**: Savings scale with repo size and task complexity (high on multi-file repos, negligible on 1-3 file projects).
+- **Clean uninstall**: Run `codegraph uninstall` to remove MCP config and instruction blocks from all agents, and `codegraph uninit` inside a repo to delete `.codegraph/`.

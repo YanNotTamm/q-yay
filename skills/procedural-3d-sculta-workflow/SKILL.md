@@ -7,44 +7,44 @@ description: Build, condition, rig, render, and export lightweight procedural 3D
 
 Build production-ready 3D models, UVs, collision hulls, procedural rigs, and QA renders without booting a ~1 GB Blender stack by orchestrating the lightweight pure-Rust **Wrong Systems (`wrong-nebula`)** pipeline (~4-5 MB total) via CLI/MCP/WASM, then handing `.glb` assets cleanly to Three.js or Blender when needed.
 
-## Ekosistem 4 Modul Pure-Rust (~1 MB per Modul, Total ~4-5 MB)
+## 4-Module Pure-Rust Ecosystem (~1 MB Each, ~4-5 MB Total)
 
-Dirangkai otomatis lewat *Cross-Engine Goal Planner* (plus modul opsional `Clipen` untuk 2D vector CAD dan `RootCause` untuk procedural terrain/flora):
+Chained automatically via the *Cross-Engine Goal Planner* (plus optional `Clipen` for 2D vector CAD and `RootCause` for procedural terrain/flora):
 
-| Tahap | Modul | Ukuran | Peran Utama |
+| Stage | Module | Size | Primary Role |
 | :--- | :--- | :--- | :--- |
-| **1** | **Sculta** | ~1.2-1.7 MB | Modeling 3D & B-rep CAD via *Sculta-Pipe* (`box \| bevel \| cut`), server MCP (`sculta-mcp`), validasi *watertight manifold*, ekspor `.glb`, `.step`, `.stl`, `.obj`, `.3mf`, `.svg` |
-| **2** | **Hullyeah** | ~1.0 MB | *Mesh conditioning*, *pure-quad retopology*, *decimation*, **UV atlas / PBR baking**, dan **collision hull (`coacd_hull`)** untuk fisika game/simulasi |
-| **3** | **BoneDry** | ~1.0 MB | *Skeletal rigging* tulang dan **animasi prosedural headless** tanpa membuka GUI Blender |
-| **4** | **Jolteon** | ~1.0 MB | Pencahayaan dan *headless rendering* (PBR / *path-traced QA* untuk cek kualitas visual otomatis) |
+| **1** | **Sculta** | ~1.2-1.7 MB | 3D modeling & B-rep CAD via *Sculta-Pipe* (`box \| bevel \| cut`), MCP server (`sculta-mcp`), watertight manifold validation, exports `.glb`, `.step`, `.stl`, `.obj`, `.3mf`, `.svg` |
+| **2** | **Hullyeah** | ~1.0 MB | Mesh conditioning, pure-quad retopology, decimation, **UV atlas / PBR baking**, and **collision hulls (`coacd_hull`)** for game/sim physics |
+| **3** | **BoneDry** | ~1.0 MB | Skeletal rigging and **headless procedural animation** without opening a Blender GUI |
+| **4** | **Jolteon** | ~1.0 MB | Lighting and headless rendering (PBR / *path-traced QA* for automated visual inspection) |
 
-## Routing 3D yang Tepat
+## Right 3D Tool Routing
 
-| Kebutuhan User | Jalur Tool Utama | Alasan |
+| User Need | Primary Pipeline | Rationale |
 | :--- | :--- | :--- |
-| **Part mekanik, casing, 3D print, CAD** | **Sculta** (`--strict` -> `.step` / `.3mf` / `.stl`) | Geometri presisi *watertight*, RAM 6-14 MB, nol GPU |
-| **Aset 3D game/web lengkap (UV, fisika, rig prosedural)** | **Sculta -> Hullyeah -> BoneDry -> Jolteon** -> ekspor `.glb` | Pabrik aset 3D *headless* penuh ~4-5 MB, langsung siap dimuat ke **Three.js / React Three Fiber / `<model-viewer>`** atau game engine |
-| **Sculpting organik bebas, animasi akting karakter detail, look-dev film studio** | **Blender / Mixamo** | Pipeline prosedural *headless* unggul di kecepatan & otomasi agen, tetapi sculpting artistik dan pengarahan animasi sinematik tetap lebih presisi di Blender GUI |
+| **Mechanical parts, enclosures, 3D printing, CAD** | **Sculta** (`--strict` -> `.step` / `.3mf` / `.stl`) | Precision watertight geometry, `6-14 MB` RAM, zero GPU needed |
+| **Full game/web 3D assets (UVs, physics, procedural rig)** | **Sculta -> Hullyeah -> BoneDry -> Jolteon** -> `.glb` export | Full headless 3D asset factory (`~4-5 MB`), ready directly for **Three.js / React Three Fiber / `<model-viewer>`** or game engines |
+| **Organic freeform sculpting, expressive character acting, film look-dev** | **Blender / Mixamo** | Headless procedural excels at speed & agent automation; artistic sculpting and cinematic direction still shine in Blender GUI |
 
-## Alur Kerja Implementasi (Generate -> Condition -> Rig -> QA -> Export)
+## Implementation Workflow (Generate -> Condition -> Rig -> QA -> Export)
 
-1. **Siapkan runtime MCP / CLI**:
-   - Sambungkan `npx -p sculta-3d sculta-mcp` (4 tool inti: `eval`, `inspect`, `tx`, `export`; skema ~900 token) atau install skill resminya lewat `npx skills add wrong-nebula/sculta` (atau biner native Rust / WASM `sculta-3d`).
-2. **Rakit geometri dengan *Sculta-Pipe***:
-   - Gunakan operasi berantai deklaratif (`box(40, 24, 20) | bevel(...) | shell(...) | cut(...)`) dengan *semantic selectors*, hindari manipulasi indeks vertex manual.
-3. **Kondisikan mesh & animasi (opsional sesuai kebutuhan)**:
-   - Jalankan **Hullyeah** bila butuh `uv_atlas()`, PBR baking, retopologi, atau `coacd_hull()` untuk kolisi fisika.
-   - Jalankan **BoneDry** untuk rigging tulang dan animasi prosedural *headless* sebelum ekspor `.glb`.
-4. **Wajib validasi manifold (`--strict`) & *Visual Self-Check* 4 sudut**:
-   - Biarkan `--strict` aktif agar tidak ada mesh bolong; gunakan transaksi `tx` rollback jika boolean gagal.
-   - Render preview ortografik 4 sudut (**`FRONT`**, **`SIDE`**, **`TOP`**, **`ISO`**) atau QA render via **Jolteon** untuk memverifikasi proporsi sebelum ekspor akhir.
-5. **Ekspor & integrasikan ke web**:
-   - **Web / Three.js / `<model-viewer>`**: ekspor `.glb` dengan sumbu `Y-up` (`--to-up y`) dan muat langsung ke Three.js/R3F untuk kontrol orbit, *scroll-driven animation*, atau playback animasi rig dari `BoneDry`.
-   - **CAD / 3D Print**: ekspor `.step` (AP214), `.3mf`, atau `.stl` dengan satuan eksplisit (`--from-unit` / `--to-unit`).
+1. **Set up MCP / CLI runtime**:
+   - Wire `npx -p sculta-3d sculta-mcp` (4 core tools: `eval`, `inspect`, `tx`, `export`; `~900` token schema) or install the official skill via `npx skills add wrong-nebula/sculta` (or native Rust binary / WASM `sculta-3d`).
+2. **Compose geometry with *Sculta-Pipe***:
+   - Chain declarative operations (`box(40, 24, 20) | bevel(...) | shell(...) | cut(...)`) with semantic selectors; avoid manual vertex-index manipulation.
+3. **Condition mesh & animate (as needed)**:
+   - Run **Hullyeah** for `uv_atlas()`, PBR baking, retopology, or `coacd_hull()` physics collision hulls.
+   - Run **BoneDry** for skeletal rigging and headless procedural animations before `.glb` export.
+4. **Enforce manifold validation (`--strict`) & 4-angle visual self-check**:
+   - Keep `--strict` enabled to block non-manifold meshes; use `tx` rollback when a boolean fails.
+   - Render 4 orthographic previews (**`FRONT`**, **`SIDE`**, **`TOP`**, **`ISO`**) or **Jolteon** QA renders to verify proportions before final export.
+5. **Export & integrate into web**:
+   - **Web / Three.js / `<model-viewer>`**: export `.glb` in `Y-up` (`--to-up y`) and load directly in Three.js/R3F for orbit controls, scroll-driven motion, or `BoneDry` rig playback.
+   - **CAD / 3D Print**: export `.step` (AP214), `.3mf`, or `.stl` with explicit units (`--from-unit` / `--to-unit`).
 
-## Gotchas (Jebakan Umum)
+## Gotchas
 
-- **Menganggap hasil prosedural *headless* identik dengan sculpting artistik Blender**: Pipeline 4 modul Rust sangat ideal untuk otomasi agen, aset hard-surface/prosedural, dan animasi web/game ringan; untuk karakter organik berdetail tinggi atau film sinematik, tetap arahkan ke Blender + Mixamo.
-- **Kepatuhan lisensi GPL-3.0**: Repositori `wrong-nebula/sculta` berlisensi **GPL-3.0**. Aman dipakai sebagai CLI/MCP tool internal saat development, tetapi cek kewajiban GPL-3.0 sebelum menanamkan binari/WASM-nya di dalam produk *closed-source* yang didistribusikan.
-- **Mematikan `--strict` sembarangan**: Exit code `3` menandakan mesh gagal validasi *manifold* (berpotensi bolong di slicer/engine). Perbaiki operasi boolean atau rollback lewat `tx` daripada memaksa `--no-strict`.
-- **Salah sumbu atas (*Y-up* vs *Z-up*) saat masuk Three.js**: CAD memakai `Z-up`, sedangkan glTF/Three.js memakai `Y-up`. Selalu konversi axis (`--from-up` / `--to-up`) sebelum ekspor `.glb` agar objek tidak rebah di browser.
+- **Expecting headless procedural output to match artistic Blender sculpting**: The 4-module Rust pipeline excels at agent automation, hard-surface/procedural assets, and lightweight web/game animation; route detailed organic characters and cinematic films to Blender + Mixamo.
+- **GPL-3.0 license compliance**: `wrong-nebula/sculta` is licensed under **GPL-3.0**. Safe as an internal CLI/MCP dev tool; verify GPL-3.0 obligations before embedding its binary/WASM inside a distributed closed-source product.
+- **Disabling `--strict` blindly**: Exit code `3` indicates a non-manifold mesh (likely holes in slicers/engines). Fix the boolean or roll back via `tx` instead of forcing `--no-strict`.
+- **Axis mismatch (`Y-up` vs `Z-up`) in Three.js**: CAD uses `Z-up` while glTF/Three.js uses `Y-up`. Always convert axes (`--from-up` / `--to-up`) before exporting `.glb` so models do not tip sideways in browsers.

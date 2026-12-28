@@ -3,29 +3,29 @@ name: redis-cache-aside-architecture
 description: Design and implement Redis caching using the Cache-Aside pattern to speed up read-heavy APIs and reduce database load while preserving data consistency and resilience. Use whenever the user asks to speed up slow database queries, add Redis caching, design a cache-aside flow, configure TTL/invalidation, or prevent cache stampedes and Redis downtime outages.
 ---
 
-# Redis Cache-Aside Architecture (Gudang vs Meja Kerja)
+# Redis Cache-Aside Architecture (Warehouse vs Workbench)
 
-Treat the primary database as permanent disk storage (*gudang*, ~200 ms) and Redis as fast in-memory RAM cache (*meja kerja*, ~2 ms) that complements (never replaces) the database on read-heavy workloads.
+Treat the primary database as permanent disk storage (*warehouse*, ~200 ms) and Redis as fast in-memory RAM cache (*workbench*, ~2 ms) that accelerates — never replaces — the database for read-heavy workloads.
 
-## Kapan Digunakan
+## When to Use
 
-- Endpoint atau query baca (*read-heavy*) sering dipanggil berulang untuk data yang sama (katalog produk, profil publik, konfigurasi, hasil agregasi dashboard, sesi, atau *rate limit*).
-- Database utama mulai terbebani oleh query berulang yang bisa dijawab dari RAM dalam hitungan milidetik.
-- Jangan pasang Redis dulu jika dataset masih sangat kecil, query sudah < 20 ms dengan indeks database yang benar, atau data selalu berubah di setiap bacaan (*write-heavy* tanpa pengulangan baca).
+- Read-heavy endpoints repeatedly querying the same data (product catalogs, public profiles, config, dashboard aggregations, sessions, or rate limits).
+- Primary DB overloaded by repeated reads that can be served from RAM in milliseconds.
+- Skip Redis when datasets are tiny, indexed DB queries already finish in `< 20 ms`, or data changes on every read (*write-heavy* with low read reuse).
 
-## Alur Cache-Aside Standar
+## Standard Cache-Aside Flow
 
-1. **Cek Redis terlebih dahulu (`GET key`)**:
-   - **Cache Hit**: Data ditemukan di RAM -> langsung kembalikan ke user tanpa menyentuh database utama (*DB idle*).
-   - **Cache Miss**: Data belum ada atau sudah kedaluwarsa -> lanjut ke langkah 2.
-2. **Query Database Utama**: Ambil data otoritatif dari PostgreSQL/MySQL/MongoDB.
-3. **Simpan ke Redis dengan TTL wajib (`SET key value EX <detik>`)**: Tulis hasil ke Redis lengkap dengan batas kedaluwarsa (*Time-To-Live*) + sedikit acakan (*jitter*) sebelum mengembalikannya ke user.
-4. **Invalidasi saat Data Berubah (Write Path)**: Setiap kali terjadi `UPDATE` atau `DELETE` di database, hapus (`DEL key`) atau perbarui key terkait di Redis agar user tidak menerima data basi (*stale*).
+1. **Check Redis first (`GET key`)**:
+   - **Cache Hit**: Found in RAM -> return immediately without hitting the primary DB.
+   - **Cache Miss**: Missing or expired -> proceed to step 2.
+2. **Query Primary Database**: Fetch authoritative data from PostgreSQL/MySQL/MongoDB.
+3. **Write to Redis with mandatory TTL (`SET key value EX <seconds>`)**: Store result with an explicit *Time-To-Live* + small random jitter before returning.
+4. **Invalidate on Writes (Write Path)**: On every DB `UPDATE` or `DELETE`, delete (`DEL key`) or refresh the corresponding Redis key so clients never receive stale data.
 
-## Gotchas (Jebakan Produksi Umum)
+## Gotchas
 
-- **Menganggap Redis sebagai pengganti database utama**: Redis bersifat *in-memory* (volatil jika tanpa konfigurasi persistensi/replikasi khusus). Sumber kebenaran permanen tetap di database utama.
-- **Menyimpan cache tanpa TTL**: RAM Redis akan penuh perlahan hingga memicu *Out-Of-Memory (OOM)* atau eviksi tak terduga. Setiap key cache wajib punya TTL eksplisit sesuai toleransi kesegaran data (misal 60 detik - 15 menit).
-- **Aplikasi ikut mati saat Redis down (*Single Point of Failure*)**: Bungkus panggilan Redis dalam `try/catch` dengan timeout pendek (misal 100-300 ms). Jika Redis gagal dijangkau, log peringatan dan lakukan *graceful fallback* langsung ke database.
-- **Cache Stampede pada key populer**: Saat satu key populer kedaluwarsa dan 100 request datang bersamaan, semuanya menghantam DB sekaligus. Cegah dengan menambahkan *TTL jitter* (acak +/- 10-20%) atau *singleflight / distributed lock* saat mengisi ulang cache.
-- **Key tidak terstruktur (*key collision*)**: Gunakan konvensi namespace yang jelas dan deterministik, misal `app:v1:product:{id}` atau `tenant:{tid}:menu:list`, agar mudah diinvalidasi dan dibersihkan saat skema data berubah.
+- **Treating Redis as the primary database**: Redis is *in-memory* (volatile without dedicated persistence/replication). Keep permanent source of truth in the primary DB.
+- **Caching keys without TTL**: RAM fills steadily until *Out-Of-Memory (OOM)* or unexpected evictions. Set an explicit TTL matched to freshness tolerance (e.g., 60s - 15 min).
+- **App going down when Redis is unavailable (*Single Point of Failure*)**: Wrap Redis calls in `try/catch` with short timeouts (`100-300 ms`). On failure, log a warning and fall back gracefully to the primary DB.
+- **Cache Stampede on hot keys**: When a popular key expires under 100 concurrent requests, all hit the DB at once. Prevent with **TTL jitter** (+/- 10-20%) or *singleflight / distributed locking* during repopulation.
+- **Unstructured keys (*key collision*)**: Use deterministic namespaced keys (e.g., `app:v1:product:{id}`, `tenant:{tid}:menu:list`) for clean invalidation and schema evolution.

@@ -5,69 +5,69 @@ description: Establish disciplined UI color hierarchies (1 to 3+ color levels, 6
 
 # UI Color Levels & 8pt Spacing System
 
-Make any interface look intentional and immediately tidy without changing the content by controlling how many colors compete for attention and enforcing one consistent 8pt spacing scale.
+Make any interface look intentional and tidy without changing its content by limiting competing colors and enforcing one consistent 8pt spacing scale.
 
-## Kapan Digunakan
+## When to Use
 
-- Saat memilih palet warna awal untuk aplikasi, dashboard, landing page, atau design system.
-- Saat layar terasa berantakan, penuh warna yang saling berebut fokus, atau tombol terasa terlalu rapat/melenceng.
-- Saat warna brand (misal merah, hijau, atau kuning) berisiko bentrok dengan warna status `error`, `success`, atau `warning`.
+- Choosing an initial color palette for apps, dashboards, landing pages, or design systems.
+- Cleaning up cluttered screens with too many competing colors or cramped/uneven spacing.
+- Preventing brand colors (e.g., red, green, yellow) from clashing with `error`, `success`, or `warning` states.
 
-## Bagian A: 4 Level Warna di UI
+## Part A: 4 UI Color Levels
 
-Prinsip inti: *"Jumlah warna = jumlah hal yang diminta untuk diperhatikan user."*
+Core principle: *"Number of colors = number of things you ask the user to notice."*
 
-| Level | Skema Warna | Karakter & Kapan Dipakai | Aturan Menjaga Keseimbangan |
+| Level | Color Scheme | Character & When to Use | Balance Rule |
 | :--- | :--- | :--- | :--- |
-| **01** | **1 Warna (Monokrom + Netral)** | Kalem, premium, editorial, atau fintech minimalis | Bangun hierarki dari kontras gelap-terang, tipografi, dan variasi *shade* satu warna utama |
-| **02** | **2 Warna (Brand + Aksi)** | Paling aman dan mudah diingat untuk mayoritas produk | 1 warna untuk identitas brand, 1 warna kontras khusus tombol aksi utama (CTA) |
-| **03** | **3 Warna (Rasio 60-30-10)** | Lebih berkarakter untuk produk konsumen atau dashboard kaya fitur | Jaga disiplin **60%** permukaan netral, **30%** warna sekunder/pendukung, dan **10%** warna aksen/CTA (jangan biarkan 10% menyusup jadi dominan) |
-| **04** | **3+ Warna (Multi-Fungsi)** | Analitik, kategori label, atau produk kolaborasi kompleks | Boleh memakai > 3 warna hanya jika setiap warna punya **tepat satu fungsi tetap** (misal warna per kategori/chart, bukan hiasan acak) |
+| **01** | **1 Color (Monochrome + Neutral)** | Calm, premium, editorial, or minimal fintech | Build hierarchy via light/dark contrast, typography, and shades of one primary hue |
+| **02** | **2 Colors (Brand + Action)** | Safest and most memorable for most products | 1 brand identity hue, 1 high-contrast hue reserved for primary CTA |
+| **03** | **3 Colors (60-30-10 Ratio)** | Expressive consumer apps or feature-rich dashboards | **60%** neutral surfaces, **30%** secondary/supporting hue, **10%** accent/CTA (never let the 10% take over) |
+| **04** | **3+ Colors (Multi-Function)** | Analytics, category tags, or complex collaboration tools | Allow > 3 hues only when each color has **exactly one fixed meaning** (e.g., chart/category codes, never random decoration) |
 
-### Aturan Wajib Warna Semantik (Anti-Tabrakan Brand)
+### Mandatory Semantic Color Rule (No Brand Clash)
 
-- **Jangan biarkan brand mencuri warna status**: Warna `error` (merah), `success` (hijau), dan `warning` (kuning/amber) adalah sinyal sistem, bukan aksen dekoratif.
-- **Jika warna brand sama dengan warna status** (misal brand merah): geser *hue/shade* error agar berbeda, dan **wajib bedakan lewat ikon + bentuk + label teks eksplisit** (bukan warna semata) supaya user langsung bisa membedakan tombol brand vs pesan gagal.
+- **Do not let brand colors hijack status colors**: `error` (red), `success` (green), and `warning` (amber/yellow) are system signals, not decorative accents.
+- **If brand color overlaps a status color** (e.g., red brand): shift error hue/shade distinctly, and **always distinguish via icon + shape + explicit text label** (never color alone).
 
-### Prosedur 5 Langkah Merapikan Warna UI yang Terlalu Ramai (Color Cleanup)
+### 5-Step Color Cleanup Procedure
 
-Saat mengaudit dashboard/aplikasi yang fiturnya lengkap tetapi warnanya penuh (tombol warna-warni, grafik pelangi, abu-abu belang):
+For feature-complete dashboards/apps that look visually noisy (rainbow buttons, rainbow charts, mismatched grays):
 
-1. **Tarik semua tombol ke 1 warna utama**: Beri warna brand utama HANYA pada 1 aksi primer (misal `+ Tambah Order`) dan tab aktif; ubah seluruh tombol sekunder menjadi abu-abu netral.
-2. **Seragamkan warna grafik (Monokromatik)**: Ubah grafik batang warna-warni menjadi gradasi satu warna utama, lalu sorot hanya batang tertinggi/fokus dengan *shade* paling gelap.
-3. **Selaraskan suhu abu-abu (*Tinted Neutrals*)**: Jangan mencampur abu-abu kekuningan/krem dengan abu-abu kebiruan. Beri sentuhan *tint* tipis dari *hue* brand utama ke seluruh latar kartu dan tombol netral agar satu layar terasa menyatu.
-4. **Ganti garis tebal tabel dengan latar tipis**: Hapus *gridlines* kotak gelap pada tabel daftar dan ganti dengan *zebra striping* (warna latar baris selang-seling tipis) atau pemisah horizontal halus.
-5. **Simpan merah khusus masalah**: Jangan pakai merah untuk badge biasa (misal status `"Baru"` -> ubah ke warna brand/netral). Untuk alert error (misal `Pembayaran gagal`), hindari blok merah penuh yang terlalu bising; gunakan latar bersih dengan **ikon merah** yang tegas.
+1. **Pull all buttons to 1 primary color**: Apply brand color strictly to 1 primary action (e.g., `+ New Order`) and active tab; make all secondary buttons neutral gray.
+2. **Make charts monochromatic**: Convert rainbow bar charts into shades of one primary hue, highlighting only the peak/focus bar in the darkest shade.
+3. **Unify gray temperature (*Tinted Neutrals*)**: Never mix warm/cream grays with cool blue grays. Add a subtle tint of the primary brand hue to all neutral card surfaces and buttons so the screen coheres.
+4. **Replace heavy table gridlines with subtle surfaces**: Strip dark box gridlines and use soft zebra striping or whisper-thin horizontal dividers.
+5. **Reserve red strictly for problems**: Never use red for normal badges (move `"New"` to brand/neutral). For error alerts (e.g., `Payment failed`), avoid loud solid red banners; use a clean surface with a crisp **red icon**.
 
-## Bagian B: 5 Aturan Spacing UI (Sistem 8pt)
+## Part B: 6 UI Spacing & Radius Rules (8pt System)
 
-| No | Aturan Spacing | Standar Teknis | Dampak Visual |
+| No | Rule | Technical Standard | Visual Impact |
 | :--- | :--- | :--- | :--- |
-| 1 | **Satu Skala (8pt Grid)** | Gunakan kelipatan 8 (`8px, 16px, 24px, 32px, 48px`; boleh `4px` khusus micro-gap ikon-teks). Hentikan angka acak seperti `13px`, `19px`, atau `27px` | Ritme vertikal dan horizontal langsung terasa teratur |
-| 2 | **Kelompokkan (Hukum Kedekatan)** | Jarak di dalam satu grup rapat (`8px` atau `12px`), jarak antar grup jauh lebih lega (`24px` atau `32px`) | User langsung menangkap elemen mana yang saling berhubungan tanpa butuh garis pembatas |
-| 3 | **Satu Garis Margin** | Semua judul, paragraf, kartu, dan aksi dalam satu kolom dimulai dari sumbu tepi kiri yang sama | Mata memindai dari atas ke bawah dalam satu garis lurus tanpa tersendat |
-| 4 | **Padding Card Rata** | Samakan padding di keempat sisi dalam kartu (`padding: 16px` atau `24px`, bukan atas 12px kiri 20px bawah 8px) | Kartu terlihat seimbang, kokoh, dan profesional |
-| 5 | **Ruang Jempol (Touch Ergonomics)** | Tinggi tombol primer ideal `48px` (minimal `44px`) dengan jarak antar tombol minimal `8px` (`gap: 8px` atau `12px`) | Mencegah salah pencet (*fat-finger error*) di layar HP |
-| 6 | **Concentric Corner Radius** | Sudut kartu luar dan elemen/gambar di dalamnya **tidak boleh sama**: wajib **`R_inner = R_outer - padding`** (misal card `24px`, padding `8px` -> gambar `16px`) | Lengkungan sudut luar dan dalam tetap konsentris/sejajar tanpa celah diagonal yang terasa janggal |
+| 1 | **One Scale (8pt Grid)** | Use multiples of 8 (`8px, 16px, 24px, 32px, 48px`; `4px` only for micro icon-text gaps). Drop arbitrary numbers like `13px`, `19px`, or `27px` | Immediate vertical and horizontal rhythm |
+| 2 | **Group by Proximity** | Tight gap inside groups (`8px` or `12px`), wider gap between groups (`24px` or `32px`) | Users perceive relationships without extra divider lines |
+| 3 | **Single Left Alignment Axis** | Headings, paragraphs, cards, and actions in a column share one crisp left edge | Eyes scan straight down without snagging |
+| 4 | **Even Card Padding** | Match padding on all 4 sides (`padding: 16px` or `24px`, not uneven top/right/bottom/left) | Cards feel balanced, sturdy, and intentional |
+| 5 | **Thumb Clearance (Touch Ergonomics)** | Primary button height `48px` (min `44px`), gap between adjacent buttons `>= 8px` (`8px` or `12px`) | Prevents *fat-finger* mis-taps on phones |
+| 6 | **Concentric Corner Radius** | Outer card and inner image/element must **not** share the same radius: **`R_inner = R_outer - padding`** (e.g., `24px` card, `8px` padding -> `16px` inner image) | Corners stay concentric with zero awkward diagonal gap |
 
-## Bagian C: 3 Detail Visual Polish (Cheap -> Premium)
+## Part C: 3 Micro-Polish Details (Cheap -> Premium)
 
-Layout dan isi yang sama bisa terlihat murahan atau premium hanya dari 3 detail mikro ini (melengkapi *Tinted Neutrals* di Bagian A dan *Concentric Corner Radius* di Bagian B):
+The exact same layout looks cheap or premium based on three micro-details (alongside *Tinted Neutrals* and *Concentric Corner Radius*):
 
-1. **Bayangan Halus & Menyebar (*Softer Shadows*)**: Gunakan `box-shadow` yang terang, lebar, dan berlapis halus (opacity rendah 4-10%, *blur* dan *y-offset* lembut), bukan noda bayangan hitam pekat (*dark smudge*).
-2. **Format Angka & Mata Uang Rapi**: Selalu pakai pemisah ribuan, 2 desimal konsisten, dan ukuran sen/desimal lebih kecil atau sedikit lebih redup (misal `$12,480.50`, `-$4.50`, `+$2,500.00` bukan `$12480.5` atau `-4.5`). Terapkan `font-variant-numeric: tabular-nums` agar daftar angka sejajar vertikal.
-3. **Satu Set Ikon Seragam (Tanpa Emoji)**: Kunci ke satu famili ikon (misal Lucide, Tabler, atau Heroicons) dengan ukuran dan ketebalan *stroke* konsisten; jangan mencampur emoji sistem sebagai ikon fitur atau navigasi UI.
+1. **Softer Shadows**: Use light, wide, softly layered `box-shadow` (4-10% opacity, generous blur and soft y-offset), never harsh black smudges.
+2. **Formatted Numbers & Currency**: Always include thousand separators, consistent 2 decimals, and slightly smaller/muted cents (e.g., `$12,480.50`, `-$4.50`, `+$2,500.00`, not `$12480.5` or `-4.5`). Apply `font-variant-numeric: tabular-nums` so numeric columns align vertically.
+3. **One Uniform Icon Set (No Emoji)**: Lock to one icon family (Lucide, Tabler, or Heroicons) with consistent size and stroke width; never mix system emojis as UI/navigation icons.
 
-## Alur Kerja Implementasi
+## Implementation Workflow
 
-1. **Tetapkan token CSS di `:root`**: Definisikan skala spasi (`--space-1: 4px`, `--space-2: 8px`, `--space-4: 16px`, `--space-6: 24px`, `--space-8: 32px`) dan token warna (netral 60%, sekunder 30%, aksen 10%, serta token semantik terpisah `--color-error`, `--color-success`, `--color-warning`).
-2. **Audit dominasi warna**: Pastikan warna aksen (10%) hanya muncul pada CTA utama, indikator aktif, dan sorotan penting.
-3. **Rapikan spasi sebelum menambah dekorasi**: Samakan margin tepi, buat padding card rata 4 sisi, pisahkan grup dengan `24px` vs `8px` internal, lalu cek tinggi tombol (`48px`) dan gap antar tombol (`>= 8px`).
+1. **Define CSS tokens in `:root`**: Set spacing scale (`--space-1: 4px`, `--space-2: 8px`, `--space-4: 16px`, `--space-6: 24px`, `--space-8: 32px`) and color tokens (60% neutral, 30% secondary, 10% accent, plus separate `--color-error`, `--color-success`, `--color-warning`).
+2. **Audit color dominance**: Confirm the 10% accent appears strictly on primary CTAs, active indicators, and key highlights.
+3. **Fix spacing before decoration**: Align margins, even out 4-side card padding, separate groups with `24px` vs `8px` internal gaps, and verify button height (`48px`) and gap (`>= 8px`).
 
-## Gotchas (Jebakan Umum)
+## Gotchas
 
-- **Warna aksen 10% bocor jadi dominan**: Saat layar makin ramai, developer sering menaruh warna aksen di header, badge, ikon, sekaligus tombol. Kembalikan warna aksen hanya untuk fokus utama agar hierarki tidak runtuh.
-- **Angka spacing "kira-kira" yang saling bertabrakan**: Mencampur `10px`, `14px`, `18px`, dan `22px` membuat layar terasa "aneh" walau sulit ditunjuk penyebabnya. Kunci ke skala kelipatan 8.
-- **Dua tombol berdempetan tanpa jarak (`gap: 0-4px`)**: Di HP, tombol batal dan simpan yang terlalu rapat membuat user sering salah tekan. Wajib beri `gap >= 8px` dan tinggi target `44-48px`.
-- **Mencampur suhu abu-abu (*warm gray* vs *cool gray*)**: Kartu berlatar krem hangat di sebelah tombol abu-abu kebiruan membuat UI terlihat "kotor" tanpa sebab yang jelas. Turunkan semua warna netral dari satu *tint* hue brand yang sama.
-- **Grafik pelangi (*rainbow chart*) untuk satu metrik**: Memberi warna berbeda pada tiap hari (Sen-Min) hanya karena ingin "ramai" mengaburkan titik puncak data. Gunakan gradasi satu warna dan sorot nilai tertinggi saja.
+- **10% accent leaking everywhere**: As screens grow, teams put accent color on headers, badges, icons, and buttons simultaneously. Pull it back to primary focus only.
+- **Clashing arbitrary spacing values**: Mixing `10px`, `14px`, `18px`, and `22px` feels subtly "off". Lock to multiples of 8.
+- **Adjacent buttons touching (`gap: 0-4px`)**: Causes frequent mis-taps on phones. Enforce `gap >= 8px` and `44-48px` target height.
+- **Mixing gray temperatures (warm vs cool)**: Cream cards next to cool blue buttons look muddy. Derive all neutrals from one brand hue tint.
+- **Rainbow charts for one metric**: Different colors per weekday obscure peaks. Use one-hue shading and highlight only the peak value.

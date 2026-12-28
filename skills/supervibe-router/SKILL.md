@@ -5,40 +5,40 @@ description: Master orchestrator and directory map for the SuperVibe Skill pack.
 
 # SuperVibe Skill Router (Master Orchestrator)
 
-Peta utama untuk memilih dan membaca hanya 1-3 skill paling relevan dari `skills/` (Core SuperVibe) atau `vendor-skills/` (repositori upstream lengkap dengan `scripts/`, `references/`, `data/`, dan `assets/`) sesuai tahap pengembangan.
+Central routing map for selecting and loading only the 1-3 most relevant skills from `skills/` (Core SuperVibe) or `vendor-skills/` (full upstream repositories with `scripts/`, `references/`, `data/`, and `assets/`) based on the active development stage.
 
-## Aturan Routing Wajib
+## Mandatory Routing Rules
 
-1. **Jangan memuat semua skill sekaligus**: Pilih maksimal 1-3 skill yang paling cocok dengan tugas aktif agar konteks tetap ringan.
-2. **Prioritaskan `skills/` (Core) untuk panduan cepat**, dan buka `vendor-skills/` ketika membutuhkan skrip, template, dataset, hooks, atau panduan mendalam dari repo upstream.
-3. **Verifikasi path sebelum membaca**: Selalu baca `SKILL.md` target (dan `references/` atau `scripts/` di dalamnya jika diperlukan) sebelum menulis kode.
-4. **Resolusi path lintas mode instalasi**: Saat dipakai dari proyek lain (via `npx skills`, `./install.sh`, atau `.\install.ps1`), akses core skill sebagai folder saudara relatif terhadap lokasi `supervibe-router/SKILL.md` (`../<nama-skill>/SKILL.md`), dan akses `vendor-skills/` relatif dari root repo (`../../vendor-skills/...`) hanya jika direktori tersebut tersedia secara lokal. Jika `vendor-skills/` belum diunduh (`--with-vendor` / `-WithVendor` belum dijalankan), langsung gunakan core skill padanannya (`../<nama-skill>/SKILL.md`) tanpa gagal.
+1. **Never load all skills at once**: Pick at most 1-3 skills matching the active task to keep context lean.
+2. **Prefer `skills/` (Core) for fast guidance**: Open `vendor-skills/` only when you need full upstream scripts, templates, datasets, hooks, or deep reference docs.
+3. **Verify paths before reading**: Always read the target `SKILL.md` (and any relevant `references/` or `scripts/`) before writing code.
+4. **Cross-install path resolution**: When invoked from another project (via `npx skills`, `./install.sh`, or `.\install.ps1`), resolve core skills as sibling directories relative to `supervibe-router/SKILL.md` (`../<skill-name>/SKILL.md`), and resolve `vendor-skills/` relative to the repo root (`../../vendor-skills/...`) only if present locally. If `vendor-skills/` is not cloned (`--with-vendor` / `-WithVendor` was not run), fall back directly to the matching core skill (`../<skill-name>/SKILL.md`) without failing.
 
-## Peta Direktori Berdasarkan Tahap Pengembangan
+## Directory Map by Development Stage
 
-| Tahap / Kebutuhan | Core Skill (`skills/`) | Vendor Skill & Aset (`vendor-skills/`) |
+| Stage / Need | Core Skill (`skills/`) | Vendor Skill & Assets (`vendor-skills/`) |
 | :--- | :--- | :--- |
-| **1. Init Proyek & Pilih Stack** | `skills/vibe-coding-framework-selector/SKILL.md` | `vendor-skills/superpowers/skills/brainstorming/SKILL.md` |
-| **2. Disiplin Kerja, Planning, TDD & Anti-Slop** | `skills/lean-engineering-workflow/SKILL.md` | `vendor-skills/ponytail/skills/`, `vendor-skills/mattpocock/skills/`, `vendor-skills/superpowers/skills/`, `vendor-skills/anti-slop/skills/`, `vendor-skills/cursor-plugins/pstack/` |
-| **3. Codebase Besar & Hemat Token** | `skills/codegraph-local-indexing/SKILL.md` | `vendor-skills/codegraph/`, `vendor-skills/caveman/plugins/caveman/skills/`, `vendor-skills/claude-mem/.claude/skills/` |
-| **4. Desain UI, Warna, Spacing & Polish** | `skills/ui-color-and-spacing/SKILL.md`, `skills/ux-handoff-checklist/SKILL.md`, `skills/responsive-layout-foundations/SKILL.md` | `vendor-skills/ui-ux-pro-max/.claude/skills/` (termasuk `data/`, `scripts/`, `templates/`), `vendor-skills/antialgorithm/SKILL.md` |
-| **5. Mobile Web / PWA & Interaksi** | `skills/mobile-app-feel-ui/SKILL.md`, `skills/perceived-performance-ux/SKILL.md` | `vendor-skills/anti-slop/skills/antislop-layoutmobile/SKILL.md` |
-| **6. Desktop, SaaS Workspace & Komponen UI** | `skills/saas-webapp-ui-patterns/SKILL.md`, `skills/desktop-navigation-patterns/SKILL.md`, `skills/ui-selection-controls/SKILL.md`, `skills/ui-pagination-patterns/SKILL.md`, `skills/draggable-dashboard-grid/SKILL.md` | `vendor-skills/ui-ux-pro-max/.claude/skills/design-system/SKILL.md` |
-| **7. Efek Web, Scroll & Visual Escape Hatch** | `skills/premium-web-effects/SKILL.md`, `skills/visual-layout-escape-hatch/SKILL.md` | `vendor-skills/scrolltide-ai-studio/skills/scrolltide-ai-studio/SKILL.md` (`library/`, `patterns/`, `scripts/`) |
-| **8. Login UI & Sistem Autentikasi** | `skills/interactive-login-auth-ui/SKILL.md` | `vendor-skills/better-auth/better-auth/` (`best-practices`, `create-auth`, `emailAndPassword`, `twoFactor`, `organization`) |
-| **9. Backend: Cache, Transaksi & Pembayaran** | `skills/redis-cache-aside-architecture/SKILL.md`, `skills/idempotent-transactions-prg/SKILL.md`, `skills/ui-pagination-patterns/SKILL.md` | - |
-| **10. Keamanan Aplikasi & Audit Pra-Deploy** | `skills/vibe-coding-security-guard/SKILL.md` | `vendor-skills/vibesec/SKILL.md`, `vendor-skills/better-auth/security/SKILL.md` |
-| **11. Testing Browser & Verifikasi UI** | `skills/lean-engineering-workflow/SKILL.md` | `vendor-skills/playwright-skill/skills/playwright-skill/SKILL.md`, `vendor-skills/agent-browser/skills/agent-browser/SKILL.md` |
-| **12. Model 3D, Visualisasi & Video Pendek** | `skills/procedural-3d-sculta-workflow/SKILL.md` | `vendor-skills/sculta/skills/sculta/SKILL.md`, `vendor-skills/visualize/SKILL.md`, `vendor-skills/claude-shorts-skills/skills/`, `vendor-skills/sprite-stacking/SKILL.md` |
-| **13. Copywriting & Dokumentasi Alami** | `skills/ux-handoff-checklist/SKILL.md` | `vendor-skills/humanizer/skills/humanizer/SKILL.md`, `vendor-skills/anti-slop/skills/antislop-copywriting/SKILL.md` |
+| **1. Project Init & Stack Selection** | `skills/vibe-coding-framework-selector/SKILL.md` | `vendor-skills/superpowers/skills/brainstorming/SKILL.md` |
+| **2. Engineering Discipline, Planning, TDD & Anti-Slop** | `skills/lean-engineering-workflow/SKILL.md` | `vendor-skills/ponytail/skills/`, `vendor-skills/mattpocock/skills/`, `vendor-skills/superpowers/skills/`, `vendor-skills/anti-slop/skills/`, `vendor-skills/cursor-plugins/pstack/` |
+| **3. Large Codebases & Token Savings** | `skills/codegraph-local-indexing/SKILL.md` | `vendor-skills/codegraph/`, `vendor-skills/caveman/plugins/caveman/skills/`, `vendor-skills/claude-mem/.claude/skills/` |
+| **4. UI Design, Color, Spacing & Polish** | `skills/ui-color-and-spacing/SKILL.md`, `skills/ux-handoff-checklist/SKILL.md`, `skills/responsive-layout-foundations/SKILL.md` | `vendor-skills/ui-ux-pro-max/.claude/skills/` (includes `data/`, `scripts/`, `templates/`), `vendor-skills/antialgorithm/SKILL.md` |
+| **5. Mobile Web / PWA & Interactions** | `skills/mobile-app-feel-ui/SKILL.md`, `skills/perceived-performance-ux/SKILL.md` | `vendor-skills/anti-slop/skills/antislop-layoutmobile/SKILL.md` |
+| **6. Desktop, SaaS Workspace & UI Components** | `skills/saas-webapp-ui-patterns/SKILL.md`, `skills/desktop-navigation-patterns/SKILL.md`, `skills/ui-selection-controls/SKILL.md`, `skills/ui-pagination-patterns/SKILL.md`, `skills/draggable-dashboard-grid/SKILL.md` | `vendor-skills/ui-ux-pro-max/.claude/skills/design-system/SKILL.md` |
+| **7. Web Effects, Scroll & Visual Escape Hatch** | `skills/premium-web-effects/SKILL.md`, `skills/visual-layout-escape-hatch/SKILL.md` | `vendor-skills/scrolltide-ai-studio/skills/scrolltide-ai-studio/SKILL.md` (`library/`, `patterns/`, `scripts/`) |
+| **8. Login UI & Authentication Systems** | `skills/interactive-login-auth-ui/SKILL.md` | `vendor-skills/better-auth/better-auth/` (`best-practices`, `create-auth`, `emailAndPassword`, `twoFactor`, `organization`) |
+| **9. Backend: Cache, Transactions & Payments** | `skills/redis-cache-aside-architecture/SKILL.md`, `skills/idempotent-transactions-prg/SKILL.md`, `skills/ui-pagination-patterns/SKILL.md` | - |
+| **10. App Security & Pre-Deploy Audit** | `skills/vibe-coding-security-guard/SKILL.md` | `vendor-skills/vibesec/SKILL.md`, `vendor-skills/better-auth/security/SKILL.md` |
+| **11. Browser Testing & UI Verification** | `skills/lean-engineering-workflow/SKILL.md` | `vendor-skills/playwright-skill/skills/playwright-skill/SKILL.md`, `vendor-skills/agent-browser/skills/agent-browser/SKILL.md` |
+| **12. 3D Models, Visualization & Short Videos** | `skills/procedural-3d-sculta-workflow/SKILL.md` | `vendor-skills/sculta/skills/sculta/SKILL.md`, `vendor-skills/visualize/SKILL.md`, `vendor-skills/claude-shorts-skills/skills/`, `vendor-skills/sprite-stacking/SKILL.md` |
+| **13. Copywriting & Natural Docs** | `skills/ux-handoff-checklist/SKILL.md` | `vendor-skills/humanizer/skills/humanizer/SKILL.md`, `vendor-skills/anti-slop/skills/antislop-copywriting/SKILL.md` |
 
-## Alur Eksekusi Singkat
+## Quick Execution Flow
 
-1. Identifikasi fase tugas user dari tabel di atas.
-2. Buka 1-3 `SKILL.md` tujuan (beserta `references/` atau `scripts/` yang relevan di direktori tersebut).
-3. Jalankan tugas mengikuti aturan skill yang dipilih, dan wajib aktifkan `skills/vibe-coding-security-guard/SKILL.md` sebelum merilis fitur yang menyentuh auth, database, API key, atau pembayaran.
+1. Match the user's task stage from the table above.
+2. Open 1-3 target `SKILL.md` files (plus any relevant `references/` or `scripts/` inside those directories).
+3. Execute following the selected skill rules. Always load `skills/vibe-coding-security-guard/SKILL.md` before shipping features touching auth, database, API keys, or payments.
 
 ## Gotchas
 
-- **Jangan membuka lebih dari 3 skill berat sekaligus**: Memuat seluruh `vendor-skills/` dalam satu sesi akan menghabiskan jendela konteks dengan cepat.
-- **Jangan mencampur skill yang fungsinya sama**: Misalnya cukup pilih salah satu antara `skills/vibe-coding-security-guard` atau `vendor-skills/vibesec` sesuai kedalaman yang dibutuhkan.
+- **Never open more than 3 heavy skills in one turn**: Loading all of `vendor-skills/` quickly exhausts the context window.
+- **Avoid stacking overlapping skills**: Pick one skill per role (e.g., either `skills/vibe-coding-security-guard` or `vendor-skills/vibesec`, depending on required depth).

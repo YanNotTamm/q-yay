@@ -5,37 +5,37 @@ description: Build customizable modular dashboard grids where users drag widgets
 
 # Draggable Snap-to-Grid Dashboard
 
-Enable users to build their own dashboard view by dragging modular widgets into a responsive CSS Grid where neighboring cards smoothly spring aside (FLIP animation) and lock neatly into place.
+Let users build their own dashboard view by dragging modular widgets into a responsive CSS Grid where neighboring cards smoothly spring aside (FLIP animation) and snap neatly into slots.
 
-## Kapan Digunakan
+## When to Use
 
-- User meminta dashboard modular yang bisa diatur sendiri oleh pengguna (misal: dashboard guru, admin, analitik, workspace personal, atau bento grid interaktif).
-- User ingin interaksi drag-and-drop widget dengan animasi geser halus (*spring out of the way*) dan *snap to grid*.
-- Jangan gunakan untuk halaman laporan statis yang tidak pernah perlu diatur ulang oleh pengguna.
+- Modular dashboards customizable by users (teacher, admin, analytics, personal workspace, or interactive bento grids).
+- Drag-and-drop widget interactions with smooth spring reflow and snap-to-grid placement.
+- Skip for static reports that users never rearrange.
 
-## Arsitektur Komponen Inti
+## Core Component Architecture
 
-| Komponen | Peran | Standar Implementasi Teknis |
+| Component | Role | Technical Standard |
 | :--- | :--- | :--- |
-| **Responsive Grid Canvas** | Wadah utama kartu/widget | CSS Grid (`display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px;`) dengan span kolom per ukuran widget (`col-span-4`, `col-span-6`, `col-span-12`) |
-| **Widget Palette / Dock** | Panel samping berisi katalog widget yang bisa ditarik masuk | Sidebar atau drawer berisi kartu pratinjau ringan; saat ditarik ke canvas, buat instance widget baru dan nonaktifkan/tandai jika widget bersifat unik |
-| **Pointer Drag Engine** | Menangani drag seragam di mouse & touch | Gunakan Pointer Events (`pointerdown`, `pointermove`, `pointerup`, `setPointerCapture`) pada drag handle; kloning/angkat kartu melayang (`position: fixed`, `scale(1.03)`, bayangan elevasi) |
-| **FLIP Spring Reflow** | Membuat widget lain bergeser mulus (*spring out of the way*) | Sebelum mengubah urutan DOM/slot, simpan `getBoundingClientRect()` semua sibling (**First**), pindahkan placeholder ke target baru (**Last**), hitung selisih `dx/dy` lalu pasang `transform: translate(dx, dy)` tanpa transisi (**Invert**), lalu animasikan ke `translate(0, 0)` dengan kurva spring `cubic-bezier(0.22, 1.2, 0.36, 1)` (**Play**) |
-| **Snap Placeholder (Ghost)** | Menunjukkan persis ke mana widget akan jatuh | Slot bayangan berbingkai putus-putus (`border: 2px dashed`) seukuran widget yang diseret agar titik *snap* selalu jelas sebelum dilepas |
-| **Layout Persistence & Controls** | Menyimpan susunan user dan mencegah geser tak sengaja | Simpan array urutan & ukuran widget (`[{ id, type, colSpan }]`) ke `localStorage` atau API; sediakan tombol **Customize / Done** (mode kunci) dan **Reset Default** |
+| **Responsive Grid Canvas** | Primary container for cards/widgets | CSS Grid (`display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px;`) with column spans per widget (`col-span-4`, `col-span-6`, `col-span-12`) |
+| **Widget Palette / Dock** | Side panel listing draggable widgets | Sidebar/drawer with lightweight preview cards; dragging onto canvas spawns a widget instance (disable/mark unique widgets already placed) |
+| **Pointer Drag Engine** | Unified mouse & touch dragging | Pointer Events (`pointerdown`, `pointermove`, `pointerup`, `setPointerCapture`) on drag handles; lift a floating clone (`position: fixed`, `scale(1.03)`, elevated shadow) |
+| **FLIP Spring Reflow** | Smoothly moves sibling widgets out of the way | Capture `getBoundingClientRect()` of all siblings (**First**), move placeholder to target (**Last**), compute `dx/dy` and apply `transform: translate(dx, dy)` without transition (**Invert**), animate to `translate(0, 0)` with `cubic-bezier(0.22, 1.2, 0.36, 1)` (**Play**) |
+| **Snap Placeholder (Ghost)** | Shows exact drop slot | Dashed slot (`border: 2px dashed`) matching dragged widget dimensions so drop target stays unambiguous before release |
+| **Layout Persistence & Controls** | Saves user arrangement and prevents accidental drags | Persist ordered widget array (`[{ id, type, colSpan }]`) to `localStorage` or API; provide **Customize / Done** lock toggle and **Reset Default** |
 
-## Alur Kerja Implementasi
+## Implementation Workflow
 
-1. **Definisikan skema data layout**: Simpan daftar widget aktif sebagai array state bersih (`id`, `type`, `colSpan`, `rowSpan`) agar grid selalu dirender dari satu sumber kebenaran (*single source of truth*).
-2. **Bangun CSS Grid + Drag Handle eksplisit**: Sediakan ikon pegangan (`::` / `grip`) di header tiap widget agar tombol, link, atau input di dalam isi widget tetap bisa diklik normal tanpa memicu drag.
-3. **Implementasikan FLIP reflow saat hover target**: Saat kursor melewati titik tengah widget target lain, jalankan siklus FLIP agar seluruh kartu tetangga bergeser mulus dan tidak melompat kasar (*layout jump*).
-4. **Tambahkan *snap* saat lepas (`pointerup`)**: Animasikan kartu melayang menuju koordinat *ghost placeholder*, lalu hapus gaya melayang dan simpan state baru.
-5. **Sediakan mode edit & kontrol aman**: Berikan toggle **Edit Layout** (opsional untuk dashboard produksi), tombol **Hapus/Sembunyikan widget**, **Reset Layout**, serta tombol naik/turun via keyboard (`ArrowUp/Down/Left/Right` + `Space`) untuk aksesibilitas.
+1. **Define layout schema**: Store active widgets as a clean state array (`id`, `type`, `colSpan`, `rowSpan`) as the single source of truth.
+2. **Build CSS Grid + explicit drag handle**: Put a grip handle (`::` / `grip`) in each widget header so internal buttons, links, and inputs remain clickable without triggering drag.
+3. **Trigger FLIP reflow on target hover**: When the pointer crosses a sibling widget's midpoint, run FLIP so neighbors glide aside instead of jumping abruptly.
+4. **Snap cleanly on `pointerup`**: Animate the floating card to the ghost placeholder coordinates, clear floating styles, and persist new state.
+5. **Add safe edit controls & keyboard support**: Provide **Edit Layout** toggle (for production dashboards), **Remove/Hide widget**, **Reset Layout**, and keyboard reorder (`ArrowUp/Down/Left/Right` + `Space`).
 
-## Gotchas (Jebakan Umum)
+## Gotchas
 
-- **Layar HP tidak bisa di-scroll saat menyentuh widget**: Pasang `touch-action: none` HANYA pada elemen **drag handle**, bukan pada seluruh kartu widget.
-- **Teks di dalam kartu ikut terblokir saat drag**: Tambahkan `user-select: none` pada `body` selama status `.is-dragging` aktif, lalu hapus saat `pointerup`.
-- **FLIP patah jika ada transisi CSS lain pada `transform`**: Pastikan animasi hover pada kartu dimatikan saat `.is-dragging` berlangsung agar tidak bentrok dengan kalkulasi FLIP.
-- **Widget yang ditarik dari sidebar gagal *cancel* jika dilepas di luar grid**: Jika titik lepas berada di luar bounding box grid canvas, animasikan kembali ke sidebar atau batalkan penambahan secara bersih tanpa meninggalkan *ghost placeholder* tersangkut.
-- **Susunan rusak di layar sempit (mobile)**: Di viewport `< 768px`, ubah grid menjadi 1 kolom vertikal (`grid-template-columns: 1fr`) dan prioritaskan tombol urutan naik/turun daripada drag 2D yang sempit.
+- **Mobile scrolling blocked when touching widgets**: Apply `touch-action: none` strictly on the **drag handle**, never the whole widget card.
+- **Accidental text selection while dragging**: Add `user-select: none` on `body` during `.is-dragging` and remove it on `pointerup`.
+- **FLIP broken by competing CSS `transform` transitions**: Disable card hover transforms while `.is-dragging` is active so they do not clash with FLIP calculations.
+- **Palette drag stuck if dropped outside grid**: If drop lands outside the grid bounding box, animate back or cancel cleanly with no leftover ghost placeholder.
+- **Broken layout on narrow mobile screens**: Below `768px`, collapse to a 1-column stack (`grid-template-columns: 1fr`) and prefer up/down reorder buttons over cramped 2D dragging.

@@ -1,49 +1,49 @@
 ---
 name: interactive-login-auth-ui
-description: Design and build memorable, tactile login, PIN, and OTP verification screens using four proven interactive presets (Soft Neumorphic OTP, Liquid-Wave Split Auth, Brass Key 3D Cutaway Padlock PIN, and KeyLock Dual-Mode Password+OTP). Use whenever the user asks for a login page, auth screen, OTP verification UI, PIN admin access, or interactive authentication animations.
+description: Design and build memorable, tactile login, PIN, and OTP verification screens using five proven interactive presets (Soft Neumorphic OTP, Liquid-Wave Split Auth, Brass Key 3D Cutaway Padlock PIN, KeyLock Dual-Mode Password+OTP, and Orbital Ring Morph OTP). Use whenever the user asks for a login page, auth screen, OTP verification UI, PIN admin access, or interactive authentication animations.
 ---
 
 # Interactive Login & Auth UI Presets
 
-Build high-craft authentication screens that feel tactile and unmistakable by choosing one of four battle-tested interactive presets instead of a plain generic login box.
+Build tactile, unmistakable authentication screens using five battle-tested interactive presets instead of plain generic login boxes.
 
-## Kapan Digunakan
+## When to Use
 
-- User meminta desain atau kode halaman **Login**, **Register / Forgot Password**, **Verifikasi OTP 6-digit**, atau **PIN Akses Owner/Admin**.
-- User ingin layar autentikasi punya karakter visual kuat, animasi umpan balik error/sukses yang memuaskan, serta tetap aman dan rapi di HP maupun desktop.
-- Jika user tidak menyebutkan gaya spesifik, tawarkan secara singkat 4 preset di bawah ini (atau pilih langsung yang paling cocok dengan konteks produk).
+- Designing or coding **Login**, **Register / Forgot Password**, **6-digit OTP Verification**, or **Owner/Admin PIN** screens.
+- Auth views needing strong visual character, satisfying error/success feedback, and solid mobile + desktop ergonomics.
+- When no style is specified, briefly offer the presets below (or pick the best fit for the product context).
 
-## 5 Preset Desain Login & Auth
+## 5 Login & Auth Design Presets
 
-| Preset | Nama Gaya | Cocok Untuk | Ciri Visual & Micro-Interaction Utama |
+| Preset | Style Name | Best For | Visual Signature & Micro-Interactions |
 | :--- | :--- | :--- | :--- |
-| **A** | **Soft Neumorphic OTP** | Verifikasi 2FA / SMS / WhatsApp OTP pada aplikasi mobile & fintech | Kartu *soft UI* timbul/cekung (Light & Dark toggle), ikon perisai (*shield*) di puncak, 6 kotak digit membulat (fokus lavender/ungu, error merah + *shake*, sukses mengalir + hijau), timer `Resend code in 0:xx`, dan keypad numerik T9 timbul lengkap dengan ikon biometrik & *backspace* |
-| **B** | **Liquid-Wave Split Auth** | Portal perusahaan, SaaS, & aplikasi konsumen dengan alur Login + Register + Lupa Sandi | Panel gelombang cair (*liquid wave* kurva *quadratic Bézier* penuh) yang menyapu kartu saat berpindah **Login ↔ Register**, ilustrasi brand ber-efek *parallax*, validasi error bergetar, serta animasi status terhubung saat berhasil masuk |
-| **C** | **Brass Key & 3D Cutaway Padlock PIN** | Akses Owner Admin, brankas keuangan, atau panel kontrol internal berkeamanan tinggi | Nuansa *neumorphic* taktil dengan visual kunci kuningan & gembok *cutaway* 3D; tiap digit PIN 6-angka memahat kedalaman gerigi bilah kunci, lalu menyatu menguji 6 pin silinder berurutan (*jam* + mundur jika salah; tangkai gembok terbuka jadi lencana emerald + konfeti + SFX mekanis halus jika benar) |
-| **D** | **KeyLock Dual-Mode (Password + OTP)** | Aplikasi yang menyediakan opsi masuk via Password maupun OTP 6-digit dalam satu layar | Tab switch **Password** & **OTP 6-Digit** dengan mekanisme kunci emas + gembok menyatu (tiap karakter password memotong gerigi kunci; efek *shatter*/buka saat benar & *jam* saat salah; animasi angka terbang untuk autofill OTP), plus Light/Dark mode dan SFX mekanis opsional |
-| **E** | **Orbital Ring Morph OTP** | Verifikasi OTP / Passcode 4-6 digit yang sangat halus & *zero-dependency* di web | Pure HTML/CSS/JS tanpa library (`inputmode="numeric"`, `autocomplete="one-time-code"`): setelah kode benar diketik/di-paste, baris kotak melayang membentuk lingkaran (*orbit* via `cos`/`sin` + `transform`), berputar mengelilingi pusat, menyala hijau (`#30d158`), lalu melipat menjadi satu *glowing tile* centang sukses + tombol `Continue` |
+| **A** | **Soft Neumorphic OTP** | 2FA / SMS / WhatsApp OTP on mobile & fintech apps | Soft UI raised/recessed card (Light & Dark toggle), top shield icon, 6 rounded digit boxes (lavender focus, red shake error, green success sweep), `Resend code in 0:xx` timer, tactile T9 keypad with biometric & backspace keys |
+| **B** | **Liquid-Wave Split Auth** | Company portals, SaaS, consumer apps with Login + Register + Forgot Password | Full *quadratic Bézier* liquid wave panel sweeping across the card on **Login ↔ Register** switch, subtle parallax brand illustration, shake error validation, connected success transition |
+| **C** | **Brass Key & 3D Cutaway Padlock PIN** | Owner Admin access, financial vaults, high-security internal panels | Tactile neumorphic brass key + 3D cutaway padlock; each of the 6 PIN digits cuts teeth into the key blade, then tests 6 cylinder pins in sequence (jams & retreats on error; shackle pops into emerald badge + confetti + soft mechanical SFX on success) |
+| **D** | **KeyLock Dual-Mode (Password + OTP)** | Apps offering both Password and 6-digit OTP in one screen | **Password** / **6-Digit OTP** tab switch paired with golden key + padlock (password characters cut key teeth; unlock/shatter on success, jam on error; flying digits on OTP autofill), Light/Dark toggle, optional mechanical SFX |
+| **E** | **Orbital Ring Morph OTP** | Ultra-smooth zero-dependency 4-6 digit OTP / Passcode on web | Pure HTML/CSS/JS (`inputmode="numeric"`, `autocomplete="one-time-code"`): on valid entry/paste, digit boxes lift into a circular orbit (`cos`/`sin` + `transform`), spin around center, glow green (`#30d158`), then collapse into a glowing checkmark tile + `Continue` button |
 
-## Alur Kerja Implementasi
+## Implementation Workflow
 
-1. **Pilih preset sesuai konteks**:
-   - Hanya verifikasi kode OTP → **Preset A (Soft Neumorphic OTP)**.
-   - Portal/brand butuh Login + Daftar + Lupa Sandi + identitas brand kuat → **Preset B (Liquid-Wave Split Auth)**.
-   - Akses khusus Admin/Owner berbasis PIN 6-digit → **Preset C (Brass Key & Padlock PIN)**.
-   - Butuh fleksibilitas Password + OTP sekaligus → **Preset D (KeyLock Dual-Mode)**.
-2. **Terapkan state umpan balik lengkap**:
-   - **Focus**: sorotan warna aksen yang jelas pada field/kotak aktif.
-   - **Error**: animasi *shake* singkat (300-400ms), border & pesan merah jelas, lalu reset input atau fokus ulang ke kotak pertama.
-   - **Success**: transisi keluar/buka yang mulus dengan indikator hijau/segel sukses sebelum redirect.
-3. **Pastikan kenyamanan input nyata**:
-   - Pada input OTP/PIN: dukung *auto-advance* antar kotak, *backspace* mundur ke kotak sebelumnya, dan **paste 6 digit sekaligus** (`onpaste` memecah string ke semua kotak).
-   - Pada efek suara mekanis (Preset C & D): gunakan Web Audio API ringan yang baru aktif setelah interaksi user (patuh kebijakan autoplay browser) dan sediakan tombol *mute*.
-4. **Gabungkan dengan standar keamanan UX (`ux-handoff-checklist`)**:
-   - Validasi format (field kosong, panjang minimal) boleh menunjuk field spesifik.
-   - Kegagalan autentikasi server (kombinasi salah) wajib memakai pesan gabungan generik (*"Email atau password tidak cocok"* / *"Kode tidak valid"*) agar tidak membuka celah *account enumeration*.
+1. **Pick preset by context**:
+   - OTP verification only -> **Preset A (Soft Neumorphic OTP)** or **Preset E (Orbital Ring Morph OTP)**.
+   - Full Login + Register + Forgot Password portal -> **Preset B (Liquid-Wave Split Auth)**.
+   - 6-digit Admin/Owner PIN -> **Preset C (Brass Key & Padlock PIN)**.
+   - Both Password + OTP in one view -> **Preset D (KeyLock Dual-Mode)**.
+2. **Implement complete feedback states**:
+   - **Focus**: clear accent highlight on active field/box.
+   - **Error**: short shake (`300-400ms`), crisp red border/message, reset input or refocus box 1.
+   - **Success**: smooth unlock/collapse transition with unambiguous green confirmation before redirect.
+3. **Polish real-world input ergonomics**:
+   - For OTP/PIN: support auto-advance, backspace back to previous box, and **6-digit paste** (`onpaste` splits digits across all boxes).
+   - For mechanical SFX (Presets C & D): use lightweight Web Audio API unlocked only after user gesture (autoplay policy compliant) plus a mute toggle.
+4. **Enforce UX security (`ux-handoff-checklist`)**:
+   - Client-side format checks (empty, min length) may reference the specific field.
+   - Server-side auth failures must use a combined generic message (*"Email or password does not match"* / *"Invalid code"*) to prevent *account enumeration*.
 
-## Gotchas (Jebakan Umum)
+## Gotchas
 
-- **Sisi atas kartu terpotong di layar HP (kasus nyata Liquid-Wave)**: Jangan menaruh `align-items: center` mentah pada wrapper `height: 100vh` karena saat tinggi kartu melebihi layar HP, bagian atas kartu terdorong keluar viewport. Gunakan `min-height: 100dvh; overflow-y: auto; padding: 24px 16px;` dan tengahkan kartu dengan `margin: auto` agar selalu bisa di-scroll utuh dari atas ke bawah.
-- **Sudut patah pada tepi kiri gelombang mobile**: Pastikan rumus kurva *quadratic Bézier* pada animasi *liquid wave* menghitung titik ujung kiri (`x = 0`) hingga ujung kanan secara seragam, bukan menempelkan garis lurus di tepi.
-- **Neumorphism kehilangan kontras (melanggar WCAG 4.5:1)**: Gaya *soft UI* sering membuat teks/ikon terlalu samar. Pastikan label, angka keypad, dan pesan error tetap memakai warna teks gelap/kontras tinggi (>= 4.5:1) di atas permukaan lembut.
-- **Indikator sukses OTP kurang tegas**: Selain animasi angka mengalir keluar, selalu ubah status perisai/border menjadi hijau sukses (seperti masukan UX komunitas) agar pengguna langsung yakin verifikasi berhasil.
+- **Card top clipped on mobile (common in Liquid-Wave)**: Never use `align-items: center` on a fixed `height: 100vh` wrapper when cards can exceed phone height. Use `min-height: 100dvh; overflow-y: auto; padding: 24px 16px;` and center with `margin: auto` so the card scrolls fully.
+- **Sharp corner seam on left edge of mobile wave**: Ensure the *quadratic Bézier* curve spans seamlessly from `x = 0` to right edge with no flat straight stub.
+- **Neumorphism failing WCAG `4.5:1` contrast**: Soft UI easily washes out labels/icons. Keep text, keypad digits, and error messages high-contrast (`>= 4.5:1`).
+- **Ambiguous OTP success state**: Beyond digit motion, always turn the shield/border distinctly green so users immediately recognize verification succeeded.

@@ -5,34 +5,34 @@ description: Choose and implement the right SaaS and web application workspace p
 
 # SaaS & Web App UI Patterns (Overlay & Workspace Architecture)
 
-Prevent the most common web app UX mistake (using a blocking Modal when a Side Drawer or Inline Edit is needed) by matching each SaaS interaction to its proper workspace pattern.
+Prevent the most common web app UX mistake (using a blocking Modal when a Side Drawer or Inline Edit fits better) by matching each SaaS interaction to its right workspace pattern.
 
-## Kapan Digunakan
+## When to Use
 
-- User membangun aplikasi web SaaS, admin panel, CRM, manajemen proyek, atau operasional internal.
-- User bingung memilih antara **Modal vs Side Drawer**, atau butuh pola **Bulk Actions**, **Inline Edit**, **Kanban Board**, **Data Table**, dan **Tooltip**.
-- Untuk struktur **Sidebar** gunakan skill `desktop-navigation-patterns`, dan untuk **Command Palette (`Cmd+K`)** gunakan skill `ui-selection-controls`.
+- Building SaaS web apps, admin panels, CRMs, project management tools, or internal ops dashboards.
+- Deciding between **Modal vs Side Drawer**, or implementing **Bulk Actions**, **Inline Edit**, **Kanban Board**, **Data Table**, and **Tooltip**.
+- For **Sidebars**, use `desktop-navigation-patterns`. For **Command Palette (`Cmd+K`)**, use `ui-selection-controls`.
 
-## Matriks 7 Pola Workspace & Overlay SaaS
+## 7 SaaS Workspace & Overlay Patterns
 
-| No | Pola | Fungsi Inti | Kapan Dipakai | Standar Teknis |
+| No | Pattern | Core Role | When to Use | Technical Standard |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Modal** | Konfirmasi sebelum aksi penting/destruktif | Aksi berisiko atau *blocking* yang wajib diputuskan dulu (misal *"Delete Draft?"*, konfirmasi hapus permanen) | Fokus *trap* keyboard, tombol `Esc` menutup (kecuali proses kritis), aksi destruktif berwarna merah dengan teks spesifik (bukan sekadar "OK") |
-| 2 | **Side Drawer** | Lihat/edit detail tanpa meninggalkan halaman | Inspeksi detail baris tabel, log aktivitas, atau form edit panjang sambil tetap melihat daftar induk di belakang | Panel geser dari kanan (`width: 400-560px`), header & tombol simpan sticky, klik luar/Esc menutup tanpa kehilangan posisi scroll tabel |
-| 3 | **Kanban Board** | Menggeser progres kerja antar tahap | Pipeline penjualan, status tiket, atau alur produksi bertahap (*To Do -> In Progress -> Done*) | Scroll horizontal rapi antar kolom, indikator jumlah kartu per kolom, dukungan drag-and-drop + alternatif tombol/menu pindah status untuk aksesibilitas |
-| 4 | **Data Table** | Sortir, filter, dan bandingkan banyak baris | Daftar order, transaksi, pengguna, atau inventaris dengan banyak kolom terstruktur | Sticky header, kolom angka rata kanan dengan `tabular-nums`, tombol sortir jelas, serta pagination/cursor (lihat `ui-pagination-patterns`) |
-| 5 | **Bulk Actions** | Ubah banyak item sekaligus | Menghapus, mengubah status, atau mengekspor 5-100 baris terpilih dalam satu klik | Munculkan floating/contextual action bar hanya saat `>= 1` checkbox aktif, tampilkan jumlah item terpilih (`3 dipilih`), dan sediakan tombol *Clear selection* |
-| 6 | **Tooltip** | Menjelaskan tombol ikon saat hover/focus | Tombol *icon-only* di toolbar atau singkatan/metrik yang butuh penjelasan singkat | Maksimal 1 baris singkat, muncul saat `:hover` dan `:focus-visible`, jangan menaruh link/form penting di dalam tooltip |
-| 7 | **Inline Edit** | Perbaiki teks langsung di tempat | Mengubah judul dokumen, nama tugas, tag, atau catatan singkat tanpa buka halaman/modal baru | Klik teks -> berubah menjadi input di posisi sama, `Enter` menyimpan, `Esc` membatalkan, disertai indikator tersimpan halus |
+| 1 | **Modal** | Confirm important/destructive decisions | Risky or blocking choices that must be resolved first (e.g., *"Delete Draft?"*, permanent deletion) | Keyboard focus trap, `Esc` dismiss (unless critical in-flight job), red destructive CTA with explicit verb (never generic "OK") |
+| 2 | **Side Drawer** | View/edit details without leaving the page | Inspecting table row details, activity logs, or long edit forms while keeping parent list visible | Right slide-over (`width: 400-560px`), sticky header & save footer, outside click / `Esc` close preserving table scroll position |
+| 3 | **Kanban Board** | Move work across workflow stages | Sales pipelines, ticket statuses, or staged production (*To Do -> In Progress -> Done*) | Clean horizontal column scrolling, card count per column, drag-and-drop + accessible button/menu status move alternative |
+| 4 | **Data Table** | Sort, filter, and compare structured rows | Orders, transactions, users, or inventory with many columns | Sticky header, right-aligned numeric columns with `tabular-nums`, clear sort controls, pagination/cursor (see `ui-pagination-patterns`) |
+| 5 | **Bulk Actions** | Update many selected rows at once | Deleting, updating status, or exporting 5-100 selected rows in one click | Show floating/contextual action bar only when `>= 1` checkbox is active, show selected count (`3 selected`), include *Clear selection* |
+| 6 | **Tooltip** | Explain icon-only actions on hover/focus | Icon-only toolbar buttons or abbreviated metrics needing brief labels | Max 1 short line, appear on `:hover` and `:focus-visible`, never put links or forms inside tooltips |
+| 7 | **Inline Edit** | Edit short text directly in place | Renaming document titles, task names, tags, or quick notes without opening a modal/page | Click text -> input in place, `Enter` saves, `Esc` cancels, subtle saved confirmation |
 
-## Rumus Cepat: Modal vs Side Drawer vs Inline Edit
+## Quick Formula: Modal vs Side Drawer vs Inline Edit
 
-1. **Butuh ubah 1 field kecil (judul/status)?** Gunakan **Inline Edit** (nol gangguan konteks).
-2. **Butuh lihat/edit detail banyak field sambil tetap merujuk tabel utama?** Gunakan **Side Drawer**.
-3. **Butuh menghentikan user sejenak demi konfirmasi keputusan krusial/destruktif?** Gunakan **Modal**.
+1. **Editing 1 small field (title/status)?** Use **Inline Edit** (zero context switch).
+2. **Viewing/editing multi-field details while referencing the table?** Use **Side Drawer**.
+3. **Must pause the user to confirm a crucial/destructive choice?** Use **Modal**.
 
-## Gotchas (Jebakan Umum)
+## Gotchas
 
-- **Memakai Modal untuk form detail panjang**: Modal kecil dengan scrollbar di dalamnya terasa sempit dan memutus konteks daftar. Pindahkan ke **Side Drawer** atau halaman penuh.
-- **Menaruh tombol aksi massal permanen saat belum ada item terpilih**: Memenuhi toolbar dengan tombol mati (*disabled*). Munculkan **Bulk Actions** secara kontekstual hanya ketika user mencentang item.
-- **Mengandalkan Tooltip di perangkat sentuh (HP/tablet)**: Hover tidak ada di layar sentuh. Untuk informasi penting di mobile, tampilkan label teks langsung atau pindahkan ke Bottom Sheet.
+- **Using Modals for long detail forms**: Narrow scrolling modals feel cramped and break list context. Move to a **Side Drawer** or full page.
+- **Showing disabled bulk action bars permanently**: Clutters toolbars with dead controls. Reveal **Bulk Actions** contextually only when items are checked.
+- **Relying on Tooltips on touch devices**: Phones/tablets lack hover. Show inline labels directly or move details into a Bottom Sheet.
