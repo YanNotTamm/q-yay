@@ -51,54 +51,50 @@ Lihat [`CHANGELOG.md`](CHANGELOG.md) untuk riwayat lengkap tiap versi.
 ### Opsi 1 (Tercepat): 1 Perintah Lintas OS via `npx skills`
 
 ```bash
-# Direkomendasikan: install semua skill (q-yay-router + 24 core skills pendamping)
 npx skills add YanNotTamm/q-yay
-
-# Atau install core skill mandiri (catatan: q-yay-router membutuhkan core skills di sebelahnya)
-npx skills add YanNotTamm/q-yay --skill lean-engineering-workflow
-npx skills add YanNotTamm/q-yay --skill vibe-coding-security-guard
 ```
 
-### Opsi 2: Clone Repo & Link Otomatis ke Semua AI Coding Agent
+*Mau pasang skill mandiri tertentu saja?* Jalankan `npx skills add YanNotTamm/q-yay --skill <nama-skill>` (contoh: `lean-engineering-workflow` atau `vibe-coding-security-guard`; catatan: `q-yay-router` membutuhkan skill inti di sebelahnya).
 
-Skrip installer otomatis mendeteksi AI coding agent yang terpasang dan menautkan skill dari `skills/` ke direktori skill standar (13 jalur, termasuk `~/.claude/skills`, `~/.codex/skills`, `~/.gemini/skills`, `~/.gemini/config/skills`, `~/.gemini/antigravity/skills`, `~/.cursor/skills`, `~/.windsurf/skills`, `~/.codeium/windsurf/skills`, `~/.opencode/skills`, `~/.config/opencode/skills`, `~/.copilot/skills`, `~/.agents/skills`, dan `~/.config/agents/skills`). Menjalankan skrip tanpa argumen di terminal interaktif otomatis membuka **wizard 2 bahasa (English / Bahasa Indonesia)**; gunakan `--router-only` / `-RouterOnly` untuk efisiensi konteks maksimal.
+### Opsi 2: Clone Repo & Jalankan Wizard Interaktif EN/ID
 
-**macOS / Linux / Git Bash (`install.sh`):**
+Installer otomatis mendeteksi AI coding agent yang terpasang di 13 direktori skill global standar (`~/.claude/skills`, `~/.codex/skills`, `~/.gemini/skills`, `~/.gemini/config/skills`, `~/.gemini/antigravity/skills`, `~/.cursor/skills`, `~/.windsurf/skills`, `~/.codeium/windsurf/skills`, `~/.opencode/skills`, `~/.config/opencode/skills`, `~/.copilot/skills`, `~/.agents/skills`, dan `~/.config/agents/skills`). Setiap blok kode di bawah ini **aman langsung disalin & di-paste apa adanya** (tanpa komentar `#` di dalam blok):
+
+**Windows (CMD atau PowerShell — tanpa Admin dan bebas error ExecutionPolicy):**
+
+```cmd
+git clone https://github.com/YanNotTamm/q-yay.git
+cd q-yay
+.\install.cmd
+```
+
+**macOS / Linux / Git Bash:**
 
 ```bash
 git clone https://github.com/YanNotTamm/q-yay.git
 cd q-yay
-./install.sh                    # Membuka wizard interaktif EN/ID
-
-# Atau jalankan langsung tanpa wizard dengan flag eksplisit:
-./install.sh --lang id --router-only   # Mode Zero-Bloat (direkomendasikan)
-./install.sh --lang id --yes           # Pasang semua 25 skill inti langsung
-./install.sh --project /path/to/my-app --router-only
-./install.sh q-yay-router lean-engineering-workflow vibe-coding-security-guard
-./install.sh --with-vendor
-./install.sh --list
-./install.sh --uninstall
+./install.sh
 ```
 
-**Windows (`install.cmd` — direkomendasikan, bebas error ExecutionPolicy; atau `install.ps1`, tanpa Admin):**
+Wizard akan membersihkan layar, menampilkan logo Q-Yay, memberi pilihan **English** atau **Bahasa Indonesia**, lalu menanyakan mode instalasi yang diinginkan.
 
-```powershell
-git clone https://github.com/YanNotTamm/q-yay.git
-cd q-yay
-.\install.cmd                   # Membuka wizard interaktif EN/ID
+<details>
+<summary>Opsi flag CLI non-interaktif (lewati wizard)</summary>
 
-# Atau jalankan langsung tanpa wizard dengan flag eksplisit:
-.\install.cmd -Lang id -RouterOnly     # Mode Zero-Bloat (direkomendasikan)
-.\install.cmd -Lang id -Yes            # Pasang semua 25 skill inti langsung
-.\install.cmd -Project C:\path\to\my-app -RouterOnly
-.\install.cmd q-yay-router lean-engineering-workflow
-.\install.cmd -WithVendor
-.\install.cmd -List
-.\install.cmd -Uninstall
+| Kebutuhan | macOS / Linux / Git Bash | Windows (CMD / PowerShell) |
+| :--- | :--- | :--- |
+| Zero-Bloat (`q-yay-router` saja) | `./install.sh --lang id --router-only` | `.\install.cmd -Lang id -RouterOnly` |
+| Pasang semua 25 skill inti | `./install.sh --lang id --yes` | `.\install.cmd -Lang id -Yes` |
+| Pasang khusus satu proyek | `./install.sh --project /path/to/app --router-only` | `.\install.cmd -Project C:\path\to\app -RouterOnly` |
+| Pasang skill tertentu saja | `./install.sh q-yay-router lean-engineering-workflow` | `.\install.cmd q-yay-router lean-engineering-workflow` |
+| Sekalian unduh 21 repo `vendor-skills/` | `./install.sh --with-vendor` | `.\install.cmd -WithVendor` |
+| Update repo & tautkan skill baru | `./install.sh --update` | `.\install.cmd -Update` |
+| Lihat daftar 25 skill | `./install.sh --list` | `.\install.cmd -List` |
+| Uninstall Q-Yay bersih | `./install.sh --uninstall` | `.\install.cmd -Uninstall` |
 
-# Ingin memanggil install.ps1 langsung?
-powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
-```
+*Ingin memanggil PowerShell langsung?* Ganti `.\install.cmd` dengan `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1`.
+
+</details>
 
 > **Catatan tentang `vendor-skills/`:** Untuk menghormati lisensi, atribusi, dan riwayat commit pembuat asli sekaligus menjaga ukuran repositori tetap ringan (`< 1 MB`), 21 repositori upstream di dalam `vendor-skills/` ditautkan sebagai **Git Submodule** (`.gitmodules`). Clone awal hanya mengunduh inti **Q-Yay**; gunakan `--with-vendor` / `-WithVendor` hanya bila kamu membutuhkan skrip, dataset, atau aset lengkap dari repositori upstream.
 

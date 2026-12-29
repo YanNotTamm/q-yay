@@ -51,54 +51,50 @@ See [`CHANGELOG.md`](CHANGELOG.md) for the complete version history.
 ### Option 1 (Fastest): 1-Command Cross-OS Install via `npx skills`
 
 ```bash
-# Recommended: install all skills (q-yay-router + 24 sibling core skills)
 npx skills add YanNotTamm/q-yay
-
-# Or install standalone core skills only (note: q-yay-router needs sibling core skills to route to)
-npx skills add YanNotTamm/q-yay --skill lean-engineering-workflow
-npx skills add YanNotTamm/q-yay --skill vibe-coding-security-guard
 ```
 
-### Option 2: Clone Repo & Auto-Link to All AI Coding Agents
+*Need only specific standalone skills?* Run `npx skills add YanNotTamm/q-yay --skill <skill-name>` (for example `lean-engineering-workflow` or `vibe-coding-security-guard`; note that `q-yay-router` requires sibling core skills).
 
-The installer scripts automatically detect installed AI coding agents and link skills from `skills/` across standard global skill directories (13 paths, including `~/.claude/skills`, `~/.codex/skills`, `~/.gemini/skills`, `~/.gemini/config/skills`, `~/.gemini/antigravity/skills`, `~/.cursor/skills`, `~/.windsurf/skills`, `~/.codeium/windsurf/skills`, `~/.opencode/skills`, `~/.config/opencode/skills`, `~/.copilot/skills`, `~/.agents/skills`, and `~/.config/agents/skills`). Running with no flags in an interactive terminal launches a **bilingual setup wizard (English / Bahasa Indonesia)**; pass `--router-only` / `-RouterOnly` for maximum context efficiency.
+### Option 2: Clone Repo & Launch Interactive EN/ID Wizard
 
-**macOS / Linux / Git Bash (`install.sh`):**
+The installer automatically detects installed AI coding agents across 13 standard global skill directories (`~/.claude/skills`, `~/.codex/skills`, `~/.gemini/skills`, `~/.gemini/config/skills`, `~/.gemini/antigravity/skills`, `~/.cursor/skills`, `~/.windsurf/skills`, `~/.codeium/windsurf/skills`, `~/.opencode/skills`, `~/.config/opencode/skills`, `~/.copilot/skills`, `~/.agents/skills`, and `~/.config/agents/skills`). Each code block below is **safe to copy & paste as-is** (no inline comments):
+
+**Windows (CMD or PowerShell — no Admin or ExecutionPolicy setup required):**
+
+```cmd
+git clone https://github.com/YanNotTamm/q-yay.git
+cd q-yay
+.\install.cmd
+```
+
+**macOS / Linux / Git Bash:**
 
 ```bash
 git clone https://github.com/YanNotTamm/q-yay.git
 cd q-yay
-./install.sh                    # Launches interactive EN/ID wizard
-
-# Or run non-interactively with explicit flags:
-./install.sh --lang en --router-only   # Recommended Zero-Bloat mode
-./install.sh --lang id --yes           # Install all 25 core skills directly
-./install.sh --project /path/to/my-app --router-only
-./install.sh q-yay-router lean-engineering-workflow vibe-coding-security-guard
-./install.sh --with-vendor
-./install.sh --list
-./install.sh --uninstall
+./install.sh
 ```
 
-**Windows (`install.cmd` — recommended, avoids ExecutionPolicy errors; or `install.ps1`, no Admin required):**
+The wizard clears the screen, shows the Q-Yay logo, lets you pick **English** or **Bahasa Indonesia**, and asks which install mode you want.
 
-```powershell
-git clone https://github.com/YanNotTamm/q-yay.git
-cd q-yay
-.\install.cmd                   # Launches interactive EN/ID wizard
+<details>
+<summary>Optional non-interactive CLI flags (skip wizard)</summary>
 
-# Or run non-interactively with explicit flags:
-.\install.cmd -Lang en -RouterOnly     # Recommended Zero-Bloat mode
-.\install.cmd -Lang id -Yes            # Install all 25 core skills directly
-.\install.cmd -Project C:\path\to\my-app -RouterOnly
-.\install.cmd q-yay-router lean-engineering-workflow
-.\install.cmd -WithVendor
-.\install.cmd -List
-.\install.cmd -Uninstall
+| Goal | macOS / Linux / Git Bash | Windows (CMD / PowerShell) |
+| :--- | :--- | :--- |
+| Zero-Bloat (`q-yay-router` only) | `./install.sh --lang en --router-only` | `.\install.cmd -Lang en -RouterOnly` |
+| Install all 25 core skills | `./install.sh --lang en --yes` | `.\install.cmd -Lang en -Yes` |
+| Install into one project folder | `./install.sh --project /path/to/app --router-only` | `.\install.cmd -Project C:\path\to\app -RouterOnly` |
+| Install specific skills only | `./install.sh q-yay-router lean-engineering-workflow` | `.\install.cmd q-yay-router lean-engineering-workflow` |
+| Also download 21 `vendor-skills/` repos | `./install.sh --with-vendor` | `.\install.cmd -WithVendor` |
+| Update repo & link new skills | `./install.sh --update` | `.\install.cmd -Update` |
+| List all 25 skills | `./install.sh --list` | `.\install.cmd -List` |
+| Uninstall Q-Yay cleanly | `./install.sh --uninstall` | `.\install.cmd -Uninstall` |
 
-# Prefer calling install.ps1 directly?
-powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
-```
+*Prefer invoking PowerShell directly?* Replace `.\install.cmd` with `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1`.
+
+</details>
 
 > **About `vendor-skills/`:** To respect upstream licenses, attribution, and commit history while keeping this repository lightweight (`< 1 MB`), the 21 upstream repositories inside `vendor-skills/` are registered as **Git Submodules** (`.gitmodules`). Initial clones only download the **Q-Yay** core; pass `--with-vendor` / `-WithVendor` only when you need full scripts, datasets, or assets from the upstream repositories.
 
