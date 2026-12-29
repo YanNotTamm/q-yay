@@ -104,6 +104,8 @@ Examples:
         UpdateKeepVendor    = "[INFO] Initialized vendor-skills\ detected; updating submodules too."
         ActiveTargets       = "[INFO] Active targets ({0}):"
         InitVendor          = "[INFO] Initializing vendor-skills\ submodules (--depth 1)..."
+        VendorFallback      = "[WARN] Shallow pinned submodule checkout failed; retrying with latest shallow tip (--remote --depth 1 --force)..."
+        VendorWarnContinue  = "[WARN] Some vendor-skills\ submodules failed to download; continuing with core Q-Yay skills."
         VendorFailed        = "Failed to fetch vendor-skills\ submodules (exit code {0})."
         NoGitmodules        = "[SKIP] .gitmodules not found; skipping vendor-skills\ download."
         SkillMissing        = "[SKIP] Skill not found: {0}"
@@ -162,6 +164,8 @@ Contoh:
         UpdateKeepVendor    = "[INFO] Terdeteksi vendor-skills\ aktif; sekalian memperbarui submodule."
         ActiveTargets       = "[INFO] Target aktif ({0}):"
         InitVendor          = "[INFO] Menginisialisasi submodule vendor-skills\ (--depth 1)..."
+        VendorFallback      = "[WARN] Checkout shallow submodule yang dipin gagal; mencoba ulang dengan versi terbaru (--remote --depth 1 --force)..."
+        VendorWarnContinue  = "[WARN] Sebagian submodule vendor-skills\ gagal diunduh; melanjutkan pemasangan skill inti Q-Yay."
         VendorFailed        = "Gagal mengunduh submodule vendor-skills\ (exit code {0})."
         NoGitmodules        = "[SKIP] .gitmodules tidak ditemukan; lewati unduhan vendor-skills\."
         SkillMissing        = "[SKIP] Skill tidak ditemukan: {0}"
@@ -516,9 +520,14 @@ if ($WithVendor) {
     $gitmodulesPath = Join-Path $RepoDir ".gitmodules"
     if (Test-Path -LiteralPath $gitmodulesPath) {
         Write-Host (Get-Msg "InitVendor") -ForegroundColor Cyan
-        git -C $RepoDir submodule update --init --depth 1
+        git -C $RepoDir submodule sync --recursive | Out-Null
+        git -C $RepoDir -c core.longpaths=true submodule update --init --depth 1
         if ($LASTEXITCODE -ne 0) {
-            throw (Get-Msg "VendorFailed" @($LASTEXITCODE))
+            Write-Host (Get-Msg "VendorFallback") -ForegroundColor Yellow
+            git -C $RepoDir -c core.longpaths=true submodule update --init --remote --depth 1 --force
+            if ($LASTEXITCODE -ne 0) {
+                Write-Host (Get-Msg "VendorWarnContinue") -ForegroundColor Yellow
+            }
         }
     }
     else {

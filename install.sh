@@ -72,6 +72,8 @@ msg() {
       update_keep_vendor) echo "[INFO] Terdeteksi vendor-skills/ aktif; sekalian memperbarui submodule." ;;
       active_targets) echo "[INFO] Target aktif ($arg1):" ;;
       init_vendor) echo "[INFO] Menginisialisasi submodule vendor-skills/ (--depth 1)..." ;;
+      vendor_fallback) echo "[WARN] Checkout shallow submodule yang dipin gagal; mencoba ulang dengan versi terbaru (--remote --depth 1 --force)..." ;;
+      vendor_warn_continue) echo "[WARN] Sebagian submodule vendor-skills/ gagal diunduh; melanjutkan pemasangan skill inti Q-Yay." ;;
       no_gitmodules) echo "[SKIP] .gitmodules tidak ditemukan; lewati unduhan vendor-skills/." ;;
       skill_missing) echo "[SKIP] Skill tidak ditemukan: $arg1" ;;
       install_ok) echo "[OK] $arg1 $arg2 -> $arg3 target" ;;
@@ -104,6 +106,8 @@ msg() {
       update_keep_vendor) echo "[INFO] Initialized vendor-skills/ detected; updating submodules too." ;;
       active_targets) echo "[INFO] Active targets ($arg1):" ;;
       init_vendor) echo "[INFO] Initializing vendor-skills/ submodules (--depth 1)..." ;;
+      vendor_fallback) echo "[WARN] Shallow pinned submodule checkout failed; retrying with latest shallow tip (--remote --depth 1 --force)..." ;;
+      vendor_warn_continue) echo "[WARN] Some vendor-skills/ submodules failed to download; continuing with core Q-Yay skills." ;;
       no_gitmodules) echo "[SKIP] .gitmodules not found; skipping vendor-skills/ download." ;;
       skill_missing) echo "[SKIP] Skill not found: $arg1" ;;
       install_ok) echo "[OK] $arg1 $arg2 -> $arg3 target(s)" ;;
@@ -529,7 +533,13 @@ done
 if [ "$WITH_VENDOR" -eq 1 ]; then
   if [ -f "$REPO_DIR/.gitmodules" ]; then
     msg init_vendor
-    git -C "$REPO_DIR" submodule update --init --depth 1
+    git -C "$REPO_DIR" submodule sync --recursive >/dev/null 2>&1 || true
+    if ! git -C "$REPO_DIR" -c core.longpaths=true submodule update --init --depth 1; then
+      msg vendor_fallback
+      if ! git -C "$REPO_DIR" -c core.longpaths=true submodule update --init --remote --depth 1 --force; then
+        msg vendor_warn_continue
+      fi
+    fi
   else
     msg no_gitmodules
   fi
