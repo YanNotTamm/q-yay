@@ -20,6 +20,7 @@ Selalu baca SKILL.md dan LICENSE repositori sumber sebelum memasang.
 
 2. UI/UX, Scroll & Visual Skills:
    npx skills add nextlevelbuilder/ui-ux-pro-max-skill
+   npx skills add MengTo/Skills --skill cinematic-scroll-storytelling
    git clone https://github.com/scrolltide/ai-studio-skill.git
    git clone https://github.com/Aaryan1524/Visualize.git ~/.claude/skills/visualize
    git clone https://github.com/loktar00/sprite-stacking.git

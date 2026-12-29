@@ -1,6 +1,6 @@
 ---
 name: premium-web-effects
-description: Elevate plain AI-generated websites with refined micro-interactions, scroll pinning (scrollytelling), and lightweight visual libraries so they look high-craft without becoming bloated AI slop. Use whenever the user asks to make a website look premium or alive, or mentions magnetic button, spotlight card, tilt card, scroll reveal, scroll pinning, GSAP ScrollTrigger, sticky header, hover feedback, custom cursor, smooth scrolling, Vanta.js, Rough Notation, or Lottie.
+description: 16 micro-interactions, scroll pinning, 8 CSS button styles, and Vanta.js/Rough Notation/Lottie guidance. Use to polish landing pages without bloated AI slop.
 ---
 
 # Premium Web Effects & Visual Polish (Anti AI Slop)
@@ -13,6 +13,7 @@ Upgrade static, generic AI-generated web pages into high-craft interactive exper
 - Fixing plain, stiff, or generic AI-generated websites.
 - Any mention of these 16 effects or 3 visual libraries (`Vanta.js`, `Rough Notation`, `Lottie`).
 - Avoid over-animating critical transaction forms or dense data tables where motion slows users down.
+- For full 6-act film-like scroll narratives where scroll acts as the camera, route to `../cinematic-scroll-storytelling/SKILL.md` instead of stacking isolated effects.
 
 ## 16 Core Micro-Interaction, Tactile & Scroll-Storytelling Effects
 
@@ -43,9 +44,9 @@ Add **at most 1 library as the Hero centerpiece** so pages feel alive without he
 
 | Library | Official Site | Best For | Example Prompt & Usage Rule |
 | :--- | :--- | :--- | :--- |
-| **Vanta.js** | `https://www.vantajs.com` | Interactive WebGL/Three.js hero backgrounds (`NET`, `WAVES`, `FOG`, `CELLS`) | `"Use Vanta.js NET effect for the hero background matching brand colors"` — always call `.destroy()` on unmount & provide a CSS gradient fallback on low-end devices |
-| **Rough Notation** | `https://roughnotation.com` | Hand-drawn callouts (*highlight, underline, circle, box*) on headline keywords | `"Use Rough Notation to highlight the key headline word on reveal"` — lightweight (`< 4KB`), trigger once via `IntersectionObserver`, max 1-2 words per heading |
-| **Lottie** | `https://lottiefiles.com` | Smooth JSON/dotLottie vector animations for feature sections or empty/success states | `"Add a subtle looping Lottie animation in the feature section"` — keep assets `< 100KB`, lazy-load in viewport, pause off-screen |
+| **Vanta.js** | `https://www.vantajs.com` | Interactive WebGL/Three.js hero backgrounds (`NET`, `WAVES`, `FOG`, `CELLS`) | `"Use Vanta.js NET effect for the hero background matching brand colors"` - always call `.destroy()` on unmount & provide a CSS gradient fallback on low-end devices |
+| **Rough Notation** | `https://roughnotation.com` | Hand-drawn callouts (*highlight, underline, circle, box*) on headline keywords | `"Use Rough Notation to highlight the key headline word on reveal"` - lightweight (`< 4KB`), trigger once via `IntersectionObserver`, max 1-2 words per heading |
+| **Lottie** | `https://lottiefiles.com` | Smooth JSON/dotLottie vector animations for feature sections or empty/success states | `"Add a subtle looping Lottie animation in the feature section"` - keep assets `< 100KB`, lazy-load in viewport, pause off-screen |
 
 ## Implementation Workflow
 
@@ -58,6 +59,7 @@ Add **at most 1 library as the Hero centerpiece** so pages feel alive without he
 ## Deep Reference
 
 - Read [`references/microinteractions.md`](references/microinteractions.md) for performance guardrails and referenced motion library notes.
+- Read [`references/button-styles.md`](references/button-styles.md) for a copy-paste CSS catalog of **8 Button Styles** (Soft UI, Glassmorphism, Neo-brutalism, Claymorphism, Animated Gradient Border, Tactile 3D, Ghost Fill, Retro Pixel).
 
 ## Gotchas
 

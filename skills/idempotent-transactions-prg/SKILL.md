@@ -1,6 +1,6 @@
 ---
 name: idempotent-transactions-prg
-description: Prevent duplicate orders, double charges, and browser form-resubmission bugs on payment, checkout, transfer, and order-creation flows using three defense layers: Idempotency Keys on the server, HTTP 303 See Other Post-Redirect-Get (PRG), and frontend submit locking. Use whenever building payment endpoints, checkout buttons, wallet transfers, booking submissions, or retryable mutation APIs.
+description: 3-layer anti-double-charge protection (button lock, PRG 303/replace, server Idempotency-Key). Use for payments, checkout, transfers, bookings, or retryable mutation APIs.
 ---
 
 # Idempotent Transactions & PRG (Anti-Double-Charge)
@@ -17,7 +17,7 @@ Never blame users for clicking "Pay" twice on a slow connection or pressing Back
 | Layer | Mechanism | Role | Implementation Standard |
 | :--- | :--- | :--- | :--- |
 | **1 (UX Guard)** | **Frontend Button Lock** | Helper (*not* primary protection) | Disable the button (`disabled`) + show loading state immediately on first click to block accidental double-clicks |
-| **2 (Web Form Guard)** | **PRG (`HTTP 303 See Other`)** | Prevents form resubmit on `Refresh` / `Back` | **Never** render success HTML directly from a `POST` response. Respond to successful `POST` with **`303 See Other`** pointing to `GET /orders/:id` so `Refresh` only repeats `GET` |
+| **2 (Web Form / SPA Guard)** | **PRG (`HTTP 303 See Other`) / Route Replace** | Prevents resubmit on `Refresh` / `Back` | For HTML forms, respond to `POST` with **`303 See Other`** to `GET /orders/:id`. For SPA/`fetch()` checkouts, navigate via `router.replace('/orders/' + id)` (or `history.replaceState`) after success so `Back`/`Refresh` lands on a read-only `GET` receipt |
 | **3 (Server Truth)** | **Idempotency Key** | Primary guard across retries, duplicate tabs, & mobile apps | Client generates a unique UUID (`Idempotency-Key` header/field) **per transaction attempt** and reuses it on retries. Server checks it atomically (DB `UNIQUE` index or Redis lock) before processing; if already seen, return the original outcome without reprocessing |
 
 ## Standard Idempotent Server Flow

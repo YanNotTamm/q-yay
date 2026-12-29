@@ -1,6 +1,6 @@
 ---
 name: q-yay-router
-description: Master orchestrator and directory map for Q-Yay. Use at the start of any software development, UI/UX design, backend, 3D, security audit, or debugging task, or whenever the user mentions Q-Yay, asks which skill/tool to use, or builds a full-stack app from scratch.
+description: Master router and stage map for Q-Yay. Use when starting dev, UI/UX, backend, security, or 3D tasks to pick 1-3 relevant core or vendor skills.
 ---
 
 # Q-Yay Router (Master Orchestrator)
@@ -12,33 +12,37 @@ Central routing map for selecting and loading only the 1-3 most relevant skills 
 1. **Never load all skills at once**: Pick at most 1-3 skills matching the active task to keep context lean.
 2. **Prefer `skills/` (Core) for fast guidance**: Open `vendor-skills/` only when you need full upstream scripts, templates, datasets, hooks, or deep reference docs.
 3. **Verify paths before reading**: Always read the target `SKILL.md` (and any relevant `references/` or `scripts/`) before writing code.
-4. **Cross-install path resolution**: When invoked from another project (via `npx skills`, `./install.sh`, or `.\install.ps1`), resolve core skills as sibling directories relative to `q-yay-router/SKILL.md` (`../<skill-name>/SKILL.md`), and resolve `vendor-skills/` relative to the repo root (`../../vendor-skills/...`) only if present locally. If `vendor-skills/` is not cloned (`--with-vendor` / `-WithVendor` was not run), fall back directly to the matching core skill (`../<skill-name>/SKILL.md`) without failing.
+4. **Cross-install & `--router-only` path resolution**:
+   - First check sibling path `../<skill-name>/SKILL.md` relative to `q-yay-router/SKILL.md`.
+   - If missing (e.g., `--router-only` / `-RouterOnly` install) or when accessing `vendor-skills/`, read `./.q-yay-root` inside `q-yay-router/` (or resolve the symlink/junction realpath of `q-yay-router/SKILL.md` up two directories to `<q-yay-repo>`) and load `<q-yay-repo>/skills/<skill-name>/SKILL.md` or `<q-yay-repo>/vendor-skills/...`.
+   - If `vendor-skills/` submodules were not fetched (`--with-vendor` / `-WithVendor` not run), fall back directly to the matching core skill without failing.
 
 ## Directory Map by Development Stage
 
-| Stage / Need | Core Skill (`skills/`) | Vendor Skill & Assets (`vendor-skills/`) |
+| Stage / Need | Core Skill (relative to `q-yay-router/`) | Vendor Skill & Assets (`<q-yay-repo>/vendor-skills/`) |
 | :--- | :--- | :--- |
-| **1. Project Init & Stack Selection** | `skills/vibe-coding-framework-selector/SKILL.md` | `vendor-skills/superpowers/skills/brainstorming/SKILL.md` |
-| **2. Engineering Discipline, Planning, TDD & Anti-Slop** | `skills/lean-engineering-workflow/SKILL.md` | `vendor-skills/ponytail/skills/`, `vendor-skills/mattpocock/skills/`, `vendor-skills/superpowers/skills/`, `vendor-skills/anti-slop/skills/`, `vendor-skills/cursor-plugins/pstack/` |
-| **3. Large Codebases & Token Savings** | `skills/codegraph-local-indexing/SKILL.md` | `vendor-skills/codegraph/`, `vendor-skills/caveman/plugins/caveman/skills/`, `vendor-skills/claude-mem/.claude/skills/` |
-| **4. UI Design, Color, Spacing & Polish** | `skills/ui-color-and-spacing/SKILL.md`, `skills/ux-handoff-checklist/SKILL.md`, `skills/responsive-layout-foundations/SKILL.md` | `vendor-skills/ui-ux-pro-max/.claude/skills/` (includes `data/`, `scripts/`, `templates/`), `vendor-skills/antialgorithm/SKILL.md` |
-| **5. Mobile Web / PWA & Interactions** | `skills/mobile-app-feel-ui/SKILL.md`, `skills/perceived-performance-ux/SKILL.md` | `vendor-skills/anti-slop/skills/antislop-layoutmobile/SKILL.md` |
-| **6. Desktop, SaaS Workspace & UI Components** | `skills/saas-webapp-ui-patterns/SKILL.md`, `skills/desktop-navigation-patterns/SKILL.md`, `skills/ui-selection-controls/SKILL.md`, `skills/ui-pagination-patterns/SKILL.md`, `skills/draggable-dashboard-grid/SKILL.md` | `vendor-skills/ui-ux-pro-max/.claude/skills/design-system/SKILL.md` |
-| **7. Web Effects, Scroll & Visual Escape Hatch** | `skills/premium-web-effects/SKILL.md`, `skills/visual-layout-escape-hatch/SKILL.md` | `vendor-skills/scrolltide-ai-studio/skills/scrolltide-ai-studio/SKILL.md` (`library/`, `patterns/`, `scripts/`) |
-| **8. Login UI & Authentication Systems** | `skills/interactive-login-auth-ui/SKILL.md` | `vendor-skills/better-auth/better-auth/` (`best-practices`, `create-auth`, `emailAndPassword`, `twoFactor`, `organization`) |
-| **9. Backend: Cache, Transactions & Payments** | `skills/redis-cache-aside-architecture/SKILL.md`, `skills/idempotent-transactions-prg/SKILL.md`, `skills/ui-pagination-patterns/SKILL.md` | - |
-| **10. App Security & Pre-Deploy Audit** | `skills/vibe-coding-security-guard/SKILL.md` | `vendor-skills/vibesec/SKILL.md`, `vendor-skills/better-auth/security/SKILL.md` |
-| **11. Browser Testing & UI Verification** | `skills/lean-engineering-workflow/SKILL.md` | `vendor-skills/playwright-skill/skills/playwright-skill/SKILL.md`, `vendor-skills/agent-browser/skills/agent-browser/SKILL.md` |
-| **12. 3D Models, Visualization & Short Videos** | `skills/procedural-3d-sculta-workflow/SKILL.md` | `vendor-skills/sculta/skills/sculta/SKILL.md`, `vendor-skills/visualize/SKILL.md`, `vendor-skills/claude-shorts-skills/skills/`, `vendor-skills/sprite-stacking/SKILL.md` |
-| **13. Copywriting & Natural Docs** | `skills/ux-handoff-checklist/SKILL.md` | `vendor-skills/humanizer/skills/humanizer/SKILL.md`, `vendor-skills/anti-slop/skills/antislop-copywriting/SKILL.md` |
+| **0. New Project Kickoff (Intake First)** | `../project-kickoff-intake/SKILL.md` (enforces mandatory 4-option Landing Page Mode gate when unspecified) | - |
+| **1. Project Init & Stack Selection** | `../vibe-coding-framework-selector/SKILL.md` | `superpowers/skills/brainstorming/SKILL.md` |
+| **2. Engineering Discipline, Planning, TDD & Anti-Slop** | `../lean-engineering-workflow/SKILL.md` | `ponytail/skills/`, `mattpocock/skills/`, `superpowers/skills/`, `anti-slop/skills/`, `cursor-plugins/pstack/` |
+| **3. Large Codebases, Token Savings & Floorplan Maps** | `../codegraph-local-indexing/SKILL.md` (+ Part B floorplan map) | `codegraph/`, `caveman/plugins/caveman/skills/`, `claude-mem/.claude/skills/` |
+| **4. UI Design, Color, Spacing & Audit** | Anti-slop prompt/audit: `../anti-slop-ui/SKILL.md`; palette/8pt/radius: `../ui-color-and-spacing/SKILL.md`; forms/UX laws/errors: `../ux-handoff-checklist/SKILL.md`; overflow/CSS grid: `../responsive-layout-foundations/SKILL.md` | `ui-ux-pro-max/.claude/skills/` (`data/`, `scripts/`, `templates/`), `antialgorithm/SKILL.md` |
+| **5. Mobile Web / PWA & Async Feel** | Native mobile patterns/tab bars: `../mobile-app-feel-ui/SKILL.md` (+ `../mobile-app-feel-ui/references/tab-bar-animations.md`); skeletons/optimistic UI/loaders: `../perceived-performance-ux/SKILL.md` | `anti-slop/skills/antislop-layoutmobile/SKILL.md` |
+| **6. Desktop, SaaS Workspace & Components** | Modals/drawers/tables/onboarding: `../saas-webapp-ui-patterns/SKILL.md`; sidebar/topnav: `../desktop-navigation-patterns/SKILL.md`; selects/Cmd+K: `../ui-selection-controls/SKILL.md`; paging: `../ui-pagination-patterns/SKILL.md`; draggable grid: `../draggable-dashboard-grid/SKILL.md`; uploaders: `../file-upload-ux/SKILL.md` | `ui-ux-pro-max/.claude/skills/design-system/SKILL.md` |
+| **7. Web Effects, Cinematic Scroll & Visual Escape Hatch** | Cinematic scrollytelling: `../cinematic-scroll-storytelling/SKILL.md`; classic effects/buttons: `../premium-web-effects/SKILL.md` (+ `../premium-web-effects/references/button-styles.md`); stuck pixel-tweaking: `../visual-layout-escape-hatch/SKILL.md` | `mengto-skills/agent-skills/web-design/cinematic-scroll-storytelling/SKILL.md` (`REFERENCES.md`, `demo/`), `scrolltide-ai-studio/skills/scrolltide-ai-studio/SKILL.md` (`library/`, `patterns/`, `scripts/`) |
+| **8. Login UI & Authentication Systems** | `../interactive-login-auth-ui/SKILL.md` (+ `../interactive-login-auth-ui/templates/preset-*.html` & `../interactive-login-auth-ui/references/better-auth-security.md`) | `better-auth/better-auth/` (`best-practices`, `create-auth`, `emailAndPassword`, `twoFactor`, `organization`) |
+| **9. Backend: Cache, Transactions & Large Queries** | Caching/Redis: `../redis-cache-aside-architecture/SKILL.md`; payments/checkout/PRG: `../idempotent-transactions-prg/SKILL.md`; cursor/keyset SQL: `../ui-pagination-patterns/SKILL.md` | - |
+| **10. App Security & Pre-Deploy Audit** | `../vibe-coding-security-guard/SKILL.md` | `vibesec/SKILL.md`, `better-auth/security/SKILL.md` |
+| **11. Browser Testing & UI Verification** | `../lean-engineering-workflow/SKILL.md` | `playwright-skill/skills/playwright-skill/SKILL.md`, `agent-browser/skills/agent-browser/SKILL.md` |
+| **12. 3D Models, Visualization & Short Videos** | `../procedural-3d-sculta-workflow/SKILL.md` | `sculta/skills/sculta/SKILL.md`, `visualize/SKILL.md`, `claude-shorts-skills/skills/`, `sprite-stacking/SKILL.md` |
+| **13. Copywriting & Natural Docs** | `../ux-handoff-checklist/SKILL.md` | `humanizer/skills/humanizer/SKILL.md`, `anti-slop/skills/antislop-copywriting/SKILL.md` |
 
 ## Quick Execution Flow
 
 1. Match the user's task stage from the table above.
 2. Open 1-3 target `SKILL.md` files (plus any relevant `references/` or `scripts/` inside those directories).
-3. Execute following the selected skill rules. Always load `skills/vibe-coding-security-guard/SKILL.md` before shipping features touching auth, database, API keys, or payments.
+3. Execute following the selected skill rules. Always load `../vibe-coding-security-guard/SKILL.md` before shipping features touching auth, database, API keys, webhooks, or payments.
 
 ## Gotchas
 
 - **Never open more than 3 heavy skills in one turn**: Loading all of `vendor-skills/` quickly exhausts the context window.
-- **Avoid stacking overlapping skills**: Pick one skill per role (e.g., either `skills/vibe-coding-security-guard` or `vendor-skills/vibesec`, depending on required depth).
+- **Avoid stacking overlapping skills**: Pick one skill per role (e.g., either `../vibe-coding-security-guard/SKILL.md` or `vendor-skills/vibesec/SKILL.md`, depending on required depth).

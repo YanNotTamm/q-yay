@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preset D - KeyLock Dual-Mode Password + OTP (Better Auth Ready)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --gold: #b45309;
+      --btn-ink: #ffffff;
+      --border: #cbd5e1;
+      --error: #dc2626;
+      --success: #16a34a;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --btn-ink: #0b1120;
+      --border: #334155;
+      --error: #f87171;
+      --success: #4ade80;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      padding: 24px 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font: 500 16px/1.45 system-ui, -apple-system, sans-serif;
+    }
+    .card {
+      margin: auto;
+      width: 100%;
+      max-width: 420px;
+      padding: 28px 24px;
+      border-radius: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+    }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(148, 163, 184, 0.16);
+      margin-bottom: 18px;
+    }
+    .tab {
+      min-height: 40px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .tab[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .key-visual {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+    .field { margin-bottom: 14px; }
+    input {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 16px;
+    }
+    input:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+    .otp-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 14px; }
+    .otp-grid input { padding: 0; text-align: center; font-weight: 700; font-size: 18px; }
+    .btn {
+      width: 100%;
+      min-height: 48px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--gold);
+      color: var(--btn-ink);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .email-row { display: flex; gap: 8px; }
+    .email-row input { flex: 1; min-width: 0; }
+    .send-btn {
+      min-height: 48px;
+      padding: 0 14px;
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      background: transparent;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .panel[hidden] { display: none; }
+    .status { min-height: 22px; margin: 12px 0 0; font-size: 14px; font-weight: 600; }
+    .status.err { color: var(--error); }
+    .status.ok { color: var(--success); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="top">
+      <strong>KeyLock Auth</strong>
+      <button type="button" class="theme-btn" id="themeBtn">Dark Mode</button>
+    </div>
+
+    <div class="key-visual" aria-hidden="true">
+      <svg width="240" height="56" viewBox="0 0 240 56">
+        <circle cx="28" cy="28" r="14" fill="none" stroke="var(--gold)" stroke-width="5"/>
+        <rect x="42" y="25" width="110" height="6" rx="3" fill="var(--gold)"/>
+        <g id="dualTeeth"></g>
+        <rect x="172" y="14" width="42" height="32" rx="8" fill="none" stroke="var(--muted)" stroke-width="3"/>
+        <path id="lockArc" d="M182 14 V9 A11 11 0 0 1 204 9 V14" fill="none" stroke="var(--muted)" stroke-width="3"/>
+      </svg>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Sign-in method">
+      <button type="button" class="tab" role="tab" aria-selected="true" data-target="pwPanel">Password</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-target="otpPanel">6-Digit OTP</button>
+    </div>
+
+    <form class="panel" id="pwPanel" novalidate>
+      <div class="field">
+        <label for="pwEmail">Email</label>
+        <input id="pwEmail" type="email" autocomplete="email" placeholder="demo@example.com" required />
+      </div>
+      <div class="field">
+        <label for="pwInput">Password</label>
+        <input id="pwInput" type="password" autocomplete="current-password" placeholder="Password123!" required />
+      </div>
+      <button type="submit" class="btn">Unlock with Password</button>
+    </form>
+
+    <form class="panel" id="otpPanel" hidden novalidate>
+      <div class="field">
+        <label for="otpEmail">Email</label>
+        <div class="email-row">
+          <input id="otpEmail" type="email" autocomplete="email" placeholder="demo@example.com" required />
+          <button type="button" class="send-btn" id="sendOtpBtn">Send Code</button>
+        </div>
+      </div>
+      <label>6-Digit Code (Demo: 123456)</label>
+      <div class="otp-grid" role="group" aria-label="6-digit verification code">
+        <input class="d-otp" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" />
+        <input class="d-otp" inputmode="numeric" maxlength="1" aria-label="Digit 2" />
+        <input class="d-otp" inputmode="numeric" maxlength="1" aria-label="Digit 3" />
+        <input class="d-otp" inputmode="numeric" maxlength="1" aria-label="Digit 4" />
+        <input class="d-otp" inputmode="numeric" maxlength="1" aria-label="Digit 5" />
+        <input class="d-otp" inputmode="numeric" maxlength="1" aria-label="Digit 6" />
+      </div>
+      <button type="submit" class="btn">Verify 6-Digit OTP</button>
+    </form>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script>
+    // Better Auth Adapter Hook: wire to authClient.signIn.email() and
+    // authClient.emailOtp.sendVerificationOtp({ email, type: "sign-in" }) -> authClient.signIn.emailOtp({ email, otp })
+    const betterAuthAdapter = {
+      async signInPassword(email, password) {
+        await new Promise((r) => setTimeout(r, 180));
+        if (email === "demo@example.com" && password === "Password123!") return { ok: true };
+        return { ok: false, message: "Email or password does not match." };
+      },
+      async sendEmailOtp(email) {
+        await new Promise((r) => setTimeout(r, 150));
+        if (!email) return { ok: false, message: "Enter your email first." };
+        return { ok: true, message: "If an account exists, a 6-digit code has been sent." };
+      },
+      async verifyEmailOtp(email, otp) {
+        await new Promise((r) => setTimeout(r, 180));
+        if (email && otp === "123456") return { ok: true };
+        return { ok: false, message: "Invalid or expired verification code." };
+      }
+    };
+
+    const statusEl = document.getElementById("status");
+    const teethEl = document.getElementById("dualTeeth");
+    const lockArc = document.getElementById("lockArc");
+    const themeBtn = document.getElementById("themeBtn");
+
+    themeBtn.addEventListener("click", () => {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+      themeBtn.textContent = dark ? "Dark Mode" : "Light Mode";
+    });
+
+    function cutTeeth(seedStr) {
+      teethEl.innerHTML = "";
+      seedStr.slice(0, 8).split("").forEach((ch, i) => {
+        const h = 4 + (ch.charCodeAt(0) % 4) * 3;
+        const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        r.setAttribute("x", String(56 + i * 11));
+        r.setAttribute("y", String(25 - h));
+        r.setAttribute("width", "6");
+        r.setAttribute("height", String(h));
+        r.setAttribute("fill", "var(--gold)");
+        teethEl.appendChild(r);
+      });
+    }
+
+    document.getElementById("pwInput").addEventListener("input", (e) => cutTeeth(e.target.value));
+
+    const tabs = [...document.querySelectorAll(".tab")];
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+        document.getElementById("pwPanel").hidden = tab.dataset.target !== "pwPanel";
+        document.getElementById("otpPanel").hidden = tab.dataset.target !== "otpPanel";
+        statusEl.textContent = "";
+      });
+    });
+
+    const otpInputs = [...document.querySelectorAll(".d-otp")];
+    otpInputs.forEach((inp, idx) => {
+      inp.addEventListener("input", (e) => {
+        e.target.value = e.target.value.replace(/\D/g, "").slice(-1);
+        cutTeeth(otpInputs.map((i) => i.value).join(""));
+        if (e.target.value && idx < 5) otpInputs[idx + 1].focus();
+      });
+      inp.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !inp.value && idx > 0) {
+          otpInputs[idx - 1].value = "";
+          cutTeeth(otpInputs.map((i) => i.value).join(""));
+          otpInputs[idx - 1].focus();
+        }
+      });
+      inp.addEventListener("paste", (e) => {
+        e.preventDefault();
+        const digits = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, 6);
+        digits.split("").forEach((d, i) => { if (otpInputs[i]) otpInputs[i].value = d; });
+        otpInputs[Math.min(digits.length, 5)].focus();
+        cutTeeth(digits);
+      });
+    });
+
+    let isBusy = false;
+    let resendTimerId = null;
+    const sendOtpBtn = document.getElementById("sendOtpBtn");
+
+    sendOtpBtn.addEventListener("click", async () => {
+      if (isBusy) return;
+      const email = document.getElementById("otpEmail").value.trim();
+      const res = await betterAuthAdapter.sendEmailOtp(email);
+      statusEl.className = res.ok ? "status ok" : "status err";
+      statusEl.textContent = res.message;
+      if (!res.ok) return;
+      if (resendTimerId) clearInterval(resendTimerId);
+      let secs = 30;
+      sendOtpBtn.disabled = true;
+      sendOtpBtn.textContent = `Resend (${secs}s)`;
+      resendTimerId = setInterval(() => {
+        secs -= 1;
+        if (secs <= 0) {
+          clearInterval(resendTimerId);
+          resendTimerId = null;
+          sendOtpBtn.disabled = false;
+          sendOtpBtn.textContent = "Send Code";
+        } else {
+          sendOtpBtn.textContent = `Resend (${secs}s)`;
+        }
+      }, 1000);
+    });
+
+    function setUnlocked(ok, msg) {
+      statusEl.className = ok ? "status ok" : "status err";
+      statusEl.textContent = msg;
+      lockArc.style.transform = ok ? "translateY(-5px)" : "translateY(0)";
+      lockArc.setAttribute("stroke", ok ? "var(--success)" : "var(--error)");
+    }
+
+    document.getElementById("pwPanel").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (isBusy) return;
+      const btn = e.target.querySelector('button[type="submit"]');
+      isBusy = true;
+      btn.disabled = true;
+      try {
+        const res = await betterAuthAdapter.signInPassword(
+          document.getElementById("pwEmail").value.trim(),
+          document.getElementById("pwInput").value
+        );
+        setUnlocked(res.ok, res.ok ? "Unlocked. Session established." : res.message);
+      } finally {
+        isBusy = false;
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("otpPanel").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (isBusy) return;
+      const btn = e.target.querySelector('button[type="submit"]');
+      isBusy = true;
+      btn.disabled = true;
+      try {
+        const res = await betterAuthAdapter.verifyEmailOtp(
+          document.getElementById("otpEmail").value.trim(),
+          otpInputs.map((i) => i.value).join("")
+        );
+        setUnlocked(res.ok, res.ok ? "OTP verified. Session established." : res.message);
+      } finally {
+        isBusy = false;
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

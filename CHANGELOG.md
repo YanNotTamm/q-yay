@@ -2,6 +2,67 @@
 
 Seluruh pembaruan signifikan pada paket **Q-Yay** dicatat di sini.
 
+## v1.9.0 (2026-12-29) - Cinematic Scroll Storytelling Skill & Locked 4-Mode Landing Page Intake
+
+- **Skill Baru: `cinematic-scroll-storytelling` (Total 25 Skill: 1 Router + 24 Core Skills)**: Mengintegrasikan dan menyesuaikan skill upstream **Meng To (`MengTo/Skills`, MIT)** menjadi skill inti Q-Yay dengan:
+  - Struktur baku **6 babak adegan** (*Hook -> Masalah -> 3–5 Adegan Solusi -> Bukti Nyata -> Klimaks -> CTA Akhir*).
+  - Teknik gerak kamera scroll (**GSAP `ScrollTrigger` pin+scrub + Lenis**, parallax berlapis GPU `transform: translate3d()`, reveal teks editorial, dan indikator bab `aria-current="step"`).
+  - **5 pagar wajib**: `prefers-reduced-motion` versi diam tetap 100% terbaca, kontras teks WCAG AA di atas visual pada tiap frame scrub, 6 aturan `anti-slop-ui`, bukti nyata dilarang karangan, dan verifikasi screenshot tiap adegan di HP (`375px–390px`) dan desktop (`1280px–1440px`).
+  - Alur kerja 4 fase: tanya 4 input cerita (produk, penonton, CTA, aset) → blueprint storyboard adegan → persetujuan user → bangun per modul.
+- **Gerbang Wajib 4 Pilihan Landing Page (`project-kickoff-intake` & `q-yay-router`)**: Mengunci pertanyaan wajib saat membuat app/landing page baru yang jenis landing page-nya belum ditentukan: (1) *Cinematic scroll storytelling*, (2) *Landing page klasik*, (3) *Landing page katalog/portofolio*, atau (4) *Tanpa landing page — langsung app/dashboard*.
+- **Vendor Submodule, Installer & Atribusi**: Menambahkan `vendor-skills/mengto-skills` ke `.gitmodules` (total **21 submodule**), perintah instalasi di `install-external.sh`, referensi Stage 7 di `q-yay-router`, rujukan lintas skill di `premium-web-effects`, serta atribusi penuh **Meng To (`MengTo/Skills`, MIT)** dan **Lenis** di `README.md` & `README.id.md` (total **23 proyek upstream**).
+- **Identitas & Wizard Installer 2 Bahasa (EN/ID)**: Menambahkan kepanjangan **Q-Yay (*Quality Your Agents Yield*)** di `README.md` & `README.id.md`, serta menambahkan **wizard interaktif 2 bahasa (English / Bahasa Indonesia)** lengkap dengan opsi `--wizard` / `-Wizard`, `--lang en|id` / `-Lang en|id`, `QYAY_LANG`, `--yes` / `-Yes`, dan **`--update` / `-Update`** (1 perintah otomatis `git pull --ff-only` + tautkan skill baru + jaga mode Zero-Bloat + update submodule) pada `install.sh` dan `install.ps1`.
+
+## v1.8.0 (2026-12-29) - Full Audit, Context Optimization, Better Auth & WCAG AA Fixes, Zero-Bloat Installers
+
+- **Optimasi Budget Konteks Frontmatter (`~58%` lebih ringkas)**: Memadatkan seluruh 24 field `description` di `skills/*/SKILL.md` (dari `10.637` karakter menjadi `< 4.600` karakter) sambil mempertahankan seluruh kata kunci pemicu utama agar tidak terkena batas *context budget* di AI coding agent.
+- **Upgrade Cross-Agent Installers (`install.sh` & `install.ps1`)**:
+  - Menambah dukungan ke 13 direktori skill global (termasuk `~/.gemini/config/skills`, `~/.agents/skills`, `~/.copilot/skills`, `~/.codeium/windsurf/skills`, dan `~/.config/opencode/skills`) dengan deteksi otomatis agar tidak mengotori `$HOME` dengan folder agent yang belum terpasang.
+  - Menambah mode **`--router-only` / `-RouterOnly`** (Zero-Bloat: hanya memasang `q-yay-router` + pointer `.q-yay-root` agar skill saudara dan `vendor-skills/` tetap terbaca on-demand), **`--project <dir>`**, **`--all-agents`**, **`--copy`**, **`--uninstall`**, **`--list`**, **`--show-external`**, dan `-Help`.
+- **Perbaikan Resolusi Path & Peta Routing (`q-yay-router` & `project-kickoff-intake`)**:
+  - Mengubah path skill inti di tabel `q-yay-router` menjadi relatif saudara (`../<skill-name>/SKILL.md`) dengan dukungan `.q-yay-root` / realpath untuk mode `--router-only`, serta menambahkan sub-pemicu di Stage 4, 6, dan 9.
+  - Melengkapi `Router Optimization Map` di `project-kickoff-intake` (`ux-handoff-checklist`, `draggable-dashboard-grid`, `perceived-performance-ux`, `responsive-layout-foundations`, `procedural-3d-sculta-workflow`).
+- **Perbaikan Keamanan & Akurasi Teknis**:
+  - `interactive-login-auth-ui/references/better-auth-security.md`: Memperbaiki alur OTP login tanpa password menjadi `sendVerificationOtp({ type: "sign-in" })` -> `signIn.emailOtp`, menambahkan `allowedAttempts: 5`, catatan `disableSignUp`, serta rate limit ketat untuk `/sign-in/email-otp`, `/email-otp/send-verification-otp`, `/email-otp/request-password-reset`, dan `/request-password-reset`.
+  - `vibe-coding-security-guard`: Menambah mitigasi **Forged Webhooks (HMAC + `timingSafeEqual`)** dan **Mass Assignment & IDOR (DTO allowlisting)**.
+  - `lean-engineering-workflow`: Memperbarui Pilar 5 dari `11` menjadi **`12 AppSec pillars`**.
+  - `ui-pagination-patterns`, `redis-cache-aside-architecture`, `idempotent-transactions-prg`, `vibe-coding-framework-selector`, dan `anti-slop-ui`: Menambah composite tie-breaker cursor & half-open timestamp range, DB-first invalidation & negative caching, SPA `router.replace()` PRG equivalent, rekomendasi **Astro** untuk situs konten statis, serta penyelarasan target sentuh `44px`/`48px`.
+- **Perbaikan WCAG AA, Mobile `375px` & UX pada Blueprint/Template**:
+  - Memperbaiki seluruh 6 kegagalan kontras WCAG AA (`button-styles.md` Retro Pixel, `preset-a`, `preset-b`, `preset-d`), fokus keyboard `:focus-visible` & `prefers-reduced-motion` pada Ghost Fill.
+  - Memperbaiki overflow `375px` pada `preset-e`, menambah guard `isBusy` anti double-submit di seluruh 5 template, memperbaiki leak `setInterval` di `preset-a`, menambah dukungan keyboard/paste di `preset-c`, serta menambah tombol `Send Code` + `Backspace` auto-retreat + `role="group"` di `preset-d`.
+  - Menyelaraskan `z-index: 50` / clearance `76px` di `tab-bar-animations.md` dengan `mobile-ui-patterns.md`, serta melengkapi helper `moveLiquidBlob`, parameter `immediate` di Sliding Pill, safe-area Liquid Bulge, dan markup HTML/CSS Floating Notch.
+- **Guardrail Line-Ending & Validator Otomatis**: Memperketat `.gitattributes` (`*.md`, `*.html` -> LF), menambahkan `skills/q-yay-router/.q-yay-root` ke `.gitignore`, dan menambah skrip validator `scripts/validate.ps1` & `scripts/validate.sh`.
+
+## v1.7.0 (2026-12-29) - Project Kickoff Intake Skill (Router Optimizer)
+
+- **Skill Baru: `project-kickoff-intake` (Total 24 Skill: 1 Router + 23 Core Skills)**: Kuesioner 1 pesan khusus untuk **pengembangan proyek baru** yang menanyakan jenis usaha/produk, fokus perangkat (mobile/desktop), bahasa & nada copy, gaya visual & warna brand, kebutuhan login/keamanan, fitur v1, stack, dan mode mulai (blueprint vs langsung kode). Otomatis dilewati untuk bug fix atau edit kecil, dan memuat *Router Optimization Map* agar `q-yay-router` langsung memilih 1-3 skill paling optimal.
+- **Stage 0 di `q-yay-router`**: Menambahkan Stage **0. New Project Kickoff (Intake First)** pada tabel routing utama, serta menyinkronkan `README.md` dan `README.id.md` ke **v1.7.0** (24 skill).
+
+## v1.6.0 (2026-12-29) - Anti-Slop UI 6-Term Precision Skill
+
+- **Skill Baru: `anti-slop-ui` (Total 23 Skill: 1 Router + 22 Core Skills)**: Kerangka 6 istilah UI presisi agar hasil AI tidak generik (*Visual Hierarchy*, *Spacing System 8px*, *Type Scale 3 ukuran / 1 font / max 2 bobot*, *Semantic Color 2 dasar + 1 aksen kecil*, *Thumb Zone `>= 44px`*, dan *Micro-Interaction `150-300ms ease-out`*), daftar larangan eksplisit (tanpa gradien ungu dekoratif / 4 tombol ikon sama besar), uji audit mandiri 6 pertanyaan, serta 2 prompt siap pakai (bikin UI baru & audit UI yang sudah jadi).
+- **Sinkronisasi Katalog**: Memperbarui `q-yay-router/SKILL.md`, `README.md`, dan `README.id.md` ke **23 skill**.
+
+## v1.5.0 (2026-12-29) - File Upload UX Skill & Codebase Floorplan Map
+
+- **Skill Baru: `file-upload-ux` (Total 22 Skill: 1 Router + 21 Core Skills)**: Standar upload file anti-menebak dengan aturan blueprint-per-modul sebelum coding, drop zone menyala saat drag-over, progres persen + sisa waktu (ETA) per file, tombol Retry & Cancel di tempat tanpa mereset file lain, queue multi-file independen, validasi tipe/ukuran pra-upload berbahasa manusia, bukti upload (thumbnail gambar, nama, tipe, ukuran), ergonomi tombol HP `>= 48px`, larangan ubah backend tanpa izin, serta verifikasi screenshot 5 keadaan di lebar HP dan desktop.
+- **Upgrade `codegraph-local-indexing` (Part B: Human-Language Codebase Floorplan Map)**: Menambahkan workflow *read-only* pemetaan kode aplikasi seperti **denah rumah** (*ruang tamu*, *dapur*, *gudang*, *pintu masuk*) yang wajib menunjuk file asli (atau `"belum terverifikasi"`), mencantumkan nama/path/tugas 1 kalimat/koneksi antar ruangan, menandai titik rawan khas aplikasi AI (API key di kode, endpoint tanpa login, tabel DB terbuka, webhook tanpa verifikasi), serta menutup dengan ringkasan 5 baris dan pertanyaan terbuka sebelum membuat file peta/diagram.
+- **Sinkronisasi Katalog**: Memperbarui `q-yay-router/SKILL.md`, `README.md`, dan `README.id.md` ke **22 skill**.
+
+## v1.4.0 (2026-12-29) - Runnable Login HTML Templates & Better Auth Security Integration
+
+- **5 Template HTML Login & OTP Siap Pakai (`interactive-login-auth-ui/templates/`)**: Menambahkan 5 file HTML/CSS/JS mandiri tanpa library eksternal (`preset-a-soft-neumorphic-otp.html`, `preset-b-liquid-wave-split-auth.html`, `preset-c-brass-key-padlock-pin.html`, `preset-d-keylock-dual-mode.html`, dan `preset-e-orbital-ring-morph-otp.html`) lengkap dengan hook `betterAuthAdapter` agar AI coding agent dapat langsung mencontoh dan mengintegrasikannya.
+- **Integrasi Keamanan Better Auth (`interactive-login-auth-ui/references/better-auth-security.md`)**: Menambahkan panduan lengkap konfigurasi server/client Better Auth (`emailAndPassword`, `twoFactor`, `emailOTP`, strict `rateLimit`, `trustedOrigins`, cookie `HttpOnly`+`Secure`+`SameSite`, anti-enumeration, dan proteksi rute `/admin`), sekaligus memperbarui `interactive-login-auth-ui/SKILL.md`, `q-yay-router/SKILL.md`, `README.md`, dan `README.id.md`.
+
+## v1.3.0 (2026-12-29) - 6 Core Skill Upgrades & Deep Implementation Blueprints
+
+- **Admin Surface Hardening (`vibe-coding-security-guard`)**: Menambahkan **Pilar #12** untuk proteksi rute `/admin` dan path sensitif (`/backup`, `/panel-lama`, `/debug`) dengan IP allowlist, VPN, atau Zero-Trust Access (Cloudflare Access / Tailscale).
+- **6 Animated Bottom Tab Bars (`mobile-app-feel-ui`)**: Menambahkan blueprint lengkap `references/tab-bar-animations.md` (HTML/CSS/SVG/JS tanpa library eksternal) untuk *Sliding Pill* (spring physics), *Liquid Bulge* (SVG gooey layer terpisah), *Floating Notch* (parabolic hop + SVG path dinamis), *Icon Fill*, *Expanding Label*, dan *Bubble Float*.
+- **Precision Gap & Invisible Line-Height (`ui-color-and-spacing`)**: Menambahkan **Part D** berisi rasio `inside < outside`, rumus *half-leading* `(line-height - font-size) / 2`, pengecualian ritme seragam pada list/tabel, serta handoff `text-box: trim-both cap alphabetic;` dengan fallback `line-height: 1`.
+- **8 High-Craft Button Styles (`premium-web-effects`)**: Menambahkan katalog CSS siap pakai `references/button-styles.md` (*Soft UI*, *Glassmorphism*, *Neo-brutalism*, *Claymorphism*, *Animated Gradient Border*, *Tactile 3D*, *Ghost Fill*, *Retro Pixel*).
+- **Form Sign-Up & Input Ergonomics (`ux-handoff-checklist`)**: Menambahkan standar tinggi input minimum `48px` (`font-size: 16px` anti auto-zoom iOS) dan aturan hanya menandai field `(Optional)`.
+- **Empty-State Onboarding & Tour Libraries (`saas-webapp-ui-patterns`)**: Menambahkan **Pola #8** (anatomi Setup Checklist dengan *endowed progress* + 4 referensi library: **Driver.js**, **Shepherd.js**, **Midone UI**, dan **Intro.js** beserta catatan lisensi AGPL-3.0 vs MIT), sekaligus memperbarui `q-yay-router`, `README.md`, dan `README.id.md`.
+
 ## v1.2.0 (2026-12-28) - Rebrand to Q-Yay & English Skills
 
 - **Rebranding ke Q-Yay**: Mengganti identitas dari *SuperVibe Skill* menjadi **Q-Yay**, merename router menjadi `skills/q-yay-router/SKILL.md` (`q-yay-router`), aset logo menjadi `assets/q-yay-logo.png`, serta memperbarui dokumentasi, lisensi, dan skrip installer ke `YanNotTamm/q-yay`.

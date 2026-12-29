@@ -1,9 +1,9 @@
 ---
 name: codegraph-local-indexing
-description: Set up and use CodeGraph (100% local, MIT-licensed codebase knowledge graph via MCP) across any coding agent (Claude Code, Codex CLI, Gemini CLI, Cursor, Windsurf, OpenCode, GitHub Copilot, Antigravity) to map functions, callers, imports, and dependencies once so agents stop burning tokens on dozens of blind grep/read calls. Use whenever setting up a large repository, cutting coding-agent token costs, finding callers/impact before refactoring, or wiring CodeGraph MCP across coding agents.
+description: Local SQLite CodeGraph MCP setup to cut agent token spend, plus read-only codebase floorplan map (denah rumah) for owners. Use for large repos or impact checks.
 ---
 
-# CodeGraph Local Indexing (Cross-Agent Token Saver)
+# CodeGraph Local Indexing & Human-Language Codebase Map
 
 Index a repository once into a 100% local SQLite knowledge graph (functions, call graph, imports, routes, and file dependencies) and query the graph first via MCP across any coding agent instead of burning dozens of blind `grep` and file-read calls.
 
@@ -32,6 +32,39 @@ Index a repository once into a 100% local SQLite knowledge graph (functions, cal
 1. **Query the graph first**: Before running broad `grep`/`cat` sweeps, call CodeGraph MCP tools to locate symbol definitions, callers, import chains, and route handlers.
 2. **Read only relevant target files**: Once the graph returns exact files and line numbers, read/edit only those files.
 3. **Check impact before refactoring**: Query all dependents/callers of any modified symbol so no broken references slip through.
+
+## Part B: Human-Language Codebase Floorplan Map (Owner Audit Mode)
+
+Use this **read-only** workflow whenever a project owner asks you to read the whole app and explain what is inside in plain human language (e.g., *"map my app like a house floorplan"*, *"I own this codebase but don't remember what's inside"*). **Strict gate**: Do **not** modify any application code, and present the blueprint first before writing any map or diagram file.
+
+### 5 Mandatory Mapping Rules
+
+1. **Ground every node in real files (zero invention)**: Every component or box on the map MUST point to an actual file or folder path in the repository. If you are uncertain about a file's purpose or connection, explicitly label it **`unverified`** (Indonesian: **`belum terverifikasi`**) - never guess or invent paths.
+2. **Explain using a house floorplan analogy**: Adapt the rooms to match what actually exists in the app:
+   - **Living Room (*Ruang Tamu*)** = user-facing pages, screens, and UI components.
+   - **Kitchen (*Dapur*)** = server handlers, API routes, background jobs, and business logic.
+   - **Warehouse (*Gudang*)** = database schemas, migrations, cache, and file storage.
+   - **Front Door (*Pintu Masuk*)** = login, sessions, permissions, and auth middleware.
+   - Add extra rooms only when present in the repo (e.g., *Mailbox* = email/webhook handlers, *Fuse Box* = `.env`/config/deployment).
+3. **Mandatory 4-field room card**: For **every** room, list:
+   - **Human-friendly name** (no raw jargon alone).
+   - **Real file/folder path(s)** in the repo.
+   - **One-sentence responsibility** explaining what it actually does.
+   - **Connected rooms** (which rooms talk to it or receive data from it).
+4. **Flag typical AI-built app blind spots** (cross-reference `vibe-coding-security-guard`):
+   - Hardcoded API keys or secrets committed inside source code.
+   - API/server endpoints missing authentication or authorization checks.
+   - Open database tables (missing or overly permissive *Row Level Security / RLS* policies).
+   - Incoming webhooks missing signature verification.
+5. **Owner-ready closing block**: End the map with:
+   - A **5-line `"What My App Does"` summary** (*"Isi Aplikasi Saya"*) written so the owner can read it aloud when someone asks what the app does.
+   - A list of **open questions** that cannot be answered from source code alone (e.g., hosting rules, external dashboard settings, live `.env` values, billing limits).
+
+### Read-Only Approval Workflow
+
+1. Scan the repo structure (use `.codegraph/` first if present to save tokens) without editing any file.
+2. Present the **floorplan blueprint** (rooms, paths, connections, blind-spot flags, 5-line summary, open questions) in chat first.
+3. Wait for the owner's approval before creating or saving any standalone map/diagram file (e.g., `docs/APP_MAP.md` or Mermaid diagram).
 
 ## Gotchas
 

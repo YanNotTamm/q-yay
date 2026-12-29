@@ -7,9 +7,42 @@
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/English-Read_EN-1E293B?style=for-the-badge" alt="Read in English" /></a>
   <a href="README.id.md"><img src="https://img.shields.io/badge/Bahasa_Indonesia-Aktif-F59E0B?style=for-the-badge" alt="Bahasa Indonesia (Aktif)" /></a>
+  <img src="https://img.shields.io/badge/Versi-v1.9.0-10B981?style=for-the-badge" alt="Versi v1.9.0" />
 </p>
 
-**All-in-One, Cross-Agent AI Coding Skills Pack** mengikuti standar terbuka **Agent Skills (`SKILL.md`)**. Dirancang agar sekali pasang langsung bisa dipakai di berbagai AI coding agent (**Claude Code**, **OpenAI Codex CLI**, **Gemini CLI**, **Antigravity IDE**, **Cursor**, **Windsurf**, **OpenCode**, hingga `~/.config/agents/skills`), dengan prinsip **anti-bloat**, **nol duplikasi**, dan **siap pakai untuk produksi**.
+**Q-Yay (*Quality Your Agents Yield*)** — **All-in-One, Cross-Agent AI Coding Skills Pack** mengikuti standar terbuka **Agent Skills (`SKILL.md`)**. Dirancang agar sekali pasang langsung bisa dipakai di berbagai AI coding agent (**Claude Code**, **OpenAI Codex CLI**, **Gemini CLI**, **Antigravity IDE**, **Cursor**, **Windsurf**, **OpenCode**, **GitHub Copilot**, hingga `~/.agents/skills`), dengan prinsip **anti-bloat**, **nol duplikasi**, dan **siap pakai untuk produksi**.
+
+---
+
+## Yang Baru di v1.9.0 (Sejak v1.2.0)
+
+**Q-Yay** memuat **25 skill inti** (`q-yay-router` + 24 skill pendamping), **5 blueprint referensi mendalam**, **5 template HTML login/OTP siap jalan**, dan **skrip validator tanpa dependensi**.
+
+- **Skill Baru `cinematic-scroll-storytelling` & Gerbang 4 Pilihan Landing Page (`v1.9.0`)**:
+  - Menambahkan `cinematic-scroll-storytelling` (diadaptasi dari **Meng To / `MengTo/Skills`**, MIT) dengan struktur baku **6 babak adegan** (*Hook -> Masalah -> 3–5 Adegan Solusi -> Bukti Nyata -> Klimaks -> CTA Akhir*), **GSAP `ScrollTrigger` pin+scrub + Lenis**, parallax berlapis, indikator bab, 5 pagar wajib (`prefers-reduced-motion` versi diam tetap terbaca, kontras teks WCAG AA di atas visual, 6 aturan `anti-slop-ui`, bukti dilarang karangan, uji screenshot tiap adegan HP & desktop), serta alur storyboard blueprint sebelum coding.
+  - Mengunci **4 pilihan wajib jenis landing page** di `project-kickoff-intake` saat membuat app/landing page baru yang formatnya belum ditentukan: *Cinematic scroll storytelling*, *Landing page klasik*, *Landing page katalog/portofolio*, atau *Tanpa landing page (langsung app/dashboard)*.
+  - Menghubungkan `vendor-skills/mengto-skills` ke `.gitmodules` (21 submodule) dan `install-external.sh` (23 proyek upstream terkurasi).
+  - Menambahkan **wizard installer interaktif 2 bahasa (English / Bahasa Indonesia)** (`--wizard` / `-Wizard`, `--lang id|en` / `-Lang id|en`, dan `--yes` / `-Yes`) di `install.sh` dan `install.ps1`.
+
+- **Konteks Lebih Ringan & Installer Zero-Bloat (`v1.8.0`)**:
+  - Memangkas seluruh 24 `description` frontmatter `SKILL.md` hingga **~58%** agar tidak memangkas budget konteks agent dengan banyak skill terpasang.
+  - Memperbarui `install.sh` dan `install.ps1` dengan **deteksi otomatis agent** di 13 direktori standar (termasuk `~/.gemini/config/skills`, `~/.agents/skills`, `~/.copilot/skills`, dan `~/.config/opencode/skills`), mode **`--router-only` / `-RouterOnly`** (via `.q-yay-root`), **`--project <dir>`**, **`--uninstall`**, **`--list`**, **`--all-agents`**, **`--copy`**, dan **`--show-external`**.
+  - Memperbaiki alur OTP **Better Auth** (`sendVerificationOtp` -> `signIn.emailOtp` + rate limit OTP & `allowedAttempts: 5`), menambah mitigasi **Webhook HMAC** & **Mass Assignment / IDOR** di `vibe-coding-security-guard`, memperbaiki kontras **WCAG AA** (`>= 4.5:1`) & overflow **`375px`** pada template/tombol, menambah proteksi *in-flight submit*, menyelaraskan z-index/clearance `tab-bar-animations.md` dengan `mobile-ui-patterns.md`, menambah **Astro** di `vibe-coding-framework-selector`, dan menambah `scripts/validate.{sh,ps1}`.
+
+- **Skill Baru `project-kickoff-intake` (`v1.7.0`)**: Kuesioner kickoff 1 pesan khusus proyek baru (bidang usaha/jenis web, fokus perangkat, bahasa UI, gaya visual & warna brand, auth/keamanan, fitur utama, stack) lengkap dengan peta routing agar `q-yay-router` memilih skill paling optimal sejak awal.
+- **Skill Baru `anti-slop-ui` (`v1.6.0`)**: Kerangka 6 istilah UI presisi (*Visual Hierarchy*, *Spacing System 8px*, *Type Scale 3 ukuran*, *Semantic Color*, *Thumb Zone `>= 44px`*, *Micro-Interaction 150-300ms*), larangan eksplisit anti-slop, audit mandiri 6 pertanyaan, dan 2 prompt siap pakai (bikin UI baru & audit UI lama).
+- **Skill Baru `file-upload-ux` (`v1.5.0`)**: Standar upload file anti-menebak berbasis blueprint dengan drop zone glow saat drag-over, progres `%` + sisa waktu per file, queue multi-file independen, Retry & Cancel di tempat, validasi pra-upload, bukti thumbnail/nama/tipe/ukuran, tombol HP `>= 48px`, dan QA screenshot 5 keadaan HP/desktop.
+- **Peta Denah Rumah Codebase (`v1.5.0`)**: Menambahkan **Part B** pada `codegraph-local-indexing` untuk memetakan repo seperti denah rumah (*Ruang Tamu*, *Dapur*, *Gudang*, *Pintu Masuk*) berbasis file asli, menandai titik rawan aplikasi AI, plus ringkasan 5 baris dan pertanyaan terbuka.
+- **5 Template HTML Login + Keamanan Better Auth (`v1.4.0`)**: File HTML/CSS/JS mandiri `templates/preset-a` sampai `preset-e` di dalam `interactive-login-auth-ui` lengkap dengan hook `betterAuthAdapter` dan panduan `references/better-auth-security.md` (`rateLimit`, `trustedOrigins`, cookie `HttpOnly`+`Secure`, anti-enumeration, proteksi `/admin`).
+- **6 Peningkatan Skill Inti (`v1.3.0`)**:
+  - `vibe-coding-security-guard`: **Pilar #12** (*Admin Surface Hardening & Sensitive Paths* via VPN / Zero-Trust / IP allowlist).
+  - `mobile-app-feel-ui`: `references/tab-bar-animations.md` (**6 blueprint animasi bottom tab bar** HTML/CSS/SVG/JS).
+  - `ui-color-and-spacing`: **Part D** (aturan gap `inside < outside`, rumus *half-leading* `line-height`, ritme list seragam, dan CSS `text-box: trim-both`).
+  - `premium-web-effects`: `references/button-styles.md` (**8 gaya tombol CSS siap pakai**).
+  - `ux-handoff-checklist`: *Form Sign-Up & Input Ergonomics* (`min-height: 48px`, `font-size: 16px`, tandai `(Optional)` saja).
+  - `saas-webapp-ui-patterns`: **Pola #8** (*Empty-State Onboarding Checklist* + catatan lisensi Driver.js, Shepherd.js, Midone UI, dan Intro.js).
+
+Lihat [`CHANGELOG.md`](CHANGELOG.md) untuk riwayat lengkap tiap versi.
 
 ---
 
@@ -18,7 +51,7 @@
 ### Opsi 1 (Tercepat): 1 Perintah Lintas OS via `npx skills`
 
 ```bash
-# Direkomendasikan: install semua skill (q-yay-router + 20 core skills pendamping)
+# Direkomendasikan: install semua skill (q-yay-router + 24 core skills pendamping)
 npx skills add YanNotTamm/q-yay
 
 # Atau install core skill mandiri (catatan: q-yay-router membutuhkan core skills di sebelahnya)
@@ -28,20 +61,23 @@ npx skills add YanNotTamm/q-yay --skill vibe-coding-security-guard
 
 ### Opsi 2: Clone Repo & Link Otomatis ke Semua AI Coding Agent
 
-Skrip installer otomatis menautkan skill dari `skills/` ke direktori skill standar seluruh AI coding agent (`~/.claude/skills`, `~/.codex/skills`, `~/.gemini/skills`, `~/.gemini/antigravity/skills`, `~/.cursor/skills`, `~/.windsurf/skills`, `~/.opencode/skills`, dan `~/.config/agents/skills`).
+Skrip installer otomatis mendeteksi AI coding agent yang terpasang dan menautkan skill dari `skills/` ke direktori skill standar (13 jalur, termasuk `~/.claude/skills`, `~/.codex/skills`, `~/.gemini/skills`, `~/.gemini/config/skills`, `~/.gemini/antigravity/skills`, `~/.cursor/skills`, `~/.windsurf/skills`, `~/.codeium/windsurf/skills`, `~/.opencode/skills`, `~/.config/opencode/skills`, `~/.copilot/skills`, `~/.agents/skills`, dan `~/.config/agents/skills`). Menjalankan skrip tanpa argumen di terminal interaktif otomatis membuka **wizard 2 bahasa (English / Bahasa Indonesia)**; gunakan `--router-only` / `-RouterOnly` untuk efisiensi konteks maksimal.
 
 **macOS / Linux / Git Bash (`install.sh`):**
 
 ```bash
 git clone https://github.com/YanNotTamm/q-yay.git
 cd q-yay
-./install.sh
+./install.sh                    # Membuka wizard interaktif EN/ID
 
-# Opsional: pasang skill tertentu saja (disarankan agar konteks tetap ringan)
+# Atau jalankan langsung tanpa wizard dengan flag eksplisit:
+./install.sh --lang id --router-only   # Mode Zero-Bloat (direkomendasikan)
+./install.sh --lang id --yes           # Pasang semua 25 skill inti langsung
+./install.sh --project /path/to/my-app --router-only
 ./install.sh q-yay-router lean-engineering-workflow vibe-coding-security-guard
-
-# Opsional: sekalian unduh 20 repo upstream di vendor-skills/ (shallow submodule)
 ./install.sh --with-vendor
+./install.sh --list
+./install.sh --uninstall
 ```
 
 **Windows PowerShell (`install.ps1`, tanpa perlu Run as Administrator):**
@@ -49,26 +85,38 @@ cd q-yay
 ```powershell
 git clone https://github.com/YanNotTamm/q-yay.git
 cd q-yay
-.\install.ps1
+.\install.ps1                   # Membuka wizard interaktif EN/ID
 
-# Opsional: pasang skill tertentu saja atau sertakan vendor-skills/
+# Atau jalankan langsung tanpa wizard dengan flag eksplisit:
+.\install.ps1 -Lang id -RouterOnly     # Mode Zero-Bloat (direkomendasikan)
+.\install.ps1 -Lang id -Yes            # Pasang semua 25 skill inti langsung
+.\install.ps1 -Project C:\path\to\my-app -RouterOnly
 .\install.ps1 q-yay-router lean-engineering-workflow
 .\install.ps1 -WithVendor
+.\install.ps1 -List
+.\install.ps1 -Uninstall
 
 # Jika diblokir oleh ExecutionPolicy bawaan Windows:
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-> **Catatan tentang `vendor-skills/`:** Untuk menghormati lisensi, atribusi, dan riwayat commit pembuat asli sekaligus menjaga ukuran repositori tetap ringan (`< 1 MB`), 20 repositori upstream di dalam `vendor-skills/` ditautkan sebagai **Git Submodule** (`.gitmodules`). Clone awal hanya mengunduh inti **Q-Yay**; gunakan `--with-vendor` / `-WithVendor` hanya bila kamu membutuhkan skrip, dataset, atau aset lengkap dari repositori upstream.
+> **Catatan tentang `vendor-skills/`:** Untuk menghormati lisensi, atribusi, dan riwayat commit pembuat asli sekaligus menjaga ukuran repositori tetap ringan (`< 1 MB`), 21 repositori upstream di dalam `vendor-skills/` ditautkan sebagai **Git Submodule** (`.gitmodules`). Clone awal hanya mengunduh inti **Q-Yay**; gunakan `--with-vendor` / `-WithVendor` hanya bila kamu membutuhkan skrip, dataset, atau aset lengkap dari repositori upstream.
 
 ### Opsi 3: Tool, Skill & MCP Eksternal (Opsional)
 
-Untuk melihat perintah instalasi resmi dari seluruh 22 proyek upstream/eksternal terkurasi (MCP server, CLI pentest, library scroll, visualisasi 3D, dll.):
+Untuk melihat perintah instalasi resmi dari seluruh 23 proyek upstream/eksternal terkurasi (MCP server, CLI pentest, library scroll, visualisasi 3D, dll.):
 
 ```bash
 chmod +x install-external.sh
 ./install-external.sh
 ```
+
+### Cara Update Q-Yay (Saat Ada Skill Baru)
+
+- **Pengguna clone + installer** (otomatis `git pull --ff-only`, menautkan skill baru, mempertahankan mode `--router-only`, dan menyinkronkan `vendor-skills/` jika sudah aktif):
+  - macOS / Linux / Git Bash: `./install.sh --update`
+  - Windows PowerShell: `.\install.ps1 -Update`
+- **Pengguna `npx skills`**: Jalankan ulang `npx skills add YanNotTamm/q-yay` (atau `npx skills update`).
 
 ---
 
@@ -87,31 +135,35 @@ Contoh prompt singkat:
 
 ---
 
-## Katalog 21 Skill dalam Q-Yay (1 Router + 20 Core Skills)
+## Katalog 25 Skill dalam Q-Yay (1 Router + 24 Core Skills)
 
 | No | Nama Skill | Kategori | Fokus Utama |
 | :--- | :--- | :--- | :--- |
-| 00 | `q-yay-router` | Orchestrator / Router | Master orchestrator & peta direktori (13 tahap dev) untuk otomatis membuka 1–3 skill di `skills/` dan aset di `vendor-skills/` yang paling relevan |
-| 01 | `mobile-app-feel-ui` | Frontend / Mobile UI | 12 pola aplikasi mobile (Bottom Sheet, Bottom Nav, Scroll Snap, Swipe, Pull to Refresh, Skeleton, FAB, Sticky Header, Toast, Stepper, Speed Dial, Hub & Spoke) + safe-area & `100dvh` |
-| 02 | `premium-web-effects` | Frontend / Polish & Animasi | 16 efek micro-interaction, taktil (*Hold to Confirm*, *Before-After Slider*, *Drag to Reorder*), *Scroll Pinning*, *Parallax*, *Horizontal Scroll*, plus Vanta.js, Rough Notation & Lottie |
-| 03 | `ux-handoff-checklist` | UX / Usability & Audit | 4 UX Laws (Jakob, Fitts, Proximity, Miller), borderless separation, 3-pilar error handler manusiawi, 3 langkah polish UI buatan AI, & 5 aturan layar Settings |
-| 04 | `ui-pagination-patterns` | UI & Backend / Pagination | Matriks 8 gaya pagination UI + optimasi backend (*time-range filter*, cursor/keyset pagination, query SQL *sargable* `BETWEEN`, async export) |
+| 00 | `q-yay-router` | Orchestrator / Router | Master orchestrator & peta direktori (14 tahap dev) untuk otomatis membuka 1–3 skill di `skills/` dan aset di `vendor-skills/` yang paling relevan |
+| 01 | `mobile-app-feel-ui` | Frontend / Mobile UI | 12 pola aplikasi mobile + **6 blueprint animasi bottom tab bar** (Sliding Pill, Liquid Bulge, Floating Notch, Icon Fill, Expanding Label, Bubble Float), safe-area & `100dvh` |
+| 02 | `premium-web-effects` | Frontend / Polish & Animasi | 16 efek micro-interaction & taktil, **8 gaya tombol siap pakai** (Soft UI, Glassmorphism, Neo-brutalism, Claymorphism, AI Gradient Border, Tactile 3D, Ghost Fill, Retro Pixel), *Scroll Pinning*, *Parallax*, plus Vanta.js, Rough Notation & Lottie |
+| 03 | `ux-handoff-checklist` | UX / Usability & Audit | 4 UX Laws (Jakob, Fitts, Proximity, Miller), borderless separation, ergonomi form & input (`48px`, tandai `(Optional)` saja), 3-pilar error handler, polish UI buatan AI, & 5 aturan layar Settings |
+| 04 | `ui-pagination-patterns` | UI & Backend / Pagination | Matriks 8 gaya pagination UI + optimasi backend (*time-range filter*, cursor/keyset komposit, query SQL *sargable* *half-open date ranges*, async export) |
 | 05 | `draggable-dashboard-grid` | UI Interactions / Dashboard | Modular 12-kolom CSS Grid dengan FLIP spring reflow, Widget Palette, ghost snap placeholder, dan `touch-action: none` |
 | 06 | `visual-layout-escape-hatch` | Workflow / Visual Layouting | Token `:root` rapi dan jalur keluar ke visual canvas **Recto** saat terjebak 2+ ronde *pixel tweaking* |
-| 07 | `interactive-login-auth-ui` | UI Patterns / Authentication | 5 preset desain login & OTP interaktif (Neumorphic, Liquid-Wave, Brass Key/Padlock, Dual-Mode Password+OTP, Orbital Ring Morph pure HTML/CSS/JS) |
+| 07 | `interactive-login-auth-ui` | UI Patterns / Authentication | 5 preset desain login & OTP interaktif lengkap dengan **template HTML siap pakai** (`templates/preset-*.html`) + integrasi keamanan **Better Auth** (`references/better-auth-security.md`) |
 | 08 | `lean-engineering-workflow` | Engineering / Vibe Coding | 7 pilar disiplin (Grill Before Build, Laziness Protocol, Guard Clauses, S.O.L.I.D., anti-Fat Controller, TDD, Prove It Works, `antislop` + `DESIGN.md`, hemat token) |
 | 09 | `ui-selection-controls` | UI Components / Inputs | Rumus cepat pemilihan 8 komponen pilihan & aksi (Segmented Control, Select, Combobox, Multi-Select, Context Menu, Command Palette `Cmd+K`) |
 | 10 | `responsive-layout-foundations` | Frontend / Responsive CSS | Viewport meta, Mobile-First `@media`, Intrinsic Grid, `@container`, fluid `clamp()` WCAG 1.4.4, `min-width: 0`, dan `overflow-x: clip` |
 | 11 | `desktop-navigation-patterns` | UI Architecture / Desktop Nav | Matriks 7 pola navigasi desktop + 8 gaya menu sidebar (Overlay, Push, Reveal, Icon Rail, Expanding Rail, Accordion, Two-Level, Floating) |
-| 12 | `ui-color-and-spacing` | UI Design System | 4 level warna, 60-30-10, tinted neutrals, sistem spacing 8pt, *Concentric Corner Radius*, *Softer Shadows*, format uang `tabular-nums`, & satu set ikon tanpa emoji |
+| 12 | `ui-color-and-spacing` | UI Design System | 4 level warna, 60-30-10, tinted neutrals, spacing 8pt, aturan gap presisi (*half-leading* `line-height` & `text-box: trim-both`), *Concentric Corner Radius*, *Softer Shadows*, `tabular-nums`, & ikon seragam |
 | 13 | `perceived-performance-ux` | UX Psychology / Async UX | 5 pola *Perceived Performance* (Skeleton, Optimistic UI + rollback, Undo Send, Labor Illusion, Deliberate Verification) + 16 loader berbasis kode |
 | 14 | `procedural-3d-sculta-workflow` | 3D / Headless Pipeline | Pipeline 3D pure-Rust `wrong.systems` (`Sculta`, `Hullyeah`, `BoneDry`, `Jolteon`) via `sculta-mcp` + routing ekspor GLB ke Three.js vs Blender/Mixamo |
 | 15 | `redis-cache-aside-architecture` | Backend / Caching | Pola *Cache-Aside* Redis (RAM vs Disk) lengkap dengan TTL, invalidasi, pencegahan *cache stampede*, dan *graceful fallback* |
-| 16 | `codegraph-local-indexing` | Dev Tools / MCP Token Saver | Setup dan pemakaian **CodeGraph** (SQLite knowledge graph 100% lokal via MCP) lintas semua coding agent untuk menghemat token |
-| 17 | `vibe-coding-security-guard` | Security / AppSec & AI Safety | 11 pilar AppSec, OWASP A04:2025 (Argon2id/bcrypt), mitigasi XSS/CSRF/Path Traversal/Clickjacking, uji pra-deploy **OpenHack**, & 4 pagar anti-prompt-injection |
-| 18 | `vibe-coding-framework-selector` | Architecture / Tech Stack | Panduan pemilihan stack berbasis platform (Next.js, TanStack, Laravel + Filament, Expo, Flutter, Tauri) |
+| 16 | `codegraph-local-indexing` | Dev Tools / MCP Token Saver | **CodeGraph** (SQLite knowledge graph 100% lokal via MCP) untuk hemat token + **Peta Denah Rumah Codebase** bahasa manusia (read-only) lengkap dengan tanda titik rawan aplikasi AI |
+| 17 | `vibe-coding-security-guard` | Security / AppSec & AI Safety | 12 pilar AppSec (termasuk proteksi `/admin` & path sensitif via VPN/Zero-Trust/IP allowlist), OWASP A04:2025, mitigasi XSS/CSRF/Path Traversal/Clickjacking/Webhook HMAC/Mass Assignment, **OpenHack**, & 4 pagar anti-prompt-injection |
+| 18 | `vibe-coding-framework-selector` | Architecture / Tech Stack | Panduan pemilihan stack berbasis platform (Astro, Next.js, TanStack, Laravel + Filament, Expo, Flutter, Tauri) |
 | 19 | `idempotent-transactions-prg` | Backend / Payment Safety | 3 lapis anti-double-charge: lock tombol frontend, HTTP `303 See Other` PRG, dan `Idempotency-Key` atomik di server |
-| 20 | `saas-webapp-ui-patterns` | UI Architecture / SaaS UI | Matriks 7 pola workspace SaaS (*Modal vs Side Drawer*, *Bulk Actions*, *Inline Edit*, *Kanban Board*, *Data Table*, *Tooltip*) |
+| 20 | `saas-webapp-ui-patterns` | UI Architecture / SaaS UI | Matriks 8 pola workspace SaaS (*Modal vs Side Drawer*, *Bulk Actions*, *Inline Edit*, *Kanban Board*, *Data Table*, *Tooltip*, & *Empty-State Onboarding Checklist / Product Tours*) |
+| 21 | `file-upload-ux` | UI & Async UX / Uploads | Uploader anti-menebak berbasis blueprint: drag-over glow, progres `%` + sisa waktu per file, queue independen, Retry & Cancel di tempat, validasi pra-upload, thumbnail bukti, & QA 5 keadaan HP/desktop |
+| 22 | `anti-slop-ui` | UI Quality / Anti-Slop Audit | Kerangka 6 istilah UI presisi (Visual Hierarchy, Spacing 8px, Type Scale 3 ukuran, Semantic Color, Thumb Zone, Micro-Interaction 150-300ms), larangan eksplisit, audit 6 pertanyaan, & 2 prompt siap pakai |
+| 23 | `project-kickoff-intake` | Orchestration / Kickoff | Kuesioner kickoff proyek baru dalam 1 pesan dilengkapi **gerbang wajib 4 pilihan landing page** (*Cinematic scroll*, *Klasik*, *Katalog/portofolio*, atau *Tanpa landing page*) terhubung ke `q-yay-router` |
+| 24 | `cinematic-scroll-storytelling` | Frontend / Scrollytelling | Landing page cerita sinematik 6 babak (storyboard blueprint dulu, GSAP `ScrollTrigger` pin+scrub + Lenis, parallax berlapis, indikator bab, reduced-motion, kontras, anti-slop, bukti nyata, & QA screenshot per adegan) |
 
 ---
 
@@ -125,21 +177,26 @@ q-yay/
 ├── README.id.md                      # Dokumentasi Bahasa Indonesia
 ├── CHANGELOG.md
 ├── LICENSE
-├── .gitmodules                       # Submodule ke 20 repo upstream (vendor-skills/)
+├── .gitmodules                       # Submodule ke 21 repo upstream (vendor-skills/)
 ├── install.sh                        # Installer macOS / Linux / Git Bash
 ├── install.ps1                       # Installer Windows PowerShell (tanpa Admin)
 ├── install-external.sh
+├── scripts/
+│   ├── validate.sh                   # Validator repo (macOS / Linux / Git Bash)
+│   └── validate.ps1                  # Validator repo (Windows PowerShell)
 ├── skills/
 │   ├── q-yay-router/                 # Master Orchestrator & peta direktori skill
 │   │   └── SKILL.md
 │   ├── mobile-app-feel-ui/
 │   │   ├── SKILL.md
 │   │   └── references/
-│   │       └── mobile-ui-patterns.md
+│   │       ├── mobile-ui-patterns.md
+│   │       └── tab-bar-animations.md
 │   ├── premium-web-effects/
 │   │   ├── SKILL.md
 │   │   └── references/
-│   │       └── microinteractions.md
+│   │       ├── microinteractions.md
+│   │       └── button-styles.md
 │   ├── ux-handoff-checklist/
 │   │   └── SKILL.md
 │   ├── ui-pagination-patterns/
@@ -149,7 +206,15 @@ q-yay/
 │   ├── visual-layout-escape-hatch/
 │   │   └── SKILL.md
 │   ├── interactive-login-auth-ui/
-│   │   └── SKILL.md
+│   │   ├── SKILL.md
+│   │   ├── references/
+│   │   │   └── better-auth-security.md
+│   │   └── templates/
+│   │       ├── preset-a-soft-neumorphic-otp.html
+│   │       ├── preset-b-liquid-wave-split-auth.html
+│   │       ├── preset-c-brass-key-padlock-pin.html
+│   │       ├── preset-d-keylock-dual-mode.html
+│   │       └── preset-e-orbital-ring-morph-otp.html
 │   ├── lean-engineering-workflow/
 │   │   └── SKILL.md
 │   ├── ui-selection-controls/
@@ -174,9 +239,17 @@ q-yay/
 │   │   └── SKILL.md
 │   ├── idempotent-transactions-prg/
 │   │   └── SKILL.md
-│   └── saas-webapp-ui-patterns/
+│   ├── saas-webapp-ui-patterns/
+│   │   └── SKILL.md
+│   ├── file-upload-ux/
+│   │   └── SKILL.md
+│   ├── anti-slop-ui/
+│   │   └── SKILL.md
+│   ├── project-kickoff-intake/
+│   │   └── SKILL.md
+│   └── cinematic-scroll-storytelling/
 │       └── SKILL.md
-└── vendor-skills/                    # Git Submodule ke 20 repo upstream (scripts, references, data & assets)
+└── vendor-skills/                    # Git Submodule ke 21 repo upstream (scripts, references, data & assets)
 ```
 
 ---
@@ -185,7 +258,7 @@ q-yay/
 
 1. **Pasang seperlunya**: Hindari mengaktifkan terlalu banyak skill sekaligus yang saling tumpang tindih; gunakan prinsip **maksimal 1 skill per kategori**.
 2. **Audit sebelum pasang skill eksternal**: Selalu baca isi `SKILL.md` dan skrip di repositori pihak ketiga sebelum meng-install.
-3. **Symlink untuk sinkronisasi cepat**: Dengan `install.sh` / `install.ps1`, cukup jalankan `git pull` di satu folder repo untuk memperbarui skill di semua AI coding agent secara bersamaan.
+3. **Symlink untuk sinkronisasi cepat**: Dengan `install.sh` / `install.ps1`, `git pull` langsung memperbarui skill yang sudah ada di semua agent—dan `./install.sh --update` / `.\install.ps1 -Update` otomatis ikut menautkan folder skill baru dalam satu perintah.
 
 ---
 
@@ -193,7 +266,7 @@ q-yay/
 
 **Q-Yay** dibangun di atas, mengintegrasikan praktik terbaik, dan berinteroperasi dengan berbagai proyek open-source, MCP server, library, framework, serta standar teknis dari komunitas. Seluruh hak cipta dan lisensi masing-masing proyek tetap berada pada pembuat aslinya.
 
-### 1. External Agent Skills, Plugins & MCP Servers (22 Proyek Upstream)
+### 1. External Agent Skills, Plugins & MCP Servers (23 Proyek Upstream)
 
 <table>
   <tr>
@@ -357,13 +430,19 @@ q-yay/
       </a><br />
       <sub>openhack</sub>
     </td>
-    <td align="center" width="140"></td>
+    <td align="center" width="140">
+      <a href="https://github.com/MengTo/Skills">
+        <img src="https://github.com/MengTo.png?size=128" width="64" height="64" alt="MengTo" /><br />
+        <sub><b>MengTo</b></sub>
+      </a><br />
+      <sub>Skills (cinematic-scroll)</sub>
+    </td>
     <td align="center" width="140"></td>
   </tr>
 </table>
 
 <details>
-<summary>📋 Lihat detail lengkap repositori, lisensi &amp; peran ekosistem (22 proyek)</summary>
+<summary>📋 Lihat detail lengkap repositori, lisensi &amp; peran ekosistem (23 proyek)</summary>
 
 | Nama | Pembuat / Organisasi | Repositori Resmi | Lisensi / Catatan | Peran dalam Ekosistem |
 | :--- | :--- | :--- | :--- | :--- |
@@ -386,6 +465,7 @@ q-yay/
 | **OpenHack** | OpenHack AI | `https://github.com/openhackai/openhack` | Open Source | Source code security scanner & AI pentest lokal berbasis Docker (hanya target berizin) |
 | **antialgorithm** | mankidev | `https://github.com/mankidev/antialgorithm` | MIT | Skill ideasi kreatif anti-klise yang melewati pilihan pertama yang pasaran |
 | **Scrolltide AI Studio (`ai-studio-skill`)** | Scrolltide | `https://github.com/scrolltide/ai-studio-skill` | MIT (skrip/instruksi); build © Scrolltide | 12 build website berbasis scroll (*scroll films*, *parallax*) + Playwright scrollshot QA |
+| **MengTo/Skills (`cinematic-scroll-storytelling`)** | Meng To | `https://github.com/MengTo/Skills` | MIT | Skill cerita scroll sinematik editorial (`Lenis` + `GSAP ScrollTrigger`, kinetic text, sticky card stack, `REFERENCES.md` & demo) |
 | **Visualize** | Aaryan1524 | `https://github.com/Aaryan1524/Visualize` | Open Source | Generator visualisasi & cutaway 3D WebGL offline lengkap dengan narasi suara |
 | **claude-shorts-skills** | fahniazz | `https://github.com/fahniazz/claude-shorts-skills` | Open Source | Pipeline render lokal video pendek kartun 3D & Minecraft via Three.js + Remotion |
 | **sprite-stacking** | loktar00 | `https://github.com/loktar00/sprite-stacking` | MIT | Resep pseudo-3D pixel art dari tumpukan slice 2D dalam satu file HTML |
@@ -397,7 +477,9 @@ q-yay/
 - **Vanta.js** (`https://www.vantajs.com`): Latar belakang hero animasi WebGL/Three.js.
 - **Rough Notation** (`https://roughnotation.com`): Anotasi sorotan dan garis bawah SVG bergaya tulisan tangan.
 - **Lottie / LottieFiles** (`https://lottiefiles.com`): Ekosistem animasi vektor JSON ringan.
-- **GSAP (ScrollTrigger)**, **Three.js**, & **Remotion**: Mesin animasi scroll, grafis 3D web, dan rendering video terprogram.
+- **Driver.js** (`https://driverjs.com`, MIT) & **Shepherd.js** (`https://shepherdjs.dev`, MIT): Library open-source ringan untuk product tour dan sorotan onboarding.
+- **Midone UI** (`https://midone-ui.com`) & **Intro.js** (`https://introjs.com`, AGPL-3.0 / komersial): Pola UI checklist onboarding dashboard dan tool panduan interaktif.
+- **GSAP (ScrollTrigger)**, **Lenis** (`https://lenis.darkroom.engineering`, MIT), **Three.js**, & **Remotion**: Mesin animasi scroll, smooth momentum scrolling, grafis 3D web, dan rendering video terprogram.
 - **Recto**: Kanvas visual HTML/CSS dua arah untuk penyuntingan layout presisi tanpa membuang token prompt.
 - **Redis**: In-memory data store untuk arsitektur *Cache-Aside*.
 - **Next.js**, **TanStack**, **Laravel & Filament**, **Expo**, **Flutter**, & **Tauri**: Ekosistem framework web, mobile, dan desktop yang menjadi acuan `vibe-coding-framework-selector`.

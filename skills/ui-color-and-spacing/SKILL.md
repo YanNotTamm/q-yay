@@ -1,6 +1,6 @@
 ---
 name: ui-color-and-spacing
-description: Establish disciplined UI color hierarchies (1 to 3+ color levels, 60-30-10 balance, tinted neutrals, monochromatic charts, semantic state separation, 5-step color cleanup), a strict 8pt spacing and concentric radius system, and premium micro-polish details (softer shadows, formatted currency/tabular numbers, single uniform icon set without emoji). Use whenever choosing or cleaning up a cluttered UI palette, fixing cheap-looking cards/shadows/numbers, or standardizing spacing.
+description: 4 UI color levels, 60-30-10, tinted neutrals, 8pt spacing, line-height half-leading, text-box trim, concentric radius, shadows, and tabular-nums. Use for palette/spacing polish.
 ---
 
 # UI Color Levels & 8pt Spacing System
@@ -58,6 +58,33 @@ The exact same layout looks cheap or premium based on three micro-details (along
 2. **Formatted Numbers & Currency**: Always include thousand separators, consistent 2 decimals, and slightly smaller/muted cents (e.g., `$12,480.50`, `-$4.50`, `+$2,500.00`, not `$12480.5` or `-4.5`). Apply `font-variant-numeric: tabular-nums` so numeric columns align vertically.
 3. **One Uniform Icon Set (No Emoji)**: Lock to one icon family (Lucide, Tabler, or Heroicons) with consistent size and stroke width; never mix system emojis as UI/navigation icons.
 
+## Part D: Precision Gap Rules, Invisible Line-Height & Anti-Ghost Padding
+
+Even when spacing tokens follow the 8pt scale, UI blocks still look unevenly spaced if you ignore invisible font *half-leading* or misapply proximity grouping.
+
+1. **`inside < outside` Proximity Ratio**: Keep gaps inside a single content group tight (e.g., `8px` between title, subtitle, and price in a product card) and gaps outside to neighboring sections clearly wider (e.g., `24px` to the product image or primary CTA button).
+2. **Invisible `line-height` Half-Leading Math**: Every line of text carries invisible vertical space above and below glyphs equal to **`half-leading = (line-height - font-size) / 2`**.
+   - Example: A `24px` heading with `32px` line-height adds **`4px`** below it; `16px` body text with `24px` line-height adds **`4px`** above it. A CSS `gap: 8px` therefore renders as **`8 + 4 + 4 = 16px`** visually.
+   - Fix: Trim half-leading with modern CSS `text-box: trim-both cap alphabetic;` (or subtract the combined half-leading from the gap when optical precision is required).
+3. **Exception - Uniform Lists Need Even Rhythm**: Do **not** force inside/outside grouping on repeating uniform lists, settings rows, or table rows. Give every item identical vertical spacing (e.g., `12px, 12px, 12px, 12px`) so eyes scan smoothly without artificial clusters.
+4. **Designer-to-Dev Button & Badge Handoff (Zero Ghost Padding)**:
+   - In Figma: enable **`Vertical trim -> Cap height to baseline`** on button/badge text styles.
+   - In CSS: use progressive enhancement with a safe `line-height: 1` fallback so labels sit optically centered without vertical ghost padding:
+
+```css
+.btn,
+.badge {
+  line-height: 1;
+}
+
+@supports (text-box: trim-both cap alphabetic) {
+  .btn,
+  .badge {
+    text-box: trim-both cap alphabetic;
+  }
+}
+```
+
 ## Implementation Workflow
 
 1. **Define CSS tokens in `:root`**: Set spacing scale (`--space-1: 4px`, `--space-2: 8px`, `--space-4: 16px`, `--space-6: 24px`, `--space-8: 32px`) and color tokens (60% neutral, 30% secondary, 10% accent, plus separate `--color-error`, `--color-success`, `--color-warning`).
@@ -71,3 +98,4 @@ The exact same layout looks cheap or premium based on three micro-details (along
 - **Adjacent buttons touching (`gap: 0-4px`)**: Causes frequent mis-taps on phones. Enforce `gap >= 8px` and `44-48px` target height.
 - **Mixing gray temperatures (warm vs cool)**: Cream cards next to cool blue buttons look muddy. Derive all neutrals from one brand hue tint.
 - **Rainbow charts for one metric**: Different colors per weekday obscure peaks. Use one-hue shading and highlight only the peak value.
+- **Ignoring `line-height` half-leading between heading and body**: Setting `gap: 8px` between `24/32` and `16/24` text produces `16px` perceived space. Account for `(line-height - font-size) / 2` or apply `text-box: trim-both cap alphabetic;`.

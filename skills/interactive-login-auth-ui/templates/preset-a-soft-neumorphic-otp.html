@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preset A - Soft Neumorphic OTP (Better Auth Ready)</title>
+  <style>
+    :root {
+      --bg: #e9eef5;
+      --surface: #e9eef5;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0369a1;
+      --error: #dc2626;
+      --success: #16a34a;
+      --shadow-dark: #c5cedb;
+      --shadow-light: #ffffff;
+    }
+    [data-theme="dark"] {
+      --bg: #161b26;
+      --surface: #161b26;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --error: #f87171;
+      --success: #4ade80;
+      --shadow-dark: #0b0e14;
+      --shadow-light: #232b3d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      padding: 24px 16px;
+      background: var(--bg);
+      color: var(--text);
+      font: 500 16px/1.45 system-ui, -apple-system, sans-serif;
+      overflow-y: auto;
+      transition: background 220ms ease, color 220ms ease;
+    }
+    .card {
+      margin: auto;
+      width: 100%;
+      max-width: 390px;
+      padding: 28px 24px;
+      border-radius: 28px;
+      background: var(--surface);
+      box-shadow: 12px 12px 26px var(--shadow-dark), -12px -12px 26px var(--shadow-light);
+      text-align: center;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 8px;
+    }
+    .theme-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
+    }
+    .shield {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      box-shadow: 6px 6px 14px var(--shadow-dark), -6px -6px 14px var(--shadow-light);
+      transition: color 240ms ease, transform 240ms ease;
+    }
+    .shield.is-success { color: var(--success); transform: scale(1.06); }
+    .shield.is-error { color: var(--error); }
+    h1 { margin: 0 0 6px; font-size: 22px; }
+    .sub { margin: 0 0 22px; font-size: 14px; color: var(--muted); }
+    .otp-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .otp-row.shake { animation: shake 340ms ease; }
+    .otp-box {
+      width: 100%;
+      height: 52px;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: inset 4px 4px 9px var(--shadow-dark), inset -4px -4px 9px var(--shadow-light);
+      outline: none;
+      transition: border-color 160ms ease, color 160ms ease;
+    }
+    .otp-box:focus { border-color: var(--accent); }
+    .otp-box.is-error { border-color: var(--error); color: var(--error); }
+    .otp-box.is-success { border-color: var(--success); color: var(--success); }
+    .status {
+      min-height: 22px;
+      margin: 0 0 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .status.is-error { color: var(--error); }
+    .status.is-success { color: var(--success); }
+    .resend {
+      margin-bottom: 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .resend button {
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .resend button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .key {
+      min-height: 52px;
+      border: 0;
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 5px 5px 12px var(--shadow-dark), -5px -5px 12px var(--shadow-light);
+      transition: transform 100ms ease, box-shadow 100ms ease;
+    }
+    .key:active {
+      transform: scale(0.97);
+      box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+    }
+    .key.secondary { font-size: 14px; color: var(--muted); }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-7px); }
+      40%, 80% { transform: translateX(7px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .otp-row.shake { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="top-bar">
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+    </div>
+    <div class="shield" id="shield" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </svg>
+    </div>
+    <h1>Verify your code</h1>
+    <p class="sub">Enter the 6-digit code sent to your email or authenticator. Demo code: <strong>123456</strong></p>
+
+    <div class="otp-row" id="otpRow" role="group" aria-label="6-digit verification code">
+      <input class="otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" />
+      <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" />
+      <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" />
+      <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" />
+      <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" />
+      <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" />
+    </div>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div class="resend">
+      <span id="timerText">Resend code in 0:30</span>
+      <button type="button" id="resendBtn" disabled>Resend</button>
+    </div>
+
+    <div class="keypad" aria-label="Numeric keypad">
+      <button type="button" class="key" data-digit="1">1</button>
+      <button type="button" class="key" data-digit="2">2</button>
+      <button type="button" class="key" data-digit="3">3</button>
+      <button type="button" class="key" data-digit="4">4</button>
+      <button type="button" class="key" data-digit="5">5</button>
+      <button type="button" class="key" data-digit="6">6</button>
+      <button type="button" class="key" data-digit="7">7</button>
+      <button type="button" class="key" data-digit="8">8</button>
+      <button type="button" class="key" data-digit="9">9</button>
+      <button type="button" class="key secondary" id="clearBtn">Clear</button>
+      <button type="button" class="key" data-digit="0">0</button>
+      <button type="button" class="key secondary" id="backBtn" aria-label="Backspace">Del</button>
+    </div>
+  </main>
+
+  <script>
+    // Better Auth Adapter Hook: replace with authClient.signIn.emailOtp() (passwordless sign-in),
+    // authClient.emailOtp.verifyEmail() (email verification), or authClient.twoFactor.verifyOtp() (2FA).
+    // See references/better-auth-security.md for full server/client setup.
+    const betterAuthAdapter = {
+      async verifyOtp(code) {
+        await new Promise((r) => setTimeout(r, 220));
+        if (code === "123456") return { ok: true };
+        return { ok: false, message: "Invalid or expired code. Please try again." };
+      },
+      async resendOtp() {
+        await new Promise((r) => setTimeout(r, 150));
+        return { ok: true };
+      }
+    };
+
+    const inputs = [...document.querySelectorAll(".otp-box")];
+    const otpRow = document.getElementById("otpRow");
+    const shield = document.getElementById("shield");
+    const statusEl = document.getElementById("status");
+    const resendBtn = document.getElementById("resendBtn");
+    const timerText = document.getElementById("timerText");
+    const themeBtn = document.getElementById("themeBtn");
+
+    themeBtn.addEventListener("click", () => {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+      themeBtn.textContent = dark ? "Dark Mode" : "Light Mode";
+    });
+
+    let isBusy = false;
+    let timerId = null;
+
+    function clearStates() {
+      shield.classList.remove("is-error", "is-success");
+      statusEl.className = "status";
+      statusEl.textContent = "";
+      inputs.forEach((el) => el.classList.remove("is-error", "is-success"));
+    }
+
+    async function submitIfComplete() {
+      if (isBusy) return;
+      const code = inputs.map((el) => el.value).join("");
+      if (code.length < 6) return;
+      isBusy = true;
+      inputs.forEach((el) => (el.disabled = true));
+      statusEl.textContent = "Verifying...";
+      try {
+        const res = await betterAuthAdapter.verifyOtp(code);
+        if (res.ok) {
+          shield.classList.add("is-success");
+          inputs.forEach((el, i) => setTimeout(() => el.classList.add("is-success"), i * 45));
+          statusEl.className = "status is-success";
+          statusEl.textContent = "Verified. Redirecting safely...";
+        } else {
+          shield.classList.add("is-error");
+          inputs.forEach((el) => el.classList.add("is-error"));
+          otpRow.classList.remove("shake");
+          void otpRow.offsetWidth;
+          otpRow.classList.add("shake");
+          statusEl.className = "status is-error";
+          statusEl.textContent = res.message;
+          setTimeout(() => {
+            inputs.forEach((el) => { el.value = ""; el.disabled = false; el.classList.remove("is-error"); });
+            isBusy = false;
+            inputs[0].focus();
+          }, 420);
+        }
+      } catch (_) {
+        inputs.forEach((el) => (el.disabled = false));
+        isBusy = false;
+        statusEl.className = "status is-error";
+        statusEl.textContent = "Unable to verify right now. Please try again.";
+      }
+    }
+
+    inputs.forEach((input, idx) => {
+      input.addEventListener("input", (e) => {
+        if (isBusy) return;
+        clearStates();
+        const digit = e.target.value.replace(/\D/g, "").slice(-1);
+        e.target.value = digit;
+        if (digit && idx < 5) inputs[idx + 1].focus();
+        submitIfComplete();
+      });
+      input.addEventListener("keydown", (e) => {
+        if (isBusy) return;
+        if (e.key === "Backspace" && !input.value && idx > 0) {
+          inputs[idx - 1].value = "";
+          inputs[idx - 1].focus();
+        }
+      });
+      input.addEventListener("paste", (e) => {
+        if (isBusy) return;
+        e.preventDefault();
+        clearStates();
+        const digits = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, 6);
+        digits.split("").forEach((d, i) => { if (inputs[i]) inputs[i].value = d; });
+        inputs[Math.min(digits.length, 5)].focus();
+        submitIfComplete();
+      });
+    });
+
+    document.querySelectorAll("[data-digit]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (isBusy) return;
+        clearStates();
+        const emptyIdx = inputs.findIndex((el) => !el.value);
+        if (emptyIdx !== -1) {
+          inputs[emptyIdx].value = btn.dataset.digit;
+          inputs[Math.min(emptyIdx + 1, 5)].focus();
+          submitIfComplete();
+        }
+      });
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      if (isBusy) return;
+      clearStates();
+      const lastFilled = [...inputs].reverse().findIndex((el) => el.value);
+      if (lastFilled !== -1) {
+        const idx = 5 - lastFilled;
+        inputs[idx].value = "";
+        inputs[idx].focus();
+      }
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      if (isBusy) return;
+      clearStates();
+      inputs.forEach((el) => (el.value = ""));
+      inputs[0].focus();
+    });
+
+    let remaining = 30;
+    function startTimer() {
+      if (timerId) clearInterval(timerId);
+      remaining = 30;
+      resendBtn.disabled = true;
+      timerText.textContent = `Resend code in 0:${String(remaining).padStart(2, "0")}`;
+      timerId = setInterval(() => {
+        remaining -= 1;
+        timerText.textContent = remaining > 0 ? `Resend code in 0:${String(remaining).padStart(2, "0")}` : "Didn't receive a code?";
+        if (remaining <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          resendBtn.disabled = false;
+        }
+      }, 1000);
+    }
+    resendBtn.addEventListener("click", async () => {
+      await betterAuthAdapter.resendOtp();
+      statusEl.textContent = "A new code has been sent.";
+      startTimer();
+    });
+    startTimer();
+    inputs[0].focus();
+  </script>
+</body>
+</html>

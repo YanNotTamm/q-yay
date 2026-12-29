@@ -1,6 +1,6 @@
 ---
 name: ui-selection-controls
-description: Choose and build the exact UI selection or action-menu component instead of defaulting to a generic gray dropdown box. Use whenever the user asks for a dropdown, select input, searchable list, multi-select tags, autocomplete, segmented toggle, three-dot action menu, right-click context menu, or Cmd+K command palette.
+description: Pick among 8 controls (segmented control, select, combobox, multi-select, autocomplete, action/context menu, Cmd+K). Use instead of defaulting to gray dropdowns.
 ---
 
 # UI Selection Controls & Action Menus

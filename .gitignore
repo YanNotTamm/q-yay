@@ -14,3 +14,6 @@ node_modules/
 *.log
 .env
 .env.*
+
+# Local installer repo-root pointer (used by q-yay-router)
+skills/q-yay-router/.q-yay-root

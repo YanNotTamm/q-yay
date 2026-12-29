@@ -1,6 +1,6 @@
 ---
 name: ux-handoff-checklist
-description: Audit and enforce foundational UX laws (Jakob's Law, Fitts's Law, Law of Proximity, Miller's Law), core usability rules, human-centered error handling, validation timing, CTA hierarchy, WCAG contrast, and borderless visual cleanliness before UI handoff or frontend implementation. Use whenever designing or reviewing forms, checkout flows, error handlers, settings panels, lists, data tables, modals, or cluttered border-heavy UIs.
+description: Enforce 4 UX laws, borderless hierarchy, 48px form ergonomics, 3-pillar error handling, WCAG AA contrast, and 5 settings rules. Use before UI handoff or UX audits.
 ---
 
 # UX Handoff, Usability & Visual Cleanliness Checklist
@@ -18,7 +18,7 @@ Keep every interface clear, forgiving, and visually breathable by enforcing foun
 | UX Law | Core Principle | Practical UI Application |
 | :--- | :--- | :--- |
 | **Jakob's Law** | Users spend most of their time on other apps and expect familiar patterns | Keep standard conventions (cart top-right, logo top-left, familiar navigation) instead of relocating controls for novelty |
-| **Fitts's Law** (*Paul Fitts, 1954*) | Larger, closer targets are faster to hit (*73% of phone use is thumb-driven* — Hoober, 2013) | Place large primary actions (e.g., **Pay / Checkout**) in the **bottom thumb zone** (top = hard, middle = okay, bottom = natural) |
+| **Fitts's Law** (*Paul Fitts, 1954*) | Larger, closer targets are faster to hit (*73% of phone use is thumb-driven* - Hoober, 2013) | Place large primary actions (e.g., **Pay / Checkout**) in the **bottom thumb zone** (top = hard, middle = okay, bottom = natural) |
 | **Law of Proximity** | Visually close elements are perceived as one group | Keep label-to-input gaps much tighter than field-to-field gaps (e.g., `8-12px` label gap vs `24px` between fields) without adding extra boxes |
 | **Miller's Law** (*George A. Miller, 1956*) | Working memory holds **`7 +/- 2` items** (5-9 slots; **5 core slots** is safest) | Apply **Chunking**: format long digits (phone `0812-8675-3094`, card `4-4-4-4`, OTP `3-3`), cap core nav/tabs at 5-7 items, group forms into 3-5 fields |
 
@@ -26,7 +26,7 @@ Keep every interface clear, forgiving, and visually breathable by enforcing foun
 
 | No | UX Rule | Do | Don't | Code / UI Verification |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Specific, Actionable Errors** | Highlight the offending field (`aria-invalid="true"` + red border) and state the fix (e.g., *"Minimum 8 characters — 2 more needed"*) | Show generic banners like *"An error occurred. Try again."* for input validation | Every input links an inline error slot via `aria-describedby` |
+| 1 | **Specific, Actionable Errors** | Highlight the offending field (`aria-invalid="true"` + red border) and state the fix (e.g., *"Minimum 8 characters - 2 more needed"*) | Show generic banners like *"An error occurred. Try again."* for input validation | Every input links an inline error slot via `aria-describedby` |
 | 2 | **Single Primary CTA** | Max 1 high-contrast solid primary button per screen, card, or modal; style secondary actions as outline/ghost/text links | Place two equal solid buttons side by side (e.g., solid *+ Cart* and solid *Buy now*) | Check every card/modal/footer: exactly 1 primary button |
 | 3 | **Chunk Fields by Topic** | Split long forms into labeled logical groups (*Contact Info*, *Address*, *Payment*) or multi-step flows | Stack 8-15 flat fields without section breaks | Max 3-5 fields per group or `<fieldset>` with clear group spacing |
 | 4 | **Clear Exits (No Trapping)** | Provide obvious exits (`X`, *Cancel*, *Skip*, *Not now*), backdrop click close, and `Escape` key support | Hide close buttons, force signup without dismissal, or use *confirmshaming* copy | Every modal, popup, bottom sheet, and optional flow exposes a visible exit |
@@ -46,13 +46,20 @@ Core principle: *"Lines are the laziest separator. Fewer lines, calmer panels."*
 | 6 | **Horizontal Table Lines Only** | Keep subtle horizontal row lines only; remove all vertical column borders (`0` vertical lines) | Eyes scan rows, not rigid grid boxes (*Transactions, Invoices*) |
 | 7 | **State-Only Borders** | Reserve crisp borders for interactive states: `:focus-visible`, `selected`, or `error` | Borders signal active interaction rather than permanent decoration |
 
+## Form Sign-Up & Input Ergonomics (High-Conversion Defaults)
+
+Apply these two rules to every sign-up, checkout, and profile form (in addition to persistent labels and inline errors above):
+
+1. **Input minimum height `48px` (`font-size: 16px` on mobile)**: Set `min-height: 48px` on all text inputs, selects, and submit buttons for comfortable thumb taps, and keep `font-size >= 16px` on mobile inputs so iOS Safari does not auto-zoom on focus.
+2. **Mark only `(Optional)` fields**: When most fields in a form are required (e.g., sign-up or checkout), omit red `*` asterisks on every required label and explicitly mark only the minority optional fields with `(Optional)` (e.g., `Company name (Optional)`).
+
 ## 3-Pillar Error Handler & Validation Timing (Anti "Error 5002")
 
 Codes like `"Error 5002"` belong in developer logs, not user messages. Every UI error must satisfy:
 
 1. **Human language**: Explain clearly what happened in everyday words (keep technical error codes in logs or collapsible support details).
 2. **Actionable recovery**: Never stop at `"Failed"` + `"OK"`. State context and provide a direct recovery CTA (e.g., `"Your balance is $12 short for this order"` with **`Top up`** and **`Change method`** buttons).
-3. **Right place & time (*Reward Early, Punish Late* — Nielsen Norman Group)**:
+3. **Right place & time (*Reward Early, Punish Late* - Nielsen Norman Group)**:
    - **Place**: Show inline errors right next to the failing field, not only in a top-of-form banner.
    - **Timing**: Do not fire errors on the first keystroke. Validate on `onBlur` or `onSubmit`, then clear the error **in real time** as soon as the user fixes the input.
 

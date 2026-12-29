@@ -7,9 +7,42 @@
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/English-Active-0EA5E9?style=for-the-badge" alt="English (Active)" /></a>
   <a href="README.id.md"><img src="https://img.shields.io/badge/Bahasa_Indonesia-Baca_ID-1E293B?style=for-the-badge" alt="Baca dalam Bahasa Indonesia" /></a>
+  <img src="https://img.shields.io/badge/Version-v1.9.0-10B981?style=for-the-badge" alt="Version v1.9.0" />
 </p>
 
-**All-in-One, Cross-Agent AI Coding Skills Pack** following the open **Agent Skills (`SKILL.md`)** standard. Built to install once and work across major AI coding agents (**Claude Code**, **OpenAI Codex CLI**, **Gemini CLI**, **Antigravity IDE**, **Cursor**, **Windsurf**, **OpenCode**, and `~/.config/agents/skills`), guided by **anti-bloat**, **zero duplication**, and **production-ready** principles.
+**Q-Yay (Quality Your Agents Yield)** — **All-in-One, Cross-Agent AI Coding Skills Pack** following the open **Agent Skills (`SKILL.md`)** standard. Built to install once and work across major AI coding agents (**Claude Code**, **OpenAI Codex CLI**, **Gemini CLI**, **Antigravity IDE**, **Cursor**, **Windsurf**, **OpenCode**, **GitHub Copilot**, and `~/.agents/skills`), guided by **anti-bloat**, **zero duplication**, and **production-ready** principles.
+
+---
+
+## What's New in v1.9.0 (Since v1.2.0)
+
+**Q-Yay** holds **25 core skills** (`q-yay-router` + 24 sibling skills), **5 deep reference blueprints**, **5 runnable HTML login/OTP templates**, and **zero-dependency validation scripts**.
+
+- **New `cinematic-scroll-storytelling` Skill & Locked 4-Mode Landing Page Gate (`v1.9.0`)**:
+  - Added `cinematic-scroll-storytelling` (adapted from **Meng To / `MengTo/Skills`**, MIT) with the fixed **6-act scene structure** (*Hook -> Problem -> 3–5 Solution Scenes -> Real Proof -> Climax -> Final CTA*), **GSAP `ScrollTrigger` pin+scrub + Lenis**, layered parallax, chapter progress indicator, 5 mandatory guardrails (`prefers-reduced-motion` static readability, WCAG AA text contrast over visuals, `anti-slop-ui` rules, zero fabricated proof, per-scene mobile & desktop screenshots), and blueprint-first modular workflow.
+  - Locked the **4-Option Landing Page Mode Gate** inside `project-kickoff-intake` so every new app/landing request with an unspecified format asks first: *Cinematic scroll storytelling*, *Classic landing page*, *Catalog/portfolio*, or *No landing page (direct app/dashboard)*.
+  - Wired `vendor-skills/mengto-skills` into `.gitmodules` (21 submodules) and `install-external.sh` (23 curated upstream projects).
+  - Added the **bilingual EN/ID interactive installer wizard** (`--wizard` / `-Wizard`, `--lang en|id` / `-Lang en|id`, and `--yes` / `-Yes`) to `install.sh` and `install.ps1`.
+
+- **Leaner Context Budget & Zero-Bloat Installer (`v1.8.0`)**:
+  - Compressed all 24 `SKILL.md` frontmatter descriptions by **~58%** to prevent context-budget exclusion in agents with large skill packs.
+  - Upgraded `install.sh` and `install.ps1` with **smart agent auto-detection** across 13 standard paths (including `~/.gemini/config/skills`, `~/.agents/skills`, `~/.copilot/skills`, and `~/.config/opencode/skills`), **`--router-only` / `-RouterOnly`** Zero-Bloat mode (via `.q-yay-root`), **`--project <dir>`**, **`--uninstall`**, **`--list`**, **`--all-agents`**, **`--copy`**, and **`--show-external`**.
+  - Fixed **Better Auth** OTP sign-in docs (`sendVerificationOtp` -> `signIn.emailOtp` + missing OTP rate limits & `allowedAttempts: 5`), added **Webhook HMAC** & **Mass-Assignment / IDOR** guards in `vibe-coding-security-guard`, fixed **WCAG AA contrast** (`>= 4.5:1`) & **`375px` mobile overflow** across templates/buttons, added `in-flight` submit guards, aligned `tab-bar-animations.md` z-index/clearance with `mobile-ui-patterns.md`, added **Astro** to `vibe-coding-framework-selector`, and shipped `scripts/validate.{sh,ps1}`.
+
+- **New `project-kickoff-intake` Skill (`v1.7.0`)**: Single-message new-project discovery questionnaire (business type, device focus, UI language, visual style/colors, auth/security, core features, stack) with a Router Optimization Map so `q-yay-router` picks the exact right skills from Turn 1.
+- **New `anti-slop-ui` Skill (`v1.6.0`)**: 6-term precision UI framework (*Visual Hierarchy*, *8px Spacing System*, *3-size Type Scale*, *Semantic Color*, *Thumb Zone `>= 44px`*, *150-300ms Micro-Interaction*), explicit anti-slop bans, a 6-question self-audit, and 2 copy-paste prompts (new UI build & existing UI audit).
+- **New `file-upload-ux` Skill (`v1.5.0`)**: Blueprint-first zero-guessing uploader standard with drag-over glow, per-file `%` + ETA progress, independent multi-file queue, in-place Retry & Cancel, pre-upload validation, thumbnail receipts, mobile `>= 48px` picker, and 5-state mobile/desktop screenshot QA.
+- **Human-Language Codebase Floorplan Map (`v1.5.0`)**: Added **Part B** to `codegraph-local-indexing` to map any repo like a house floorplan (*Living Room*, *Kitchen*, *Warehouse*, *Front Door*) grounded strictly in real files, flagging AI-app blind spots, and ending with a 5-line owner summary + open questions.
+- **5 Runnable Login HTML Templates + Better Auth Security (`v1.4.0`)**: Added zero-dependency `templates/preset-a` through `preset-e` HTML files inside `interactive-login-auth-ui` with `betterAuthAdapter` hooks and a full `references/better-auth-security.md` guide (`rateLimit`, `trustedOrigins`, `HttpOnly`+`Secure` cookies, anti-enumeration, `/admin` isolation).
+- **6 Core Skill Upgrades (`v1.3.0`)**:
+  - `vibe-coding-security-guard`: **Pillar #12** (*Admin Surface Hardening & Sensitive Paths* via VPN / Zero-Trust / IP allowlist).
+  - `mobile-app-feel-ui`: `references/tab-bar-animations.md` (**6 animated bottom tab bar** HTML/CSS/SVG/JS blueprints).
+  - `ui-color-and-spacing`: **Part D** (*`inside < outside` gap rules*, invisible `line-height` half-leading math, uniform list rhythm, and CSS `text-box: trim-both`).
+  - `premium-web-effects`: `references/button-styles.md` (**8 copy-paste CSS button styles**).
+  - `ux-handoff-checklist`: *Form Sign-Up & Input Ergonomics* (`min-height: 48px`, `font-size: 16px`, mark `(Optional)` only).
+  - `saas-webapp-ui-patterns`: **Pattern #8** (*Empty-State Onboarding Checklists* + Driver.js, Shepherd.js, Midone UI, and Intro.js licensing notes).
+
+See [`CHANGELOG.md`](CHANGELOG.md) for the complete version history.
 
 ---
 
@@ -18,7 +51,7 @@
 ### Option 1 (Fastest): 1-Command Cross-OS Install via `npx skills`
 
 ```bash
-# Recommended: install all skills (q-yay-router + 20 sibling core skills)
+# Recommended: install all skills (q-yay-router + 24 sibling core skills)
 npx skills add YanNotTamm/q-yay
 
 # Or install standalone core skills only (note: q-yay-router needs sibling core skills to route to)
@@ -28,20 +61,23 @@ npx skills add YanNotTamm/q-yay --skill vibe-coding-security-guard
 
 ### Option 2: Clone Repo & Auto-Link to All AI Coding Agents
 
-The installer scripts automatically link skills from `skills/` into the standard skill directories across all major AI coding agents (`~/.claude/skills`, `~/.codex/skills`, `~/.gemini/skills`, `~/.gemini/antigravity/skills`, `~/.cursor/skills`, `~/.windsurf/skills`, `~/.opencode/skills`, and `~/.config/agents/skills`).
+The installer scripts automatically detect installed AI coding agents and link skills from `skills/` across standard global skill directories (13 paths, including `~/.claude/skills`, `~/.codex/skills`, `~/.gemini/skills`, `~/.gemini/config/skills`, `~/.gemini/antigravity/skills`, `~/.cursor/skills`, `~/.windsurf/skills`, `~/.codeium/windsurf/skills`, `~/.opencode/skills`, `~/.config/opencode/skills`, `~/.copilot/skills`, `~/.agents/skills`, and `~/.config/agents/skills`). Running with no flags in an interactive terminal launches a **bilingual setup wizard (English / Bahasa Indonesia)**; pass `--router-only` / `-RouterOnly` for maximum context efficiency.
 
 **macOS / Linux / Git Bash (`install.sh`):**
 
 ```bash
 git clone https://github.com/YanNotTamm/q-yay.git
 cd q-yay
-./install.sh
+./install.sh                    # Launches interactive EN/ID wizard
 
-# Optional: install specific skills only (recommended to keep context lean)
+# Or run non-interactively with explicit flags:
+./install.sh --lang en --router-only   # Recommended Zero-Bloat mode
+./install.sh --lang id --yes           # Install all 25 core skills directly
+./install.sh --project /path/to/my-app --router-only
 ./install.sh q-yay-router lean-engineering-workflow vibe-coding-security-guard
-
-# Optional: also fetch the 20 upstream repos in vendor-skills/ (shallow submodules)
 ./install.sh --with-vendor
+./install.sh --list
+./install.sh --uninstall
 ```
 
 **Windows PowerShell (`install.ps1`, no Run as Administrator required):**
@@ -49,26 +85,38 @@ cd q-yay
 ```powershell
 git clone https://github.com/YanNotTamm/q-yay.git
 cd q-yay
-.\install.ps1
+.\install.ps1                   # Launches interactive EN/ID wizard
 
-# Optional: install specific skills only or include vendor-skills/
+# Or run non-interactively with explicit flags:
+.\install.ps1 -Lang en -RouterOnly     # Recommended Zero-Bloat mode
+.\install.ps1 -Lang id -Yes            # Install all 25 core skills directly
+.\install.ps1 -Project C:\path\to\my-app -RouterOnly
 .\install.ps1 q-yay-router lean-engineering-workflow
 .\install.ps1 -WithVendor
+.\install.ps1 -List
+.\install.ps1 -Uninstall
 
 # If blocked by PowerShell ExecutionPolicy:
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-> **About `vendor-skills/`:** To respect upstream licenses, attribution, and commit history while keeping this repository lightweight (`< 1 MB`), the 20 upstream repositories inside `vendor-skills/` are registered as **Git Submodules** (`.gitmodules`). Initial clones only download the **Q-Yay** core; pass `--with-vendor` / `-WithVendor` only when you need full scripts, datasets, or assets from the upstream repositories.
+> **About `vendor-skills/`:** To respect upstream licenses, attribution, and commit history while keeping this repository lightweight (`< 1 MB`), the 21 upstream repositories inside `vendor-skills/` are registered as **Git Submodules** (`.gitmodules`). Initial clones only download the **Q-Yay** core; pass `--with-vendor` / `-WithVendor` only when you need full scripts, datasets, or assets from the upstream repositories.
 
 ### Option 3: External Tools, Skills & MCPs (Optional)
 
-To view the official installation commands for all 22 curated upstream/external projects (MCP servers, pentest CLIs, scroll libraries, 3D visualization tools, etc.):
+To view the official installation commands for all 23 curated upstream/external projects (MCP servers, pentest CLIs, scroll libraries, 3D visualization tools, etc.):
 
 ```bash
 chmod +x install-external.sh
 ./install-external.sh
 ```
+
+### Updating Q-Yay (When New Skills Arrive)
+
+- **Clone + installer users** (updates repo via `git pull --ff-only`, links any newly added skills, preserves `--router-only` mode, and syncs `vendor-skills/` if already initialized):
+  - macOS / Linux / Git Bash: `./install.sh --update`
+  - Windows PowerShell: `.\install.ps1 -Update`
+- **`npx skills` users**: Re-run `npx skills add YanNotTamm/q-yay` (or `npx skills update`).
 
 ---
 
@@ -87,31 +135,35 @@ Quick example prompts:
 
 ---
 
-## Catalog of 21 Skills in Q-Yay (1 Router + 20 Core Skills)
+## Catalog of 25 Skills in Q-Yay (1 Router + 24 Core Skills)
 
 | No | Skill Name | Category | Primary Focus |
 | :--- | :--- | :--- | :--- |
-| 00 | `q-yay-router` | Orchestrator / Router | Master orchestrator & directory map (13 dev stages) that automatically opens the 1–3 most relevant skills in `skills/` and assets in `vendor-skills/` |
-| 01 | `mobile-app-feel-ui` | Frontend / Mobile UI | 12 mobile app patterns (Bottom Sheet, Bottom Nav, Scroll Snap, Swipe, Pull to Refresh, Skeleton, FAB, Sticky Header, Toast, Stepper, Speed Dial, Hub & Spoke) + safe-area & `100dvh` |
-| 02 | `premium-web-effects` | Frontend / Polish & Motion | 16 micro-interaction & tactile effects (*Hold to Confirm*, *Before-After Slider*, *Drag to Reorder*), *Scroll Pinning*, *Parallax*, *Horizontal Scroll*, plus Vanta.js, Rough Notation & Lottie |
-| 03 | `ux-handoff-checklist` | UX / Usability & Audit | 4 UX Laws (Jakob, Fitts, Proximity, Miller), borderless separation, 3-pillar human-friendly error handler, 3-step AI-generated UI polish, & 5 Settings screen rules |
-| 04 | `ui-pagination-patterns` | UI & Backend / Pagination | Matrix of 8 UI pagination styles + backend optimization (*time-range filter*, cursor/keyset pagination, *sargable* SQL `BETWEEN`, async export) |
+| 00 | `q-yay-router` | Orchestrator / Router | Master orchestrator & directory map (14 dev stages) that automatically opens the 1–3 most relevant skills in `skills/` and assets in `vendor-skills/` |
+| 01 | `mobile-app-feel-ui` | Frontend / Mobile UI | 12 mobile app patterns + **6 animated bottom tab bar blueprints** (Sliding Pill, Liquid Bulge, Floating Notch, Icon Fill, Expanding Label, Bubble Float), safe-area & `100dvh` |
+| 02 | `premium-web-effects` | Frontend / Polish & Motion | 16 micro-interaction & tactile effects, **8 copy-paste button styles** (Soft UI, Glassmorphism, Neo-brutalism, Claymorphism, AI Gradient Border, Tactile 3D, Ghost Fill, Retro Pixel), *Scroll Pinning*, *Parallax*, plus Vanta.js, Rough Notation & Lottie |
+| 03 | `ux-handoff-checklist` | UX / Usability & Audit | 4 UX Laws (Jakob, Fitts, Proximity, Miller), borderless separation, sign-up/form input ergonomics (`48px` height, mark `(Optional)` only), 3-pillar error handler, AI-UI polish, & 5 Settings rules |
+| 04 | `ui-pagination-patterns` | UI & Backend / Pagination | Matrix of 8 UI pagination styles + backend optimization (*time-range filter*, composite cursor/keyset pagination, *sargable* SQL half-open date ranges, async export) |
 | 05 | `draggable-dashboard-grid` | UI Interactions / Dashboard | Modular 12-column CSS Grid with FLIP spring reflow, Widget Palette, ghost snap placeholder, and `touch-action: none` |
 | 06 | `visual-layout-escape-hatch` | Workflow / Visual Layouting | Clean `:root` tokens and an escape hatch to the **Recto** visual canvas when stuck in 2+ rounds of *pixel tweaking* |
-| 07 | `interactive-login-auth-ui` | UI Patterns / Authentication | 5 interactive login & OTP design presets (Neumorphic, Liquid-Wave, Brass Key/Padlock, Dual-Mode Password+OTP, Orbital Ring Morph in pure HTML/CSS/JS) |
+| 07 | `interactive-login-auth-ui` | UI Patterns / Authentication | 5 interactive login & OTP design presets with **runnable HTML templates** (`templates/preset-*.html`) + hardened **Better Auth** security integration (`references/better-auth-security.md`) |
 | 08 | `lean-engineering-workflow` | Engineering / Vibe Coding | 7 discipline pillars (Grill Before Build, Laziness Protocol, Guard Clauses, S.O.L.I.D., anti-Fat Controller, TDD, Prove It Works, `antislop` + `DESIGN.md`, token efficiency) |
 | 09 | `ui-selection-controls` | UI Components / Inputs | Quick formula for choosing 8 selection & action components (Segmented Control, Select, Combobox, Multi-Select, Context Menu, Command Palette `Cmd+K`) |
 | 10 | `responsive-layout-foundations` | Frontend / Responsive CSS | Viewport meta, Mobile-First `@media`, Intrinsic Grid, `@container`, fluid `clamp()` WCAG 1.4.4, `min-width: 0`, and `overflow-x: clip` |
 | 11 | `desktop-navigation-patterns` | UI Architecture / Desktop Nav | Matrix of 7 desktop navigation patterns + 8 sidebar menu styles (Overlay, Push, Reveal, Icon Rail, Expanding Rail, Accordion, Two-Level, Floating) |
-| 12 | `ui-color-and-spacing` | UI Design System | 4 color levels, 60-30-10 rule, tinted neutrals, 8pt spacing system, *Concentric Corner Radius*, *Softer Shadows*, `tabular-nums` currency formatting, & one consistent icon set (no emoji) |
+| 12 | `ui-color-and-spacing` | UI Design System | 4 color levels, 60-30-10, tinted neutrals, 8pt spacing, precision gap rules (invisible `line-height` half-leading & `text-box: trim-both`), *Concentric Corner Radius*, *Softer Shadows*, `tabular-nums`, & uniform icons |
 | 13 | `perceived-performance-ux` | UX Psychology / Async UX | 5 *Perceived Performance* patterns (Skeleton, Optimistic UI + rollback, Undo Send, Labor Illusion, Deliberate Verification) + 16 code-based loaders |
 | 14 | `procedural-3d-sculta-workflow` | 3D / Headless Pipeline | Pure-Rust `wrong.systems` 3D pipeline (`Sculta`, `Hullyeah`, `BoneDry`, `Jolteon`) via `sculta-mcp` + GLB export routing to Three.js vs Blender/Mixamo |
 | 15 | `redis-cache-aside-architecture` | Backend / Caching | Redis *Cache-Aside* pattern (RAM vs Disk) with TTL, invalidation, *cache stampede* prevention, and *graceful fallback* |
-| 16 | `codegraph-local-indexing` | Dev Tools / MCP Token Saver | Setup and usage of **CodeGraph** (100% local SQLite knowledge graph via MCP) across coding agents to save tokens |
-| 17 | `vibe-coding-security-guard` | Security / AppSec & AI Safety | 11 AppSec pillars, OWASP A04:2025 (Argon2id/bcrypt), XSS/CSRF/Path Traversal/Clickjacking mitigation, pre-deploy **OpenHack** testing, & 4 anti-prompt-injection guardrails |
-| 18 | `vibe-coding-framework-selector` | Architecture / Tech Stack | Platform-based stack selection guide (Next.js, TanStack, Laravel + Filament, Expo, Flutter, Tauri) |
+| 16 | `codegraph-local-indexing` | Dev Tools / MCP Token Saver | **CodeGraph** (100% local SQLite MCP knowledge graph) for token savings + read-only **Human-Language Codebase Floorplan Map** (*denah rumah*) with AI blind-spot flags |
+| 17 | `vibe-coding-security-guard` | Security / AppSec & AI Safety | 12 AppSec pillars (incl. `/admin` & sensitive-path hardening via VPN/Zero-Trust/IP allowlist), OWASP A04:2025, XSS/CSRF/Path Traversal/Clickjacking/Webhook HMAC/Mass-Assignment mitigation, **OpenHack** testing, & 4 anti-prompt-injection guardrails |
+| 18 | `vibe-coding-framework-selector` | Architecture / Tech Stack | Platform-based stack selection guide (Astro, Next.js, TanStack, Laravel + Filament, Expo, Flutter, Tauri) |
 | 19 | `idempotent-transactions-prg` | Backend / Payment Safety | 3-layer anti-double-charge protection: frontend button lock, HTTP `303 See Other` PRG, and atomic server `Idempotency-Key` |
-| 20 | `saas-webapp-ui-patterns` | UI Architecture / SaaS UI | Matrix of 7 SaaS workspace patterns (*Modal vs Side Drawer*, *Bulk Actions*, *Inline Edit*, *Kanban Board*, *Data Table*, *Tooltip*) |
+| 20 | `saas-webapp-ui-patterns` | UI Architecture / SaaS UI | Matrix of 8 SaaS workspace patterns (*Modal vs Side Drawer*, *Bulk Actions*, *Inline Edit*, *Kanban Board*, *Data Table*, *Tooltip*, & *Empty-State Onboarding Checklists / Product Tours*) |
+| 21 | `file-upload-ux` | UI & Async UX / Uploads | Blueprint-first zero-guessing file uploader: drag-over glow, per-file `%` + ETA, independent multi-file queue, in-place Retry & Cancel, pre-upload validation, thumbnails, & 5-state mobile/desktop QA |
+| 22 | `anti-slop-ui` | UI Quality / Anti-Slop Audit | 6-term precision UI framework (Visual Hierarchy, 8px Spacing, 3-size Type Scale, Semantic Color, Thumb Zone, 150-300ms Micro-Interaction), explicit bans, 6-question audit, & 2 copy-paste prompts |
+| 23 | `project-kickoff-intake` | Orchestration / Kickoff | Single-message new-project intake with mandatory **4-option Landing Page Mode gate** (*Cinematic scroll*, *Classic*, *Catalog/portfolio*, or *No landing page*) mapped to `q-yay-router` |
+| 24 | `cinematic-scroll-storytelling` | Frontend / Scrollytelling | 6-act film-like scroll landing pages (storyboard gate, GSAP `ScrollTrigger` pin+scrub + Lenis, layered parallax, chapter indicator, reduced-motion, contrast, anti-slop, honest proof, & per-scene QA) |
 
 ---
 
@@ -125,21 +177,26 @@ q-yay/
 ├── README.id.md                      # Bahasa Indonesia documentation
 ├── CHANGELOG.md
 ├── LICENSE
-├── .gitmodules                       # Submodules to 20 upstream repos (vendor-skills/)
+├── .gitmodules                       # Submodules to 21 upstream repos (vendor-skills/)
 ├── install.sh                        # macOS / Linux / Git Bash installer
 ├── install.ps1                       # Windows PowerShell installer (no Admin required)
 ├── install-external.sh
+├── scripts/
+│   ├── validate.sh                   # Repository validator (macOS / Linux / Git Bash)
+│   └── validate.ps1                  # Repository validator (Windows PowerShell)
 ├── skills/
 │   ├── q-yay-router/                 # Master Orchestrator & skill directory map
 │   │   └── SKILL.md
 │   ├── mobile-app-feel-ui/
 │   │   ├── SKILL.md
 │   │   └── references/
-│   │       └── mobile-ui-patterns.md
+│   │       ├── mobile-ui-patterns.md
+│   │       └── tab-bar-animations.md
 │   ├── premium-web-effects/
 │   │   ├── SKILL.md
 │   │   └── references/
-│   │       └── microinteractions.md
+│   │       ├── microinteractions.md
+│   │       └── button-styles.md
 │   ├── ux-handoff-checklist/
 │   │   └── SKILL.md
 │   ├── ui-pagination-patterns/
@@ -149,7 +206,15 @@ q-yay/
 │   ├── visual-layout-escape-hatch/
 │   │   └── SKILL.md
 │   ├── interactive-login-auth-ui/
-│   │   └── SKILL.md
+│   │   ├── SKILL.md
+│   │   ├── references/
+│   │   │   └── better-auth-security.md
+│   │   └── templates/
+│   │       ├── preset-a-soft-neumorphic-otp.html
+│   │       ├── preset-b-liquid-wave-split-auth.html
+│   │       ├── preset-c-brass-key-padlock-pin.html
+│   │       ├── preset-d-keylock-dual-mode.html
+│   │       └── preset-e-orbital-ring-morph-otp.html
 │   ├── lean-engineering-workflow/
 │   │   └── SKILL.md
 │   ├── ui-selection-controls/
@@ -174,9 +239,17 @@ q-yay/
 │   │   └── SKILL.md
 │   ├── idempotent-transactions-prg/
 │   │   └── SKILL.md
-│   └── saas-webapp-ui-patterns/
+│   ├── saas-webapp-ui-patterns/
+│   │   └── SKILL.md
+│   ├── file-upload-ux/
+│   │   └── SKILL.md
+│   ├── anti-slop-ui/
+│   │   └── SKILL.md
+│   ├── project-kickoff-intake/
+│   │   └── SKILL.md
+│   └── cinematic-scroll-storytelling/
 │       └── SKILL.md
-└── vendor-skills/                    # Git Submodules to 20 upstream repos (scripts, references, data & assets)
+└── vendor-skills/                    # Git Submodules to 21 upstream repos (scripts, references, data & assets)
 ```
 
 ---
@@ -185,7 +258,7 @@ q-yay/
 
 1. **Install only what you need**: Avoid activating too many overlapping skills at once; follow **at most 1 skill per category**.
 2. **Audit external skills before installing**: Always inspect `SKILL.md` and scripts inside third-party repositories before installing.
-3. **Symlinks for fast sync**: With `install.sh` / `install.ps1`, run `git pull` in a single repo folder to update skills across all your AI coding agents at once.
+3. **Symlinks for fast sync**: With `install.sh` / `install.ps1`, `git pull` updates existing skills immediately across all your AI coding agents—and `./install.sh --update` / `.\install.ps1 -Update` also links any newly added skill folders in one command.
 
 ---
 
@@ -193,7 +266,7 @@ q-yay/
 
 **Q-Yay** builds upon, integrates best practices from, and interoperates with open-source projects, MCP servers, libraries, frameworks, and technical standards from the community. All copyrights and licenses remain with their original authors.
 
-### 1. External Agent Skills, Plugins & MCP Servers (22 Upstream Projects)
+### 1. External Agent Skills, Plugins & MCP Servers (23 Upstream Projects)
 
 <table>
   <tr>
@@ -357,13 +430,19 @@ q-yay/
       </a><br />
       <sub>openhack</sub>
     </td>
-    <td align="center" width="140"></td>
+    <td align="center" width="140">
+      <a href="https://github.com/MengTo/Skills">
+        <img src="https://github.com/MengTo.png?size=128" width="64" height="64" alt="MengTo" /><br />
+        <sub><b>MengTo</b></sub>
+      </a><br />
+      <sub>Skills (cinematic-scroll)</sub>
+    </td>
     <td align="center" width="140"></td>
   </tr>
 </table>
 
 <details>
-<summary>📋 View full repository, license &amp; ecosystem role details (22 projects)</summary>
+<summary>📋 View full repository, license &amp; ecosystem role details (23 projects)</summary>
 
 | Name | Author / Organization | Official Repository | License / Notes | Role in Ecosystem |
 | :--- | :--- | :--- | :--- | :--- |
@@ -386,6 +465,7 @@ q-yay/
 | **OpenHack** | OpenHack AI | `https://github.com/openhackai/openhack` | Open Source | Local Docker-based source security scanner & AI pentest tool (authorized targets only) |
 | **antialgorithm** | mankidev | `https://github.com/mankidev/antialgorithm` | MIT | Anti-cliché creative ideation skill that skips obvious first answers |
 | **Scrolltide AI Studio (`ai-studio-skill`)** | Scrolltide | `https://github.com/scrolltide/ai-studio-skill` | MIT (scripts/instructions); builds © Scrolltide | 12 scroll-driven website builds (*scroll films*, *parallax*) + Playwright scrollshot QA |
+| **MengTo/Skills (`cinematic-scroll-storytelling`)** | Meng To | `https://github.com/MengTo/Skills` | MIT | Editorial cinematic scroll storytelling skill (`Lenis` + `GSAP ScrollTrigger`, kinetic text, sticky card stacks, `REFERENCES.md` & demo) |
 | **Visualize** | Aaryan1524 | `https://github.com/Aaryan1524/Visualize` | Open Source | Offline 3D WebGL cutaway & visualization generator with voice narration |
 | **claude-shorts-skills** | fahniazz | `https://github.com/fahniazz/claude-shorts-skills` | Open Source | Local render pipeline for 3D cartoon & Minecraft short videos via Three.js + Remotion |
 | **sprite-stacking** | loktar00 | `https://github.com/loktar00/sprite-stacking` | MIT | Pseudo-3D pixel art recipe from stacked 2D slices in a single HTML file |
@@ -397,7 +477,9 @@ q-yay/
 - **Vanta.js** (`https://www.vantajs.com`): Animated WebGL/Three.js hero backgrounds.
 - **Rough Notation** (`https://roughnotation.com`): Hand-drawn SVG highlights and underline annotations.
 - **Lottie / LottieFiles** (`https://lottiefiles.com`): Lightweight JSON vector animation ecosystem.
-- **GSAP (ScrollTrigger)**, **Three.js**, & **Remotion**: Scroll animation, web 3D graphics, and programmatic video rendering engines.
+- **Driver.js** (`https://driverjs.com`, MIT) & **Shepherd.js** (`https://shepherdjs.dev`, MIT): Lightweight open-source product tour and onboarding spotlight libraries.
+- **Midone UI** (`https://midone-ui.com`) & **Intro.js** (`https://introjs.com`, AGPL-3.0 / commercial): Dashboard onboarding checklist patterns and guided tour tooling.
+- **GSAP (ScrollTrigger)**, **Lenis** (`https://lenis.darkroom.engineering`, MIT), **Three.js**, & **Remotion**: Scroll animation, smooth momentum scrolling, web 3D graphics, and programmatic video rendering engines.
 - **Recto**: Bidirectional HTML/CSS visual canvas for precise layout editing without burning prompt tokens.
 - **Redis**: In-memory data store for *Cache-Aside* architecture.
 - **Next.js**, **TanStack**, **Laravel & Filament**, **Expo**, **Flutter**, & **Tauri**: Web, mobile, and desktop frameworks referenced by `vibe-coding-framework-selector`.

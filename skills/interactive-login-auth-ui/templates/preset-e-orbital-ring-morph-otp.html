@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preset E - Orbital Ring Morph OTP (Better Auth Ready)</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --card: #18181b;
+      --ink: #fafafa;
+      --muted: #a1a1aa;
+      --green: #30d158;
+      --error: #ff453a;
+      --border: #27272a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      padding: 24px 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font: 500 16px/1.45 system-ui, -apple-system, sans-serif;
+    }
+    .card {
+      margin: auto;
+      width: 100%;
+      max-width: 420px;
+      padding: 32px 24px;
+      border-radius: 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    h1 { margin: 0 0 6px; font-size: 22px; }
+    .sub { margin: 0 0 24px; font-size: 14px; color: var(--muted); }
+    .stage {
+      position: relative;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .orbit-box {
+      position: absolute;
+      width: 48px;
+      height: 54px;
+      border-radius: 14px;
+      border: 1.5px solid #3f3f46;
+      background: #09090b;
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+      transition: border-color 180ms ease, box-shadow 220ms ease, opacity 220ms ease;
+    }
+    .orbit-box:focus { border-color: #38bdf8; }
+    .orbit-box.is-green { border-color: var(--green); box-shadow: 0 0 18px rgba(48, 209, 88, 0.45); color: var(--green); }
+    .orbit-box.is-error { border-color: var(--error); color: var(--error); }
+    .check-tile {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: rgba(48, 209, 88, 0.16);
+      border: 2px solid var(--green);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transform: scale(0.5);
+      box-shadow: 0 0 28px rgba(48, 209, 88, 0.4);
+      transition: opacity 280ms ease, transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+    .check-tile.show { opacity: 1; transform: scale(1); }
+    .status { min-height: 22px; margin: 0 0 16px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .status.err { color: var(--error); }
+    .status.ok { color: var(--green); }
+    .continue-btn {
+      width: 100%;
+      min-height: 48px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--green);
+      color: #052e16;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+    .continue-btn.show { display: block; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Enter Passcode</h1>
+    <p class="sub">Paste or type your 6-digit code. Demo: <strong>123456</strong></p>
+
+    <div class="stage" id="stage" role="group" aria-label="6-digit orbital OTP">
+      <input class="orbit-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" />
+      <input class="orbit-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" />
+      <input class="orbit-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" />
+      <input class="orbit-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" />
+      <input class="orbit-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" />
+      <input class="orbit-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" />
+      <div class="check-tile" id="checkTile" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="m5 13 4 4L19 7"/>
+        </svg>
+      </div>
+    </div>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <button type="button" class="continue-btn" id="continueBtn">Continue</button>
+  </main>
+
+  <script>
+    // Better Auth Adapter Hook: wire to authClient.signIn.emailOtp() (passwordless sign-in),
+    // authClient.emailOtp.verifyEmail() (email verify), or authClient.twoFactor.verifyOtp() (2FA).
+    const betterAuthAdapter = {
+      async verifyOtp(code) {
+        await new Promise((r) => setTimeout(r, 200));
+        if (code === "123456") return { ok: true };
+        return { ok: false, message: "Invalid code. Please try again." };
+      }
+    };
+
+    const stage = document.getElementById("stage");
+    const boxes = [...document.querySelectorAll(".orbit-box")];
+    const checkTile = document.getElementById("checkTile");
+    const statusEl = document.getElementById("status");
+    const continueBtn = document.getElementById("continueBtn");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let isBusy = false;
+    let isVerified = false;
+
+    function layoutRow() {
+      const avail = stage.clientWidth || 295;
+      const boxW = avail < 320 ? 42 : 48;
+      const gap = Math.min(56, Math.floor((avail - boxW) / Math.max(boxes.length - 1, 1)));
+      const startX = -((boxes.length - 1) * gap) / 2;
+      boxes.forEach((box, i) => {
+        box.style.width = `${boxW}px`;
+        box.style.transform = `translate3d(${startX + i * gap}px, 0, 0)`;
+        box.style.opacity = "1";
+      });
+    }
+
+    window.addEventListener("resize", () => {
+      if (!isVerified) layoutRow();
+    });
+
+    function runOrbitalSuccess() {
+      boxes.forEach((b) => b.classList.add("is-green"));
+      if (reduced) {
+        boxes.forEach((b) => (b.style.opacity = "0"));
+        checkTile.classList.add("show");
+        continueBtn.classList.add("show");
+        return;
+      }
+      const start = performance.now();
+      const duration = 900;
+      function frame(now) {
+        const t = Math.min((now - start) / duration, 1);
+        const radius = t < 0.7 ? 54 : 54 * (1 - (t - 0.7) / 0.3);
+        const spin = t * Math.PI * 2.2;
+        boxes.forEach((box, i) => {
+          const angle = (i / boxes.length) * Math.PI * 2 + spin;
+          const x = Math.cos(angle) * radius;
+          const y = Math.sin(angle) * radius;
+          const scale = t < 0.7 ? 0.86 : 0.86 * (1 - (t - 0.7) / 0.3);
+          box.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${Math.max(scale, 0.05)})`;
+          if (t > 0.82) box.style.opacity = "0";
+        });
+        if (t < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          checkTile.classList.add("show");
+          continueBtn.classList.add("show");
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    async function verifyIfFull() {
+      if (isBusy || isVerified) return;
+      const code = boxes.map((b) => b.value).join("");
+      if (code.length < 6) return;
+      isBusy = true;
+      boxes.forEach((b) => (b.disabled = true));
+      statusEl.className = "status";
+      statusEl.textContent = "Verifying...";
+      try {
+        const res = await betterAuthAdapter.verifyOtp(code);
+        if (res.ok) {
+          isVerified = true;
+          statusEl.className = "status ok";
+          statusEl.textContent = "Code verified.";
+          runOrbitalSuccess();
+        } else {
+          statusEl.className = "status err";
+          statusEl.textContent = res.message;
+          boxes.forEach((b) => b.classList.add("is-error"));
+          setTimeout(() => {
+            boxes.forEach((b) => { b.value = ""; b.disabled = false; b.classList.remove("is-error"); });
+            isBusy = false;
+            boxes[0].focus();
+          }, 420);
+        }
+      } catch (_) {
+        boxes.forEach((b) => (b.disabled = false));
+        isBusy = false;
+        statusEl.className = "status err";
+        statusEl.textContent = "Unable to verify code right now.";
+      }
+    }
+
+    boxes.forEach((box, idx) => {
+      box.addEventListener("input", (e) => {
+        if (isBusy || isVerified) return;
+        e.target.value = e.target.value.replace(/\D/g, "").slice(-1);
+        if (e.target.value && idx < 5) boxes[idx + 1].focus();
+        verifyIfFull();
+      });
+      box.addEventListener("keydown", (e) => {
+        if (isBusy || isVerified) return;
+        if (e.key === "Backspace" && !box.value && idx > 0) {
+          boxes[idx - 1].value = "";
+          boxes[idx - 1].focus();
+        }
+      });
+      box.addEventListener("paste", (e) => {
+        if (isBusy || isVerified) return;
+        e.preventDefault();
+        const digits = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, 6);
+        digits.split("").forEach((d, i) => { if (boxes[i]) boxes[i].value = d; });
+        boxes[Math.min(digits.length, 5)].focus();
+        verifyIfFull();
+      });
+    });
+
+    layoutRow();
+    boxes[0].focus();
+  </script>
+</body>
+</html>

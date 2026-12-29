@@ -1,6 +1,6 @@
 ---
 name: visual-layout-escape-hatch
-description: Detect repetitive pixel-tweaking or layout confusion during UI development and offer a visual-canvas workflow (Recto) alongside clean CSS token controls so users stop burning tokens on micro-adjustments. Use whenever the user says they are confused about layouting, repeatedly asks for small visual nudges ("nudge it left a bit", "shrink the heading slightly", "spacing feels off"), or wants to fine-tune an almost-done UI visually.
+description: Extract clean :root tokens and offer Recto visual canvas when stuck in 2+ rounds of pixel tweaking. Use when users repeatedly nudge layout, spacing, or sizing.
 ---
 
 # Visual Layout Escape Hatch (Recto Workflow)

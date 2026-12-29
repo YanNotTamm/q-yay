@@ -1,6 +1,6 @@
 ---
 name: ui-pagination-patterns
-description: Choose and build the right UI pagination style based on dataset size, user context, and flow type. Use whenever the user asks to design or code pagination, page navigation, table paging, carousel indicators, or multi-step flows, or mentions styles such as classic, pills with ellipsis, dots, bordered, track, segmented, progress bar pagination, or connected steps.
+description: 8 UI pagination styles plus backend cursor/keyset and sargable SQL optimization. Use when building table paging, carousels, wizards, or large-dataset list queries.
 ---
 
 # UI Pagination Patterns
@@ -45,8 +45,8 @@ Match pagination controls to how much page context and jumping flexibility users
 Apps that feel fast with 10 demo rows crawl at thousands/millions because **`OFFSET` pagination** (`OFFSET 50000 LIMIT 20`) forces the DB to scan and discard tens of thousands of rows:
 
 1. **Time-series data (invoices, transactions, logs)**: Pair or replace pagination with a **time-range filter** (*Last 7 days*, *Last month*, *Custom range*) so queries touch only the requested slice.
-2. **Large general lists (products, users, feeds)**: Use **Cursor-Based / Keyset Pagination** (`WHERE id > last_seen_id ORDER BY id ASC LIMIT 20`) for constant speed on page 1 or page 10,000.
-3. **Index-friendly (*sargable*) SQL**: Filter dates with **`WHERE created_at >= start AND created_at < end`** (or `BETWEEN`). **NEVER** wrap indexed columns in functions like `WHERE MONTH(created_at) = 12`, which disables indexes.
+2. **Large general lists (products, users, feeds)**: Use **Cursor-Based / Keyset Pagination** (`WHERE id > last_seen_id ORDER BY id ASC LIMIT 20`) — or a composite tie-breaker cursor (`WHERE (created_at, id) < (last_ts, last_id) ORDER BY created_at DESC, id DESC LIMIT 20`) when sorting by non-unique timestamps — for constant speed on page 1 or page 10,000.
+3. **Index-friendly (*sargable*) SQL**: Filter timestamp/date ranges with half-open intervals **`WHERE created_at >= start AND created_at < next_day_start`** (safer than `BETWEEN`, which risks missing end-of-day sub-second timestamps or double-counting midnight boundaries). **NEVER** wrap indexed columns in functions like `WHERE MONTH(created_at) = 12`, which disables indexes.
 4. **Bulk exports (yearly / thousands of rows)**: Never run synchronous exports inside normal HTTP requests (timeout/OOM risk); use streaming or a background job.
 
 ## Gotchas

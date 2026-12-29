@@ -1,6 +1,6 @@
 ---
 name: desktop-navigation-patterns
-description: Choose and structure the right desktop web navigation architecture based on user intent (working vs browsing), menu depth, and screen focus. Use whenever the user asks to design desktop navigation, choose between sidebar and top nav, build a mega menu, breadcrumb trail, master-detail split view, collapsible sidebar, or architect navigation for a SaaS app, dashboard, LMS, e-commerce site, or company profile.
+description: Choose from 7 desktop nav patterns and 8 sidebar styles (top nav, mega menu, breadcrumb, master-detail, rail). Use when designing desktop app or SaaS navigation.
 ---
 
 # Desktop Navigation Patterns

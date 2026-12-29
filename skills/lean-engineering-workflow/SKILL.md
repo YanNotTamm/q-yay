@@ -1,6 +1,6 @@
 ---
 name: lean-engineering-workflow
-description: Enforce disciplined, anti-slop, secure software engineering habits for AI coding agents: clarify requirements before coding, apply Laziness Protocol (smallest diff, bias toward deletion, native-first), strip redundant restating comments (Comment Sicko), prove features work with real execution instead of just compiling (Prove It Works), run VibeSec security checks, support concise token-efficient mode, and write HANDOFF.md. Use whenever starting a non-trivial feature, eliminating AI code slop, refactoring, auditing security, or testing flows.
+description: Lean engineering discipline: clarify first, minimal diffs, native-first, guard clauses, S.O.L.I.D., TDD, execution proof, and HANDOFF.md. Use for features, refactors, or reviews.
 ---
 
 # Lean Engineering Workflow (Anti-Bloat & Vibe Coding Discipline)
@@ -27,7 +27,7 @@ Stop AI coding agents from jumping straight into bloated, insecure, untested cod
 4. **Prove It Works (Real Execution Proof, Not Just Compile)** — inspired by `pstack` (*Prove It Works*), `playwright-mcp`, `agent-browser`, & `lackeyjb/playwright-skill`:
    - **Never claim "done" just because it compiles or lints.** Actually run the feature (unit/integration tests, API/script execution, or clicking critical frontend flows in a browser), check output plus **Console/Network errors**, and present concrete evidence.
 5. **VibeSec Security Gate (Audit Before Ship)** — inspired by `BehiSecc/VibeSec-Skill`:
-   - Before declaring a feature complete or launching, run the full checklist in **`vibe-coding-security-guard`** (11 AppSec pillars: API keys, `.env`, Auth, RLS, HTTPS, Rate Limit, CORS, Parameterized SQL, 2FA, Backups/Restore, Password Hashing, plus 4 anti-*indirect prompt injection* guardrails).
+   - Before declaring a feature complete or launching, run the full checklist in **`vibe-coding-security-guard`** (12 AppSec pillars: API keys, `.env`, Auth, RLS, HTTPS, Rate Limit, CORS, Parameterized SQL, 2FA, Backups/Restore, Password Hashing, `/admin` & sensitive-path hardening, plus webhook HMAC, DTO allowlisting, and 4 anti-*indirect prompt injection* guardrails).
 6. **Session Continuity & Anti-Slop Filter (`antislop + DESIGN.md`)** — inspired by `handoff`, `claude-mem`, `humanizer`, & `miqdadbadjuber/anti-slop`:
    - At the end of long sessions, write `HANDOFF.md` (completed work, changed files, key decisions, blockers, next steps) so the next session never restarts from zero.
    - **Strip AI Slop (Filter)**: Remove hype headlines/labels (*"NEXT-GEN AI 2.0"*, *"Supercharge Your Workflow With Revolutionary..."*), fabricated metrics (e.g., `0.0001ms`), excessive UI/announcement emojis, and generic templates.

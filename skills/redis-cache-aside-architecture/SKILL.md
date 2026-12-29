@@ -1,6 +1,6 @@
 ---
 name: redis-cache-aside-architecture
-description: Design and implement Redis caching using the Cache-Aside pattern to speed up read-heavy APIs and reduce database load while preserving data consistency and resilience. Use whenever the user asks to speed up slow database queries, add Redis caching, design a cache-aside flow, configure TTL/invalidation, or prevent cache stampedes and Redis downtime outages.
+description: Redis Cache-Aside pattern with TTL jitter, DB-first invalidation, stampede/penetration guards, and graceful fallback. Use when caching read-heavy APIs or reducing DB load.
 ---
 
 # Redis Cache-Aside Architecture (Warehouse vs Workbench)
@@ -20,7 +20,7 @@ Treat the primary database as permanent disk storage (*warehouse*, ~200 ms) and 
    - **Cache Miss**: Missing or expired -> proceed to step 2.
 2. **Query Primary Database**: Fetch authoritative data from PostgreSQL/MySQL/MongoDB.
 3. **Write to Redis with mandatory TTL (`SET key value EX <seconds>`)**: Store result with an explicit *Time-To-Live* + small random jitter before returning.
-4. **Invalidate on Writes (Write Path)**: On every DB `UPDATE` or `DELETE`, delete (`DEL key`) or refresh the corresponding Redis key so clients never receive stale data.
+4. **Invalidate on Writes (Write Path)**: Commit the DB `UPDATE` or `DELETE` **first**, then delete (`DEL key`) or refresh the Redis key so concurrent readers cannot repopulate stale data before the DB write lands.
 
 ## Gotchas
 
@@ -28,4 +28,5 @@ Treat the primary database as permanent disk storage (*warehouse*, ~200 ms) and 
 - **Caching keys without TTL**: RAM fills steadily until *Out-Of-Memory (OOM)* or unexpected evictions. Set an explicit TTL matched to freshness tolerance (e.g., 60s - 15 min).
 - **App going down when Redis is unavailable (*Single Point of Failure*)**: Wrap Redis calls in `try/catch` with short timeouts (`100-300 ms`). On failure, log a warning and fall back gracefully to the primary DB.
 - **Cache Stampede on hot keys**: When a popular key expires under 100 concurrent requests, all hit the DB at once. Prevent with **TTL jitter** (+/- 10-20%) or *singleflight / distributed locking* during repopulation.
+- **Cache Penetration on hot missing IDs**: Repeated lookups for non-existent keys bypass Redis and pound the DB. Cache a short-lived empty/`NULL` sentinel (`TTL 30-60s`) when a valid-format ID is absent in DB.
 - **Unstructured keys (*key collision*)**: Use deterministic namespaced keys (e.g., `app:v1:product:{id}`, `tenant:{tid}:menu:list`) for clean invalidation and schema evolution.

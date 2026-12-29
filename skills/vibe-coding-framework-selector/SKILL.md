@@ -1,6 +1,6 @@
 ---
 name: vibe-coding-framework-selector
-description: Recommend and scaffold the right production framework for vibe coding based on target platform (Web SaaS, SPA, Mobile iOS/Android, Admin/Business CRUD, or Desktop) instead of blindly defaulting to one stack. Use whenever starting a new app from scratch or choosing between Next.js, TanStack, Expo, Flutter, Laravel (+ Filament), and Tauri.
+description: Platform-based stack guide (Astro, Next.js, TanStack, Laravel+Filament, Expo, Flutter, Tauri). Use when starting a new project or choosing a framework.
 ---
 
 # Vibe Coding Framework Selector (Right Stack First)
@@ -11,6 +11,7 @@ Pick the framework with the strongest AI coding-agent ergonomics, ecosystem conv
 
 | App Target | Primary Recommendation | Vibe Coding Strengths | Practical Notes |
 | :--- | :--- | :--- | :--- |
+| **Content-First Marketing Sites, Docs, Company Profiles** | **Astro** (or static HTML + Tailwind) | Zero-JS by default, instant Core Web Vitals, simple Markdown/component islands without SPA/SSR bloat | Ideal when pages are mostly static content with minimal auth or client state |
 | **Full-Stack Web, SaaS, SEO Landing + API** | **Next.js** (React + Tailwind) | Largest AI training corpus, unified App Router + SSR + API Routes, mature deploy ecosystem (Vercel/Node) | Do not over-engineer Server Actions when a simple REST/Route Handler suffices |
 | **Interactive Web App / Type-Safe SPA Dashboard** | **TanStack** (*TanStack Start / Router / Query*) | Explicit, lightweight end-to-end type-safe routing and data fetching without hidden magic | Ideal for state-rich apps needing tight client or full-stack control |
 | **Business Apps, CRUD, Admin Panels, Fast Monolith** | **Laravel** (+ **Filament**) | *Batteries-included* (Auth, Eloquent ORM, Migrations, Queues, Mail) + **Filament** generates polished admin panels in minutes | Ideal for internal ops, POS/backoffice, and business MVPs needing rapid stability |
@@ -20,7 +21,7 @@ Pick the framework with the strongest AI coding-agent ergonomics, ecosystem conv
 
 ## Quick Selection Flow (Before Project Init)
 
-1. **Lock the primary platform first**: Public/SEO web -> **Next.js**; type-safe SPA dashboard -> **TanStack**; backoffice/CRUD/business speed -> **Laravel + Filament**; JS/TS mobile -> **Expo**; heavy custom mobile UI -> **Flutter**; lightweight desktop -> **Tauri**.
+1. **Lock the primary platform first**: Content/marketing/docs -> **Astro** (or static HTML); full-stack SaaS/API -> **Next.js**; type-safe SPA dashboard -> **TanStack**; backoffice/CRUD/business speed -> **Laravel + Filament**; JS/TS mobile -> **Expo**; heavy custom mobile UI -> **Flutter**; lightweight desktop -> **Tauri**.
 2. **Choose stable ecosystems over beta experiments**: Do not pick unstable (`< 1.0`) frameworks or ports for a first production build solely for hype.
 3. **Lock stack before coding**: Once agreed, pair with `lean-engineering-workflow` (Pillars 1-2) and `vibe-coding-security-guard` from repo initialization.
 

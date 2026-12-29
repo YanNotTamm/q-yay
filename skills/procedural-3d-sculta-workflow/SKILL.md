@@ -1,6 +1,6 @@
 ---
 name: procedural-3d-sculta-workflow
-description: Build, condition, rig, render, and export lightweight procedural 3D assets and animations for AI agents using the pure-Rust headless Sculta ecosystem (Sculta for CAD/mesh, Hullyeah for UV/retopology/collision, BoneDry for procedural rigging/animation, Jolteon for lighting/rendering; ~4-5 MB total) and route correctly to Three.js web viewers or Blender/Mixamo when artistic sculpting is required. Use whenever the user asks to generate 3D models, headless 3D animations, UV/collision prep, GLB/STEP/STL/3MF exports, or integrate sculta-mcp.
+description: Pure-Rust headless 3D pipeline (Sculta, Hullyeah, BoneDry, Jolteon) via sculta-mcp with GLB/CAD export routing to Three.js or Blender. Use for procedural 3D tasks.
 ---
 
 # Headless 3D Asset & Animation Pipeline (Sculta Ecosystem)

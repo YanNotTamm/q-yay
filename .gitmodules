@@ -31,6 +31,9 @@
 [submodule "vendor-skills/mattpocock"]
 	path = vendor-skills/mattpocock
 	url = https://github.com/mattpocock/skills.git
+[submodule "vendor-skills/mengto-skills"]
+	path = vendor-skills/mengto-skills
+	url = https://github.com/MengTo/Skills.git
 [submodule "vendor-skills/playwright-skill"]
 	path = vendor-skills/playwright-skill
 	url = https://github.com/lackeyjb/playwright-skill.git

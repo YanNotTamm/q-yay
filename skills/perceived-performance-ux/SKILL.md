@@ -1,6 +1,6 @@
 ---
 name: perceived-performance-ux
-description: Design asynchronous UI states that feel fast, forgiving, and trustworthy using five perceived-performance patterns: Skeleton Loading, Optimistic UI, Undo Send (grace period), Labor Illusion (transparent step progress), and Deliberate Verification Friction. Use whenever building loading states, like/save toggles, send/delete actions, multi-step searches, AI generation progress, or sensitive security/payment verification flows.
+description: 5 perceived-performance UX patterns (skeleton, optimistic UI, undo send, labor illusion, verification) plus 16 CSS/SVG loaders. Use for async/loading states.
 ---
 
 # Perceived Performance UX (Fast Feel & Trust Design)

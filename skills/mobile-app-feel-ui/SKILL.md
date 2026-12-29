@@ -1,6 +1,6 @@
 ---
 name: mobile-app-feel-ui
-description: Design and build mobile-first web interfaces that feel like native apps instead of long desktop web pages. Use whenever the user asks to build or improve a mobile web app, PWA, mobile UI, responsive phone layout, or mentions app-like interactions such as bottom sheet, bottom navigation, scroll snap, swipe to dismiss, pull to refresh, skeleton loading, floating action button (FAB), sticky header, toast, mobile stepper, speed dial, or hub-and-spoke launcher.
+description: 12 native-feeling mobile web/PWA patterns plus 6 animated bottom tab bar blueprints, safe-area tokens, and 100dvh. Use when designing phone-first UIs.
 ---
 
 # Mobile App-Feel UI
@@ -11,7 +11,7 @@ Turn standard responsive web pages into native-feeling mobile experiences using 
 
 - Web apps, catalogs, storefronts, dashboards, or PWAs used primarily on phones.
 - Mobile views that feel like "long desktop pages" and need native app ergonomics.
-- Any mention of bottom sheet, bottom navigation, scroll snap, swipe to dismiss, pull to refresh, skeleton loading, floating action button (FAB), sticky header, toast, stepper, speed dial, or hub-and-spoke.
+- Any mention of bottom sheet, bottom navigation (including 6 animated bottom tab bars), scroll snap, swipe to dismiss, pull to refresh, skeleton loading, floating action button (FAB), sticky header, toast, stepper, speed dial, or hub-and-spoke.
 - Skip for desktop-only apps (e.g., complex IDEs, wide spreadsheets) unless a mobile view is explicitly requested.
 
 ## 12 Core Mobile UI Patterns
@@ -48,6 +48,7 @@ Pick only the patterns suited to the screen's goal (do not cram every pattern on
 ## Deep Reference
 
 - Read [`references/mobile-ui-patterns.md`](references/mobile-ui-patterns.md) for safe-area CSS tokens, z-index layer order, and ergonomic minimums.
+- Read [`references/tab-bar-animations.md`](references/tab-bar-animations.md) for copy-paste HTML/CSS/SVG/JS blueprints of **6 Animated Bottom Tab Bars** (Sliding Pill, Liquid Bulge, Floating Notch, Icon Fill, Expanding Label, Bubble Float).
 
 ## Gotchas
 

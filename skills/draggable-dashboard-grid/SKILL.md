@@ -1,6 +1,6 @@
 ---
 name: draggable-dashboard-grid
-description: Build customizable modular dashboard grids where users drag widgets from a sidebar palette or rearrange cards while neighboring widgets spring smoothly out of the way and snap cleanly into grid slots. Use whenever the user asks for a draggable dashboard, customizable widget layout, snap-to-grid bento cards, FLIP reflow animations, or modular workspace views in vanilla HTML/CSS/JS or React.
+description: Modular 12-column draggable CSS Grid with widget palette, ghost snap slot, and FLIP spring reflow. Use for customizable bento or dashboard layouts.
 ---
 
 # Draggable Snap-to-Grid Dashboard

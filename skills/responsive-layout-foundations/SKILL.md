@@ -1,6 +1,6 @@
 ---
 name: responsive-layout-foundations
-description: Enforce rock-solid responsive web layout foundations so pages render cleanly on phones, tablets, and wide monitors without forced zooming or horizontal overflow. Use whenever building any new web page, fixing mobile layout overflow, setting up responsive grids/navigation, or writing media queries, container queries, and fluid typography.
+description: Responsive CSS foundations: viewport meta, border-box, intrinsic grid, @container, fluid clamp() WCAG 1.4.4, and overflow-x: clip. Use to prevent mobile overflow.
 ---
 
 # Responsive Layout Foundations (Viewport to Container Queries)
