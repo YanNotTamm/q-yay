@@ -292,10 +292,37 @@ elif [ "$HAS_ACTION_FLAGS" -eq 0 ] && [ -t 0 ]; then
   RUN_WIZARD=1
 fi
 
+show_logo() {
+  if [ -t 1 ]; then
+    printf '\033[36m'
+  fi
+  cat << 'EOF'
+  ___         __   __   ___   __   __
+ / _ \        \ \ / /  / _ \  \ \ / /
+| | | |  ---   \ V /  | |_| |  \ V /
+| |_| |         | |   |  _  |   | |
+ \__\_\         |_|   |_| |_|   |_|
+EOF
+  if [ -t 1 ]; then
+    printf '\033[0m\033[90m      Quality Your Agents Yield\033[0m\n'
+    printf '\033[90m  -----------------------------------\033[0m\n\n'
+  else
+    echo "      Quality Your Agents Yield"
+    echo "  -----------------------------------"
+    echo ""
+  fi
+}
+
+clear_screen() {
+  if [ -t 1 ]; then
+    clear 2>/dev/null || true
+  fi
+}
+
 if [ "$RUN_WIZARD" -eq 1 ]; then
   if [ "$LANG_EXPLICIT" -eq 0 ]; then
-    echo ""
-    echo "Q-Yay - Quality Your Agents Yield"
+    clear_screen
+    show_logo
     echo "Select language / Pilih bahasa:"
     echo "  [1] English (EN)"
     echo "  [2] Bahasa Indonesia (ID)"
@@ -307,7 +334,8 @@ if [ "$RUN_WIZARD" -eq 1 ]; then
     esac
   fi
 
-  echo ""
+  clear_screen
+  show_logo
   msg banner
   msg wizard_mode_header
   msg wizard_mode_1

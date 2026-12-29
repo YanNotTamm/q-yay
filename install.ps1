@@ -243,14 +243,28 @@ if ($ShowExternal) {
     exit 0
 }
 
+function Show-Logo {
+    $logo = @'
+  ___         __   __   ___   __   __
+ / _ \        \ \ / /  / _ \  \ \ / /
+| | | |  ---   \ V /  | |_| |  \ V /
+| |_| |         | |   |  _  |   | |
+ \__\_\         |_|   |_| |_|   |_|
+'@
+    Write-Host $logo -ForegroundColor Cyan
+    Write-Host "      Quality Your Agents Yield" -ForegroundColor Gray
+    Write-Host "  -----------------------------------" -ForegroundColor DarkGray
+    Write-Host ""
+}
+
 $HasActionFlags = $RouterOnly -or $Uninstall -or $Update -or $Yes -or $WithVendor -or $AllAgents -or $Copy -or (-not [string]::IsNullOrWhiteSpace($Project)) -or ($Skills -and $Skills.Count -gt 0)
 $IsInteractive = [Environment]::UserInteractive -and (-not [Console]::IsInputRedirected)
 $RunWizard = $Wizard -or ((-not $HasActionFlags) -and $IsInteractive)
 
 if ($RunWizard) {
     if (-not $LangExplicit) {
-        Write-Host ""
-        Write-Host "Q-Yay - Quality Your Agents Yield" -ForegroundColor Cyan
+        try { Clear-Host } catch {}
+        Show-Logo
         Write-Host "Select language / Pilih bahasa:"
         Write-Host "  [1] English (EN)"
         Write-Host "  [2] Bahasa Indonesia (ID)"
@@ -263,7 +277,8 @@ if ($RunWizard) {
         }
     }
 
-    Write-Host ""
+    try { Clear-Host } catch {}
+    Show-Logo
     Write-Host (Get-Msg "Banner") -ForegroundColor Cyan
     Write-Host (Get-Msg "WizardModeHeader")
     Write-Host (Get-Msg "WizardMode1")
