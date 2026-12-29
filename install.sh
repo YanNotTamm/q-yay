@@ -293,24 +293,27 @@ elif [ "$HAS_ACTION_FLAGS" -eq 0 ] && [ -t 0 ]; then
 fi
 
 show_logo() {
+  # Pure-ASCII rendering of assets/q-yay-logo.png
+  local W="" C="" G="" D="" R=""
   if [ -t 1 ]; then
-    printf '\033[36m'
+    W=$'\033[97m'
+    C=$'\033[96m'
+    G=$'\033[37m'
+    D=$'\033[90m'
+    R=$'\033[0m'
   fi
-  cat << 'EOF'
-  ___         __   __   ___   __   __
- / _ \        \ \ / /  / _ \  \ \ / /
-| | | |  ---   \ V /  | |_| |  \ V /
-| |_| |         | |   |  _  |   | |
- \__\_\         |_|   |_| |_|   |_|
-EOF
-  if [ -t 1 ]; then
-    printf '\033[0m\033[90m      Quality Your Agents Yield\033[0m\n'
-    printf '\033[90m  -----------------------------------\033[0m\n\n'
-  else
-    echo "      Quality Your Agents Yield"
-    echo "  -----------------------------------"
-    echo ""
-  fi
+  printf '%s              /\               %s\n' "$W" "$R"
+  printf '%s         _.--/%s^^%s\--._          %s\n' "$W" "$C" "$W" "$R"
+  printf '%s      .-"   /====\   "-.       %s  ___         __   __   ___   __   __%s\n' "$W" "$C" "$R"
+  printf '%s    ."   _./__\/__\._   ".     %s / _ \        \ \ / /  / _ \  \ \ / /%s\n' "$W" "$C" "$R"
+  printf '%s   |   /  .-o-  -o-.  \   |    %s| | | |  ---   \ V /  | |_| |  \ V / %s\n' "$W" "$C" "$R"
+  printf '%s   |  |  /          \  |  |    %s| |_| |         | |   |  _  |   | |  %s\n' "$W" "$C" "$R"
+  printf '%s  {   | |    %s</>%s     | |   }   %s \__\_\         |_|   |_| |_|   |_|  %s\n' "$W" "$C" "$W" "$C" "$R"
+  printf '%s   |  |  \          /  |  |    %s\n' "$W" "$R"
+  printf '%s   |  /\  \________/  /\  |    %s      Quality Your Agents Yield      %s\n' "$W" "$G" "$R"
+  printf '%s    ". |  %so%s\ |  | /%so%s  | ."     %s  -----------------------------------%s\n' "$W" "$C" "$W" "$C" "$W" "$D" "$R"
+  printf '%s      "-.___\\\\/\\//___.-"       %s\n' "$W" "$R"
+  printf '%s              \/               %s\n\n' "$W" "$R"
 }
 
 clear_screen() {

@@ -244,16 +244,34 @@ if ($ShowExternal) {
 }
 
 function Show-Logo {
-    $logo = @'
-  ___         __   __   ___   __   __
- / _ \        \ \ / /  / _ \  \ \ / /
-| | | |  ---   \ V /  | |_| |  \ V /
-| |_| |         | |   |  _  |   | |
- \__\_\         |_|   |_| |_|   |_|
-'@
-    Write-Host $logo -ForegroundColor Cyan
-    Write-Host "      Quality Your Agents Yield" -ForegroundColor Gray
-    Write-Host "  -----------------------------------" -ForegroundColor DarkGray
+    # Pure-ASCII rendering of assets/q-yay-logo.png (safe across PowerShell 5.1 / CMD / UTF-8)
+    Write-Host '              /\               ' -ForegroundColor White
+    Write-Host '         _.--/' -ForegroundColor White -NoNewline
+    Write-Host '^^' -ForegroundColor Cyan -NoNewline
+    Write-Host '\--._          ' -ForegroundColor White
+    Write-Host '      .-"   /====\   "-.       ' -ForegroundColor White -NoNewline
+    Write-Host '  ___         __   __   ___   __   __' -ForegroundColor Cyan
+    Write-Host '    ."   _./__\/__\._   ".     ' -ForegroundColor White -NoNewline
+    Write-Host ' / _ \        \ \ / /  / _ \  \ \ / /' -ForegroundColor Cyan
+    Write-Host '   |   /  .-o-  -o-.  \   |    ' -ForegroundColor White -NoNewline
+    Write-Host '| | | |  ---   \ V /  | |_| |  \ V / ' -ForegroundColor Cyan
+    Write-Host '   |  |  /          \  |  |    ' -ForegroundColor White -NoNewline
+    Write-Host '| |_| |         | |   |  _  |   | |  ' -ForegroundColor Cyan
+    Write-Host '  {   | |    ' -ForegroundColor White -NoNewline
+    Write-Host '</>' -ForegroundColor Cyan -NoNewline
+    Write-Host '     | |   }   ' -ForegroundColor White -NoNewline
+    Write-Host ' \__\_\         |_|   |_| |_|   |_|  ' -ForegroundColor Cyan
+    Write-Host '   |  |  \          /  |  |    ' -ForegroundColor White
+    Write-Host '   |  /\  \________/  /\  |    ' -ForegroundColor White -NoNewline
+    Write-Host '      Quality Your Agents Yield      ' -ForegroundColor Gray
+    Write-Host '    ". |  ' -ForegroundColor White -NoNewline
+    Write-Host 'o' -ForegroundColor Cyan -NoNewline
+    Write-Host '\ |  | /' -ForegroundColor White -NoNewline
+    Write-Host 'o' -ForegroundColor Cyan -NoNewline
+    Write-Host '  | ."     ' -ForegroundColor White -NoNewline
+    Write-Host '  -----------------------------------' -ForegroundColor DarkGray
+    Write-Host '      "-.___\\/\//___.-"       ' -ForegroundColor White
+    Write-Host '              \/               ' -ForegroundColor White
     Write-Host ""
 }
 
