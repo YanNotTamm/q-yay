@@ -80,24 +80,24 @@ cd q-yay
 ./install.sh --uninstall
 ```
 
-**Windows PowerShell (`install.ps1`, no Run as Administrator required):**
+**Windows (`install.cmd` — recommended, avoids ExecutionPolicy errors; or `install.ps1`, no Admin required):**
 
 ```powershell
 git clone https://github.com/YanNotTamm/q-yay.git
 cd q-yay
-.\install.ps1                   # Launches interactive EN/ID wizard
+.\install.cmd                   # Launches interactive EN/ID wizard
 
 # Or run non-interactively with explicit flags:
-.\install.ps1 -Lang en -RouterOnly     # Recommended Zero-Bloat mode
-.\install.ps1 -Lang id -Yes            # Install all 25 core skills directly
-.\install.ps1 -Project C:\path\to\my-app -RouterOnly
-.\install.ps1 q-yay-router lean-engineering-workflow
-.\install.ps1 -WithVendor
-.\install.ps1 -List
-.\install.ps1 -Uninstall
+.\install.cmd -Lang en -RouterOnly     # Recommended Zero-Bloat mode
+.\install.cmd -Lang id -Yes            # Install all 25 core skills directly
+.\install.cmd -Project C:\path\to\my-app -RouterOnly
+.\install.cmd q-yay-router lean-engineering-workflow
+.\install.cmd -WithVendor
+.\install.cmd -List
+.\install.cmd -Uninstall
 
-# If blocked by PowerShell ExecutionPolicy:
-powershell -ExecutionPolicy Bypass -File .\install.ps1
+# Prefer calling install.ps1 directly?
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
 > **About `vendor-skills/`:** To respect upstream licenses, attribution, and commit history while keeping this repository lightweight (`< 1 MB`), the 21 upstream repositories inside `vendor-skills/` are registered as **Git Submodules** (`.gitmodules`). Initial clones only download the **Q-Yay** core; pass `--with-vendor` / `-WithVendor` only when you need full scripts, datasets, or assets from the upstream repositories.
@@ -115,7 +115,7 @@ chmod +x install-external.sh
 
 - **Clone + installer users** (updates repo via `git pull --ff-only`, links any newly added skills, preserves `--router-only` mode, and syncs `vendor-skills/` if already initialized):
   - macOS / Linux / Git Bash: `./install.sh --update`
-  - Windows PowerShell: `.\install.ps1 -Update`
+  - Windows: `.\install.cmd -Update` (or `.\install.ps1 -Update`)
 - **`npx skills` users**: Re-run `npx skills add YanNotTamm/q-yay` (or `npx skills update`).
 
 ---
@@ -179,6 +179,7 @@ q-yay/
 ├── LICENSE
 ├── .gitmodules                       # Submodules to 21 upstream repos (vendor-skills/)
 ├── install.sh                        # macOS / Linux / Git Bash installer
+├── install.cmd                       # Windows launcher (avoids ExecutionPolicy prompt)
 ├── install.ps1                       # Windows PowerShell installer (no Admin required)
 ├── install-external.sh
 ├── scripts/

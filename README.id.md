@@ -80,24 +80,24 @@ cd q-yay
 ./install.sh --uninstall
 ```
 
-**Windows PowerShell (`install.ps1`, tanpa perlu Run as Administrator):**
+**Windows (`install.cmd` — direkomendasikan, bebas error ExecutionPolicy; atau `install.ps1`, tanpa Admin):**
 
 ```powershell
 git clone https://github.com/YanNotTamm/q-yay.git
 cd q-yay
-.\install.ps1                   # Membuka wizard interaktif EN/ID
+.\install.cmd                   # Membuka wizard interaktif EN/ID
 
 # Atau jalankan langsung tanpa wizard dengan flag eksplisit:
-.\install.ps1 -Lang id -RouterOnly     # Mode Zero-Bloat (direkomendasikan)
-.\install.ps1 -Lang id -Yes            # Pasang semua 25 skill inti langsung
-.\install.ps1 -Project C:\path\to\my-app -RouterOnly
-.\install.ps1 q-yay-router lean-engineering-workflow
-.\install.ps1 -WithVendor
-.\install.ps1 -List
-.\install.ps1 -Uninstall
+.\install.cmd -Lang id -RouterOnly     # Mode Zero-Bloat (direkomendasikan)
+.\install.cmd -Lang id -Yes            # Pasang semua 25 skill inti langsung
+.\install.cmd -Project C:\path\to\my-app -RouterOnly
+.\install.cmd q-yay-router lean-engineering-workflow
+.\install.cmd -WithVendor
+.\install.cmd -List
+.\install.cmd -Uninstall
 
-# Jika diblokir oleh ExecutionPolicy bawaan Windows:
-powershell -ExecutionPolicy Bypass -File .\install.ps1
+# Ingin memanggil install.ps1 langsung?
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
 > **Catatan tentang `vendor-skills/`:** Untuk menghormati lisensi, atribusi, dan riwayat commit pembuat asli sekaligus menjaga ukuran repositori tetap ringan (`< 1 MB`), 21 repositori upstream di dalam `vendor-skills/` ditautkan sebagai **Git Submodule** (`.gitmodules`). Clone awal hanya mengunduh inti **Q-Yay**; gunakan `--with-vendor` / `-WithVendor` hanya bila kamu membutuhkan skrip, dataset, atau aset lengkap dari repositori upstream.
@@ -115,7 +115,7 @@ chmod +x install-external.sh
 
 - **Pengguna clone + installer** (otomatis `git pull --ff-only`, menautkan skill baru, mempertahankan mode `--router-only`, dan menyinkronkan `vendor-skills/` jika sudah aktif):
   - macOS / Linux / Git Bash: `./install.sh --update`
-  - Windows PowerShell: `.\install.ps1 -Update`
+  - Windows: `.\install.cmd -Update` (atau `.\install.ps1 -Update`)
 - **Pengguna `npx skills`**: Jalankan ulang `npx skills add YanNotTamm/q-yay` (atau `npx skills update`).
 
 ---
@@ -179,6 +179,7 @@ q-yay/
 ├── LICENSE
 ├── .gitmodules                       # Submodule ke 21 repo upstream (vendor-skills/)
 ├── install.sh                        # Installer macOS / Linux / Git Bash
+├── install.cmd                       # Launcher Windows (bebas error ExecutionPolicy)
 ├── install.ps1                       # Installer Windows PowerShell (tanpa Admin)
 ├── install-external.sh
 ├── scripts/
