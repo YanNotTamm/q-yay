@@ -7,16 +7,16 @@
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/English-Active-0EA5E9?style=for-the-badge" alt="English (Active)" /></a>
   <a href="README.id.md"><img src="https://img.shields.io/badge/Bahasa_Indonesia-Baca_ID-1E293B?style=for-the-badge" alt="Baca dalam Bahasa Indonesia" /></a>
-  <img src="https://img.shields.io/badge/Version-v1.10.0-10B981?style=for-the-badge" alt="Version v1.10.0" />
+  <img src="https://img.shields.io/badge/Version-v1.12.0-10B981?style=for-the-badge" alt="Version v1.12.0" />
 </p>
 
 **Q-Yay (Quality Your Agents Yield)** — **All-in-One, Cross-Agent AI Coding Skills Pack** following the open **Agent Skills (`SKILL.md`)** standard. Built to install once and work across major AI coding agents (**Claude Code**, **OpenAI Codex CLI**, **Gemini CLI**, **Antigravity IDE**, **Cursor**, **Windsurf**, **OpenCode**, **GitHub Copilot**, and `~/.agents/skills`), guided by **anti-bloat**, **zero duplication**, and **production-ready** principles.
 
 ---
 
-## What's New in v1.10.0 (Since v1.2.0)
+## What's New in v1.12.0 (Since v1.2.0)
 
-**Q-Yay** holds **31 core skills** (`q-yay-router` + 27 sibling skills), **5 deep reference blueprints**, **5 runnable HTML login/OTP templates**, and **zero-dependency validation scripts**.
+**Q-Yay** holds **31 core skills** (`q-yay-router` + 30 sibling skills), **5 deep reference blueprints**, **5 runnable HTML login/OTP templates**, and **zero-dependency validation scripts**.
 
 - **3 New Research, Media & Distribution Skills + 3 Vendor Submodules (`v1.10.0`)**:
   - Added `web-research-specialist` (5-phase research workflow, 4-tier source authority, triangulation, recency/version stamps, zero fabricated URLs/claims).

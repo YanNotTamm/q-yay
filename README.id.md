@@ -7,14 +7,14 @@
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/English-Read_EN-1E293B?style=for-the-badge" alt="Read in English" /></a>
   <a href="README.id.md"><img src="https://img.shields.io/badge/Bahasa_Indonesia-Aktif-F59E0B?style=for-the-badge" alt="Bahasa Indonesia (Aktif)" /></a>
-  <img src="https://img.shields.io/badge/Versi-v1.10.0-10B981?style=for-the-badge" alt="Versi v1.10.0" />
+  <img src="https://img.shields.io/badge/Versi-v1.12.0-10B981?style=for-the-badge" alt="Versi v1.12.0" />
 </p>
 
 **Q-Yay (*Quality Your Agents Yield*)** — **All-in-One, Cross-Agent AI Coding Skills Pack** mengikuti standar terbuka **Agent Skills (`SKILL.md`)**. Dirancang agar sekali pasang langsung bisa dipakai di berbagai AI coding agent (**Claude Code**, **OpenAI Codex CLI**, **Gemini CLI**, **Antigravity IDE**, **Cursor**, **Windsurf**, **OpenCode**, **GitHub Copilot**, hingga `~/.agents/skills`), dengan prinsip **anti-bloat**, **nol duplikasi**, dan **siap pakai untuk produksi**.
 
 ---
 
-## Yang Baru di v1.10.0 (Sejak v1.2.0)
+## Yang Baru di v1.12.0 (Sejak v1.2.0)
 
 **Q-Yay** memuat **31 skill inti** (`q-yay-router` + 27 skill pendamping), **5 blueprint referensi mendalam**, **5 template HTML login/OTP siap jalan**, dan **skrip validator tanpa dependensi**.
 
