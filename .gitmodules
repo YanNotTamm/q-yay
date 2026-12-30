@@ -34,12 +34,21 @@
 [submodule "vendor-skills/mengto-skills"]
 	path = vendor-skills/mengto-skills
 	url = https://github.com/MengTo/Skills.git
+[submodule "vendor-skills/mira-skill"]
+	path = vendor-skills/mira-skill
+	url = https://github.com/Mira-AI-Tools/mira-skill.git
 [submodule "vendor-skills/playwright-skill"]
 	path = vendor-skills/playwright-skill
 	url = https://github.com/lackeyjb/playwright-skill.git
 [submodule "vendor-skills/ponytail"]
 	path = vendor-skills/ponytail
 	url = https://github.com/DietrichGebert/ponytail.git
+[submodule "vendor-skills/postiz-agent"]
+	path = vendor-skills/postiz-agent
+	url = https://github.com/gitroomhq/postiz-agent.git
+[submodule "vendor-skills/postiz-content-skills"]
+	path = vendor-skills/postiz-content-skills
+	url = https://github.com/gitroomhq/postiz-content-skills.git
 [submodule "vendor-skills/scrolltide-ai-studio"]
 	path = vendor-skills/scrolltide-ai-studio
 	url = https://github.com/scrolltide/ai-studio-skill.git

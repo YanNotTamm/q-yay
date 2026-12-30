@@ -7,16 +7,22 @@
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/English-Read_EN-1E293B?style=for-the-badge" alt="Read in English" /></a>
   <a href="README.id.md"><img src="https://img.shields.io/badge/Bahasa_Indonesia-Aktif-F59E0B?style=for-the-badge" alt="Bahasa Indonesia (Aktif)" /></a>
-  <img src="https://img.shields.io/badge/Versi-v1.9.0-10B981?style=for-the-badge" alt="Versi v1.9.0" />
+  <img src="https://img.shields.io/badge/Versi-v1.10.0-10B981?style=for-the-badge" alt="Versi v1.10.0" />
 </p>
 
 **Q-Yay (*Quality Your Agents Yield*)** — **All-in-One, Cross-Agent AI Coding Skills Pack** mengikuti standar terbuka **Agent Skills (`SKILL.md`)**. Dirancang agar sekali pasang langsung bisa dipakai di berbagai AI coding agent (**Claude Code**, **OpenAI Codex CLI**, **Gemini CLI**, **Antigravity IDE**, **Cursor**, **Windsurf**, **OpenCode**, **GitHub Copilot**, hingga `~/.agents/skills`), dengan prinsip **anti-bloat**, **nol duplikasi**, dan **siap pakai untuk produksi**.
 
 ---
 
-## Yang Baru di v1.9.0 (Sejak v1.2.0)
+## Yang Baru di v1.10.0 (Sejak v1.2.0)
 
-**Q-Yay** memuat **25 skill inti** (`q-yay-router` + 24 skill pendamping), **5 blueprint referensi mendalam**, **5 template HTML login/OTP siap jalan**, dan **skrip validator tanpa dependensi**.
+**Q-Yay** memuat **28 skill inti** (`q-yay-router` + 27 skill pendamping), **5 blueprint referensi mendalam**, **5 template HTML login/OTP siap jalan**, dan **skrip validator tanpa dependensi**.
+
+- **3 Skill Baru Riset, Media & Distribusi + 3 Submodule Vendor (`v1.10.0`)**:
+  - Menambahkan `web-research-specialist` (alur kerja riset 5 fase, hierarki otoritas sumber 4-tier, triangulasi, penandaan tanggal/versi, nol URL/klaim karangan).
+  - Menambahkan `mira-video-transcript` (diadaptasi dari **`Mira-AI-Tools/mira-skill`**, MIT) + `vendor-skills/mira-skill` untuk TikTok, Instagram Reels/carousel, YouTube, Pinterest, X, Facebook, dan halaman web via Mira MCP (`parse_video`, `get_result`, `get_account`).
+  - Menambahkan `social-media-distribution-postiz` (skill MIT original) + `vendor-skills/postiz-agent` (AGPL-3.0) & `vendor-skills/postiz-content-skills` (MIT) untuk penjadwalan konten di 28+ kanal via Postiz CLI/MCP dengan gerbang persetujuan draft-first dan pipeline opsional SEO-ke-Shorts.
+  - Menambahkan Stage **14–16** di `q-yay-router` (17 tahap dev), memperbarui `.gitmodules` (24 submodule), dan melengkapi `install-external.sh` (26 proyek upstream terkurasi).
 
 - **Skill Baru `cinematic-scroll-storytelling` & Gerbang 4 Pilihan Landing Page (`v1.9.0`)**:
   - Menambahkan `cinematic-scroll-storytelling` (diadaptasi dari **Meng To / `MengTo/Skills`**, MIT) dengan struktur baku **6 babak adegan** (*Hook -> Masalah -> 3–5 Adegan Solusi -> Bukti Nyata -> Klimaks -> CTA Akhir*), **GSAP `ScrollTrigger` pin+scrub + Lenis**, parallax berlapis, indikator bab, 5 pagar wajib (`prefers-reduced-motion` versi diam tetap terbaca, kontras teks WCAG AA di atas visual, 6 aturan `anti-slop-ui`, bukti dilarang karangan, uji screenshot tiap adegan HP & desktop), serta alur storyboard blueprint sebelum coding.
@@ -84,23 +90,23 @@ Wizard akan membersihkan layar, menampilkan logo Q-Yay, memberi pilihan **Englis
 | Kebutuhan | macOS / Linux / Git Bash | Windows (CMD / PowerShell) |
 | :--- | :--- | :--- |
 | Zero-Bloat (`q-yay-router` saja) | `./install.sh --lang id --router-only` | `.\install.cmd -Lang id -RouterOnly` |
-| Pasang semua 25 skill inti | `./install.sh --lang id --yes` | `.\install.cmd -Lang id -Yes` |
+| Pasang semua 28 skill inti | `./install.sh --lang id --yes` | `.\install.cmd -Lang id -Yes` |
 | Pasang khusus satu proyek | `./install.sh --project /path/to/app --router-only` | `.\install.cmd -Project C:\path\to\app -RouterOnly` |
 | Pasang skill tertentu saja | `./install.sh q-yay-router lean-engineering-workflow` | `.\install.cmd q-yay-router lean-engineering-workflow` |
-| Sekalian unduh 21 repo `vendor-skills/` | `./install.sh --with-vendor` | `.\install.cmd -WithVendor` |
+| Sekalian unduh 24 repo `vendor-skills/` | `./install.sh --with-vendor` | `.\install.cmd -WithVendor` |
 | Update repo & tautkan skill baru | `./install.sh --update` | `.\install.cmd -Update` |
-| Lihat daftar 25 skill | `./install.sh --list` | `.\install.cmd -List` |
+| Lihat daftar 28 skill | `./install.sh --list` | `.\install.cmd -List` |
 | Uninstall Q-Yay bersih | `./install.sh --uninstall` | `.\install.cmd -Uninstall` |
 
 *Ingin memanggil PowerShell langsung?* Ganti `.\install.cmd` dengan `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1`.
 
 </details>
 
-> **Catatan tentang `vendor-skills/`:** Untuk menghormati lisensi, atribusi, dan riwayat commit pembuat asli sekaligus menjaga ukuran repositori tetap ringan (`< 1 MB`), 21 repositori upstream di dalam `vendor-skills/` ditautkan sebagai **Git Submodule** (`.gitmodules`). Clone awal hanya mengunduh inti **Q-Yay**; gunakan `--with-vendor` / `-WithVendor` hanya bila kamu membutuhkan skrip, dataset, atau aset lengkap dari repositori upstream.
+> **Catatan tentang `vendor-skills/`:** Untuk menghormati lisensi, atribusi, dan riwayat commit pembuat asli sekaligus menjaga ukuran repositori tetap ringan (`< 1 MB`), 24 repositori upstream di dalam `vendor-skills/` ditautkan sebagai **Git Submodule** (`.gitmodules`). Clone awal hanya mengunduh inti **Q-Yay**; gunakan `--with-vendor` / `-WithVendor` hanya bila kamu membutuhkan skrip, dataset, atau aset lengkap dari repositori upstream.
 
 ### Opsi 3: Tool, Skill & MCP Eksternal (Opsional)
 
-Untuk melihat perintah instalasi resmi dari seluruh 23 proyek upstream/eksternal terkurasi (MCP server, CLI pentest, library scroll, visualisasi 3D, dll.):
+Untuk melihat perintah instalasi resmi dari seluruh 26 proyek upstream/eksternal terkurasi (MCP server, CLI pentest, library scroll, visualisasi 3D, dll.):
 
 ```bash
 chmod +x install-external.sh
@@ -131,11 +137,11 @@ Contoh prompt singkat:
 
 ---
 
-## Katalog 25 Skill dalam Q-Yay (1 Router + 24 Core Skills)
+## Katalog 28 Skill dalam Q-Yay (1 Router + 27 Core Skills)
 
 | No | Nama Skill | Kategori | Fokus Utama |
 | :--- | :--- | :--- | :--- |
-| 00 | `q-yay-router` | Orchestrator / Router | Master orchestrator & peta direktori (14 tahap dev) untuk otomatis membuka 1–3 skill di `skills/` dan aset di `vendor-skills/` yang paling relevan |
+| 00 | `q-yay-router` | Orchestrator / Router | Master orchestrator & peta direktori (17 tahap dev) untuk otomatis membuka 1–3 skill di `skills/` dan aset di `vendor-skills/` yang paling relevan |
 | 01 | `mobile-app-feel-ui` | Frontend / Mobile UI | 12 pola aplikasi mobile + **6 blueprint animasi bottom tab bar** (Sliding Pill, Liquid Bulge, Floating Notch, Icon Fill, Expanding Label, Bubble Float), safe-area & `100dvh` |
 | 02 | `premium-web-effects` | Frontend / Polish & Animasi | 16 efek micro-interaction & taktil, **8 gaya tombol siap pakai** (Soft UI, Glassmorphism, Neo-brutalism, Claymorphism, AI Gradient Border, Tactile 3D, Ghost Fill, Retro Pixel), *Scroll Pinning*, *Parallax*, plus Vanta.js, Rough Notation & Lottie |
 | 03 | `ux-handoff-checklist` | UX / Usability & Audit | 4 UX Laws (Jakob, Fitts, Proximity, Miller), borderless separation, ergonomi form & input (`48px`, tandai `(Optional)` saja), 3-pilar error handler, polish UI buatan AI, & 5 aturan layar Settings |
@@ -160,6 +166,9 @@ Contoh prompt singkat:
 | 22 | `anti-slop-ui` | UI Quality / Anti-Slop Audit | Kerangka 6 istilah UI presisi (Visual Hierarchy, Spacing 8px, Type Scale 3 ukuran, Semantic Color, Thumb Zone, Micro-Interaction 150-300ms), larangan eksplisit, audit 6 pertanyaan, & 2 prompt siap pakai |
 | 23 | `project-kickoff-intake` | Orchestration / Kickoff | Kuesioner kickoff proyek baru dalam 1 pesan dilengkapi **gerbang wajib 4 pilihan landing page** (*Cinematic scroll*, *Klasik*, *Katalog/portofolio*, atau *Tanpa landing page*) terhubung ke `q-yay-router` |
 | 24 | `cinematic-scroll-storytelling` | Frontend / Scrollytelling | Landing page cerita sinematik 6 babak (storyboard blueprint dulu, GSAP `ScrollTrigger` pin+scrub + Lenis, parallax berlapis, indikator bab, reduced-motion, kontras, anti-slop, bukti nyata, & QA screenshot per adegan) |
+| 25 | `web-research-specialist` | Riset / Verifikasi | Riset web terstruktur berbasis bukti (dekomposisi kueri, hierarki otoritas sumber 4-tier, triangulasi multi-sumber, penandaan tanggal/versi, pelaporan konflik, sintesis bersitasi, & nol URL karangan) |
+| 26 | `mira-video-transcript` | Media / Transkrip Video | Transkrip & ekstraksi terstruktur dari TikTok, Instagram Reels/carousel, YouTube, Pinterest, X, Facebook, & halaman web via Mira MCP (`parse_video`, `get_result`, `get_account`; diadaptasi dari `Mira-AI-Tools/mira-skill`, MIT) |
+| 27 | `social-media-distribution-postiz` | Growth / Distribusi | Rencana, draf, persetujuan, & penjadwalan konten di 28+ kanal medsos via Postiz CLI/MCP + pipeline opsional SEO-ke-Shorts dengan gerbang publish ketat (`postiz-agent` / `postiz-content-skills`) |
 
 ---
 
@@ -173,7 +182,7 @@ q-yay/
 ├── README.id.md                      # Dokumentasi Bahasa Indonesia
 ├── CHANGELOG.md
 ├── LICENSE
-├── .gitmodules                       # Submodule ke 21 repo upstream (vendor-skills/)
+├── .gitmodules                       # Submodule ke 24 repo upstream (vendor-skills/)
 ├── install.sh                        # Installer macOS / Linux / Git Bash
 ├── install.cmd                       # Launcher Windows (bebas error ExecutionPolicy)
 ├── install.ps1                       # Installer Windows PowerShell (tanpa Admin)
@@ -244,9 +253,15 @@ q-yay/
 │   │   └── SKILL.md
 │   ├── project-kickoff-intake/
 │   │   └── SKILL.md
-│   └── cinematic-scroll-storytelling/
+│   ├── cinematic-scroll-storytelling/
+│   │   └── SKILL.md
+│   ├── web-research-specialist/
+│   │   └── SKILL.md
+│   ├── mira-video-transcript/
+│   │   └── SKILL.md
+│   └── social-media-distribution-postiz/
 │       └── SKILL.md
-└── vendor-skills/                    # Git Submodule ke 21 repo upstream (scripts, references, data & assets)
+└── vendor-skills/                    # Git Submodule ke 24 repo upstream (scripts, references, data & assets)
 ```
 
 ---
@@ -263,7 +278,7 @@ q-yay/
 
 **Q-Yay** dibangun di atas, mengintegrasikan praktik terbaik, dan berinteroperasi dengan berbagai proyek open-source, MCP server, library, framework, serta standar teknis dari komunitas. Seluruh hak cipta dan lisensi masing-masing proyek tetap berada pada pembuat aslinya.
 
-### 1. External Agent Skills, Plugins & MCP Servers (23 Proyek Upstream)
+### 1. External Agent Skills, Plugins & MCP Servers (26 Proyek Upstream)
 
 <table>
   <tr>
@@ -434,12 +449,30 @@ q-yay/
       </a><br />
       <sub>Skills (cinematic-scroll)</sub>
     </td>
+    <td align="center" width="140">
+      <a href="https://github.com/Mira-AI-Tools/mira-skill">
+        <img src="https://github.com/Mira-AI-Tools.png?size=128" width="64" height="64" alt="Mira-AI-Tools" /><br />
+        <sub><b>Mira-AI-Tools</b></sub>
+      </a><br />
+      <sub>mira-skill</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="140">
+      <a href="https://github.com/gitroomhq/postiz-agent">
+        <img src="https://github.com/gitroomhq.png?size=128" width="64" height="64" alt="gitroomhq" /><br />
+        <sub><b>gitroomhq</b></sub>
+      </a><br />
+      <sub>postiz-agent &amp; content-skills</sub>
+    </td>
+    <td align="center" width="140"></td>
+    <td align="center" width="140"></td>
     <td align="center" width="140"></td>
   </tr>
 </table>
 
 <details>
-<summary>📋 Lihat detail lengkap repositori, lisensi &amp; peran ekosistem (23 proyek)</summary>
+<summary>📋 Lihat detail lengkap repositori, lisensi &amp; peran ekosistem (26 proyek)</summary>
 
 | Nama | Pembuat / Organisasi | Repositori Resmi | Lisensi / Catatan | Peran dalam Ekosistem |
 | :--- | :--- | :--- | :--- | :--- |
@@ -466,6 +499,9 @@ q-yay/
 | **Visualize** | Aaryan1524 | `https://github.com/Aaryan1524/Visualize` | Open Source | Generator visualisasi & cutaway 3D WebGL offline lengkap dengan narasi suara |
 | **claude-shorts-skills** | fahniazz | `https://github.com/fahniazz/claude-shorts-skills` | Open Source | Pipeline render lokal video pendek kartun 3D & Minecraft via Three.js + Remotion |
 | **sprite-stacking** | loktar00 | `https://github.com/loktar00/sprite-stacking` | MIT | Resep pseudo-3D pixel art dari tumpukan slice 2D dalam satu file HTML |
+| **mira-skill (`mira-video-transcript`)** | Mira-AI-Tools | `https://github.com/Mira-AI-Tools/mira-skill` | MIT | Skill transkrip video, teks layar, caption & ekstraksi terstruktur + konektor MCP jarak jauh (`TikTok`, `Instagram Reels`, `YouTube`, dll.; perlu langganan Mira) |
+| **postiz-agent** | gitroomhq | `https://github.com/gitroomhq/postiz-agent` | AGPL-3.0 | CLI + MCP hosted + skill penjadwalan konten ke 28+ platform medsos (cocok dengan Cloud atau self-host `postiz-app`) |
+| **postiz-content-skills** | gitroomhq | `https://github.com/gitroomhq/postiz-content-skills` | MIT | Pipeline konten artikel-ke-SEO & Short vertikal 30 detik (`remotion-shorts`, `gpt-image`, `heygen-avatar-video`, `seedance-video`) dengan gerbang persetujuan & penjadwalan Postiz |
 
 </details>
 

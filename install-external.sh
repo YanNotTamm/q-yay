@@ -25,10 +25,11 @@ Selalu baca SKILL.md dan LICENSE repositori sumber sebelum memasang.
    git clone https://github.com/Aaryan1524/Visualize.git ~/.claude/skills/visualize
    git clone https://github.com/loktar00/sprite-stacking.git
 
-3. 3D Pipeline & Video Shorts:
+3. 3D Pipeline, Video Shorts & Video Transcripts:
    npx skills add wrong-nebula/sculta
    npx -p sculta-3d sculta-mcp
    git clone https://github.com/fahniazz/claude-shorts-skills.git
+   npx skills add Mira-AI-Tools/mira-skill
 
 4. Auth, Codebase Indexing, Browser QA & Security Tools:
    npx skills add better-auth/skills
@@ -38,4 +39,9 @@ Selalu baca SKILL.md dan LICENSE repositori sumber sebelum memasang.
    npx skills add vercel-labs/agent-browser
    npx @playwright/mcp@latest
    git clone https://github.com/openhackai/openhack.git
+
+5. Social Media Distribution & Content Pipeline:
+   npx skills add gitroomhq/postiz-agent
+   npm install -g postiz
+   git clone https://github.com/gitroomhq/postiz-content-skills.git
 EOF

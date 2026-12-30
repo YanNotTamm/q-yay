@@ -35,6 +35,9 @@ Central routing map for selecting and loading only the 1-3 most relevant skills 
 | **11. Browser Testing & UI Verification** | `../lean-engineering-workflow/SKILL.md` | `playwright-skill/skills/playwright-skill/SKILL.md`, `agent-browser/skills/agent-browser/SKILL.md` |
 | **12. 3D Models, Visualization & Short Videos** | `../procedural-3d-sculta-workflow/SKILL.md` | `sculta/skills/sculta/SKILL.md`, `visualize/SKILL.md`, `claude-shorts-skills/skills/`, `sprite-stacking/SKILL.md` |
 | **13. Copywriting & Natural Docs** | `../ux-handoff-checklist/SKILL.md` | `humanizer/skills/humanizer/SKILL.md`, `anti-slop/skills/antislop-copywriting/SKILL.md` |
+| **14. Web Research, Fact-Checking & Tech/Vendor Comparison** | `../web-research-specialist/SKILL.md` | - |
+| **15. Social Video & Media Transcript / Extraction** | `../mira-video-transcript/SKILL.md` | `mira-skill/skills/mira-video-transcript/SKILL.md` |
+| **16. Social Media Distribution & Content Pipeline** | `../social-media-distribution-postiz/SKILL.md` | `postiz-agent/SKILL.md`, `postiz-content-skills/skills/` |
 
 ## Quick Execution Flow
 

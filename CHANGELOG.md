@@ -2,6 +2,13 @@
 
 Seluruh pembaruan signifikan pada paket **Q-Yay** dicatat di sini.
 
+## v1.10.0 (2026-12-30) - Web Research, Mira Video Transcript & Postiz Social Distribution
+
+- **Skill Baru: `web-research-specialist` (Total 28 Skill: 1 Router + 27 Core Skills)**: Alur kerja riset web terstruktur 5 fase (*Scope & Query Decomposition* → *Multi-Angle Search Strategy* → *4-Tier Source Authority Hierarchy* → *Cross-Verification / Triangulation & Conflict Resolution* → *Structured, Cited Synthesis*), 5 pagar wajib (nol URL/kutipan/metrik karangan, tanpa bypass paywall/login/CAPTCHA, penandaan tanggal/versi, pemisahan klaim marketing vs spek, higienitas prompt-injection), serta format output *Quick Lookup* dan *Deep Comparison / Decision Brief*.
+- **Skill Baru: `mira-video-transcript` & Submodule `vendor-skills/mira-skill` (MIT)**: Diadaptasi dari **`Mira-AI-Tools/mira-skill`** untuk transkrip suara, teks layar, caption, ekstraksi terstruktur, dan tautan unduhan (21 hari) dari TikTok, Instagram Reels/carousel, YouTube, Pinterest, X/Twitter, Facebook, dan halaman web melalui konektor MCP Mira (`parse_video`, `get_result`, `get_account`) beserta 6 pagar wajib dan panduan setup/fallback.
+- **Skill Baru: `social-media-distribution-postiz` & Submodule `postiz-agent` (AGPL-3.0) + `postiz-content-skills` (MIT)**: Skill MIT original untuk merencanakan, menyusun draf, menyetujui, dan menjadwalkan konten ke 28+ platform media sosial via Postiz CLI/MCP (mendukung Postiz Cloud & self-host `postiz-app`), dilengkapi **tabel pratinjau wajib (draft-first default)**, pipeline opsional *Article → SEO + 30s Short* dengan 3 gerbang persetujuan biaya/publish, dan 5 pagar wajib.
+- **Sinkronisasi Router, Installer & Dokumentasi**: Menambahkan Stage **14–16** di `skills/q-yay-router/SKILL.md` (total **17 tahap dev**), mendaftarkan **3 submodule baru** di `.gitmodules` (total **24 submodule**), memperbarui `install-external.sh` (**26 proyek upstream**), serta menyinkronkan atribusi, lisensi, avatar, katalog, dan pohon direktori di `README.md` dan `README.id.md`.
+
 ## v1.9.0 (2026-12-29) - Cinematic Scroll Storytelling Skill & Locked 4-Mode Landing Page Intake
 
 - **Skill Baru: `cinematic-scroll-storytelling` (Total 25 Skill: 1 Router + 24 Core Skills)**: Mengintegrasikan dan menyesuaikan skill upstream **Meng To (`MengTo/Skills`, MIT)** menjadi skill inti Q-Yay dengan:

@@ -7,16 +7,22 @@
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/English-Active-0EA5E9?style=for-the-badge" alt="English (Active)" /></a>
   <a href="README.id.md"><img src="https://img.shields.io/badge/Bahasa_Indonesia-Baca_ID-1E293B?style=for-the-badge" alt="Baca dalam Bahasa Indonesia" /></a>
-  <img src="https://img.shields.io/badge/Version-v1.9.0-10B981?style=for-the-badge" alt="Version v1.9.0" />
+  <img src="https://img.shields.io/badge/Version-v1.10.0-10B981?style=for-the-badge" alt="Version v1.10.0" />
 </p>
 
 **Q-Yay (Quality Your Agents Yield)** — **All-in-One, Cross-Agent AI Coding Skills Pack** following the open **Agent Skills (`SKILL.md`)** standard. Built to install once and work across major AI coding agents (**Claude Code**, **OpenAI Codex CLI**, **Gemini CLI**, **Antigravity IDE**, **Cursor**, **Windsurf**, **OpenCode**, **GitHub Copilot**, and `~/.agents/skills`), guided by **anti-bloat**, **zero duplication**, and **production-ready** principles.
 
 ---
 
-## What's New in v1.9.0 (Since v1.2.0)
+## What's New in v1.10.0 (Since v1.2.0)
 
-**Q-Yay** holds **25 core skills** (`q-yay-router` + 24 sibling skills), **5 deep reference blueprints**, **5 runnable HTML login/OTP templates**, and **zero-dependency validation scripts**.
+**Q-Yay** holds **28 core skills** (`q-yay-router` + 27 sibling skills), **5 deep reference blueprints**, **5 runnable HTML login/OTP templates**, and **zero-dependency validation scripts**.
+
+- **3 New Research, Media & Distribution Skills + 3 Vendor Submodules (`v1.10.0`)**:
+  - Added `web-research-specialist` (5-phase research workflow, 4-tier source authority, triangulation, recency/version stamps, zero fabricated URLs/claims).
+  - Added `mira-video-transcript` (adapted from **`Mira-AI-Tools/mira-skill`**, MIT) + `vendor-skills/mira-skill` for TikTok, Instagram Reels/carousels, YouTube, Pinterest, X, Facebook, and web links via Mira MCP (`parse_video`, `get_result`, `get_account`).
+  - Added `social-media-distribution-postiz` (original MIT skill) + `vendor-skills/postiz-agent` (AGPL-3.0) & `vendor-skills/postiz-content-skills` (MIT) for scheduling posts across 28+ channels via Postiz CLI/MCP with draft-first approval gates and optional SEO-to-Shorts pipeline.
+  - Added Router Stages **14–16** in `q-yay-router` (17 dev stages), updated `.gitmodules` (24 submodules), and expanded `install-external.sh` (26 curated upstream projects).
 
 - **New `cinematic-scroll-storytelling` Skill & Locked 4-Mode Landing Page Gate (`v1.9.0`)**:
   - Added `cinematic-scroll-storytelling` (adapted from **Meng To / `MengTo/Skills`**, MIT) with the fixed **6-act scene structure** (*Hook -> Problem -> 3–5 Solution Scenes -> Real Proof -> Climax -> Final CTA*), **GSAP `ScrollTrigger` pin+scrub + Lenis**, layered parallax, chapter progress indicator, 5 mandatory guardrails (`prefers-reduced-motion` static readability, WCAG AA text contrast over visuals, `anti-slop-ui` rules, zero fabricated proof, per-scene mobile & desktop screenshots), and blueprint-first modular workflow.
@@ -84,23 +90,23 @@ The wizard clears the screen, shows the Q-Yay logo, lets you pick **English** or
 | Goal | macOS / Linux / Git Bash | Windows (CMD / PowerShell) |
 | :--- | :--- | :--- |
 | Zero-Bloat (`q-yay-router` only) | `./install.sh --lang en --router-only` | `.\install.cmd -Lang en -RouterOnly` |
-| Install all 25 core skills | `./install.sh --lang en --yes` | `.\install.cmd -Lang en -Yes` |
+| Install all 28 core skills | `./install.sh --lang en --yes` | `.\install.cmd -Lang en -Yes` |
 | Install into one project folder | `./install.sh --project /path/to/app --router-only` | `.\install.cmd -Project C:\path\to\app -RouterOnly` |
 | Install specific skills only | `./install.sh q-yay-router lean-engineering-workflow` | `.\install.cmd q-yay-router lean-engineering-workflow` |
-| Also download 21 `vendor-skills/` repos | `./install.sh --with-vendor` | `.\install.cmd -WithVendor` |
+| Also download 24 `vendor-skills/` repos | `./install.sh --with-vendor` | `.\install.cmd -WithVendor` |
 | Update repo & link new skills | `./install.sh --update` | `.\install.cmd -Update` |
-| List all 25 skills | `./install.sh --list` | `.\install.cmd -List` |
+| List all 28 skills | `./install.sh --list` | `.\install.cmd -List` |
 | Uninstall Q-Yay cleanly | `./install.sh --uninstall` | `.\install.cmd -Uninstall` |
 
 *Prefer invoking PowerShell directly?* Replace `.\install.cmd` with `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1`.
 
 </details>
 
-> **About `vendor-skills/`:** To respect upstream licenses, attribution, and commit history while keeping this repository lightweight (`< 1 MB`), the 21 upstream repositories inside `vendor-skills/` are registered as **Git Submodules** (`.gitmodules`). Initial clones only download the **Q-Yay** core; pass `--with-vendor` / `-WithVendor` only when you need full scripts, datasets, or assets from the upstream repositories.
+> **About `vendor-skills/`:** To respect upstream licenses, attribution, and commit history while keeping this repository lightweight (`< 1 MB`), the 24 upstream repositories inside `vendor-skills/` are registered as **Git Submodules** (`.gitmodules`). Initial clones only download the **Q-Yay** core; pass `--with-vendor` / `-WithVendor` only when you need full scripts, datasets, or assets from the upstream repositories.
 
 ### Option 3: External Tools, Skills & MCPs (Optional)
 
-To view the official installation commands for all 23 curated upstream/external projects (MCP servers, pentest CLIs, scroll libraries, 3D visualization tools, etc.):
+To view the official installation commands for all 26 curated upstream/external projects (MCP servers, pentest CLIs, scroll libraries, 3D visualization tools, etc.):
 
 ```bash
 chmod +x install-external.sh
@@ -131,11 +137,11 @@ Quick example prompts:
 
 ---
 
-## Catalog of 25 Skills in Q-Yay (1 Router + 24 Core Skills)
+## Catalog of 28 Skills in Q-Yay (1 Router + 27 Core Skills)
 
 | No | Skill Name | Category | Primary Focus |
 | :--- | :--- | :--- | :--- |
-| 00 | `q-yay-router` | Orchestrator / Router | Master orchestrator & directory map (14 dev stages) that automatically opens the 1–3 most relevant skills in `skills/` and assets in `vendor-skills/` |
+| 00 | `q-yay-router` | Orchestrator / Router | Master orchestrator & directory map (17 dev stages) that automatically opens the 1–3 most relevant skills in `skills/` and assets in `vendor-skills/` |
 | 01 | `mobile-app-feel-ui` | Frontend / Mobile UI | 12 mobile app patterns + **6 animated bottom tab bar blueprints** (Sliding Pill, Liquid Bulge, Floating Notch, Icon Fill, Expanding Label, Bubble Float), safe-area & `100dvh` |
 | 02 | `premium-web-effects` | Frontend / Polish & Motion | 16 micro-interaction & tactile effects, **8 copy-paste button styles** (Soft UI, Glassmorphism, Neo-brutalism, Claymorphism, AI Gradient Border, Tactile 3D, Ghost Fill, Retro Pixel), *Scroll Pinning*, *Parallax*, plus Vanta.js, Rough Notation & Lottie |
 | 03 | `ux-handoff-checklist` | UX / Usability & Audit | 4 UX Laws (Jakob, Fitts, Proximity, Miller), borderless separation, sign-up/form input ergonomics (`48px` height, mark `(Optional)` only), 3-pillar error handler, AI-UI polish, & 5 Settings rules |
@@ -160,6 +166,9 @@ Quick example prompts:
 | 22 | `anti-slop-ui` | UI Quality / Anti-Slop Audit | 6-term precision UI framework (Visual Hierarchy, 8px Spacing, 3-size Type Scale, Semantic Color, Thumb Zone, 150-300ms Micro-Interaction), explicit bans, 6-question audit, & 2 copy-paste prompts |
 | 23 | `project-kickoff-intake` | Orchestration / Kickoff | Single-message new-project intake with mandatory **4-option Landing Page Mode gate** (*Cinematic scroll*, *Classic*, *Catalog/portfolio*, or *No landing page*) mapped to `q-yay-router` |
 | 24 | `cinematic-scroll-storytelling` | Frontend / Scrollytelling | 6-act film-like scroll landing pages (storyboard gate, GSAP `ScrollTrigger` pin+scrub + Lenis, layered parallax, chapter indicator, reduced-motion, contrast, anti-slop, honest proof, & per-scene QA) |
+| 25 | `web-research-specialist` | Research / Verification | Structured evidence-first web research (query decomposition, 4-tier source authority, multi-source triangulation, recency/version stamps, conflict reporting, cited synthesis, & zero fabricated URLs) |
+| 26 | `mira-video-transcript` | Media / Video Transcript | Transcribe and extract structured info from TikTok, Instagram Reels/carousels, YouTube, Pinterest, X, Facebook, & web links via Mira MCP (`parse_video`, `get_result`, `get_account`; adapted from `Mira-AI-Tools/mira-skill`, MIT) |
+| 27 | `social-media-distribution-postiz` | Growth / Distribution | Plan, draft, approve, and schedule multi-platform social posts across 28+ channels via Postiz CLI/MCP + optional SEO-to-Shorts pipeline with strict publish gates (`postiz-agent` / `postiz-content-skills`) |
 
 ---
 
@@ -173,7 +182,7 @@ q-yay/
 ├── README.id.md                      # Bahasa Indonesia documentation
 ├── CHANGELOG.md
 ├── LICENSE
-├── .gitmodules                       # Submodules to 21 upstream repos (vendor-skills/)
+├── .gitmodules                       # Submodules to 24 upstream repos (vendor-skills/)
 ├── install.sh                        # macOS / Linux / Git Bash installer
 ├── install.cmd                       # Windows launcher (avoids ExecutionPolicy prompt)
 ├── install.ps1                       # Windows PowerShell installer (no Admin required)
@@ -244,9 +253,15 @@ q-yay/
 │   │   └── SKILL.md
 │   ├── project-kickoff-intake/
 │   │   └── SKILL.md
-│   └── cinematic-scroll-storytelling/
+│   ├── cinematic-scroll-storytelling/
+│   │   └── SKILL.md
+│   ├── web-research-specialist/
+│   │   └── SKILL.md
+│   ├── mira-video-transcript/
+│   │   └── SKILL.md
+│   └── social-media-distribution-postiz/
 │       └── SKILL.md
-└── vendor-skills/                    # Git Submodules to 21 upstream repos (scripts, references, data & assets)
+└── vendor-skills/                    # Git Submodules to 24 upstream repos (scripts, references, data & assets)
 ```
 
 ---
@@ -263,7 +278,7 @@ q-yay/
 
 **Q-Yay** builds upon, integrates best practices from, and interoperates with open-source projects, MCP servers, libraries, frameworks, and technical standards from the community. All copyrights and licenses remain with their original authors.
 
-### 1. External Agent Skills, Plugins & MCP Servers (23 Upstream Projects)
+### 1. External Agent Skills, Plugins & MCP Servers (26 Upstream Projects)
 
 <table>
   <tr>
@@ -434,12 +449,30 @@ q-yay/
       </a><br />
       <sub>Skills (cinematic-scroll)</sub>
     </td>
+    <td align="center" width="140">
+      <a href="https://github.com/Mira-AI-Tools/mira-skill">
+        <img src="https://github.com/Mira-AI-Tools.png?size=128" width="64" height="64" alt="Mira-AI-Tools" /><br />
+        <sub><b>Mira-AI-Tools</b></sub>
+      </a><br />
+      <sub>mira-skill</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="140">
+      <a href="https://github.com/gitroomhq/postiz-agent">
+        <img src="https://github.com/gitroomhq.png?size=128" width="64" height="64" alt="gitroomhq" /><br />
+        <sub><b>gitroomhq</b></sub>
+      </a><br />
+      <sub>postiz-agent &amp; content-skills</sub>
+    </td>
+    <td align="center" width="140"></td>
+    <td align="center" width="140"></td>
     <td align="center" width="140"></td>
   </tr>
 </table>
 
 <details>
-<summary>📋 View full repository, license &amp; ecosystem role details (23 projects)</summary>
+<summary>📋 View full repository, license &amp; ecosystem role details (26 projects)</summary>
 
 | Name | Author / Organization | Official Repository | License / Notes | Role in Ecosystem |
 | :--- | :--- | :--- | :--- | :--- |
@@ -466,6 +499,9 @@ q-yay/
 | **Visualize** | Aaryan1524 | `https://github.com/Aaryan1524/Visualize` | Open Source | Offline 3D WebGL cutaway & visualization generator with voice narration |
 | **claude-shorts-skills** | fahniazz | `https://github.com/fahniazz/claude-shorts-skills` | Open Source | Local render pipeline for 3D cartoon & Minecraft short videos via Three.js + Remotion |
 | **sprite-stacking** | loktar00 | `https://github.com/loktar00/sprite-stacking` | MIT | Pseudo-3D pixel art recipe from stacked 2D slices in a single HTML file |
+| **mira-skill (`mira-video-transcript`)** | Mira-AI-Tools | `https://github.com/Mira-AI-Tools/mira-skill` | MIT | Video transcript, on-screen text, caption & structured extraction skill + remote MCP connector (`TikTok`, `Instagram Reels`, `YouTube`, etc.; requires Mira subscription) |
+| **postiz-agent** | gitroomhq | `https://github.com/gitroomhq/postiz-agent` | AGPL-3.0 | CLI + hosted MCP + skill for scheduling posts across 28+ social platforms (pairs with Cloud or self-hosted `postiz-app`) |
+| **postiz-content-skills** | gitroomhq | `https://github.com/gitroomhq/postiz-content-skills` | MIT | Article-to-SEO & 30s vertical Short content pipeline (`remotion-shorts`, `gpt-image`, `heygen-avatar-video`, `seedance-video`) with approval gates & Postiz scheduling |
 
 </details>
 
