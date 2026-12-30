@@ -42,6 +42,14 @@ Primary rule: **eliminate wait time first** (caching, Optimistic UI, prefetching
 4. **Heavy compute / search / matching / AI** -> **Labor Illusion** with truthful progress stages.
 5. **Sensitive security / financial action** -> **Deliberate Verification** with explicit check status.
 
+## Peak-End Progress Bar Rule (Avoid the "Stuck at 99%" Trap)
+
+Users do not count raw seconds; they judge waits by the ending (*Peak-End* effect). A 5-second bar that races to 90% and crawls `90 -> 99 -> 100%` feels far slower than one that starts steady and accelerates toward completion.
+
+- **Peak-End Progress Curve**: Put heavy steps first behind the scenes so visible progress finishes smoothly and faster at the end.
+- **Never stall at 99% or move backward**: Do not fake rapid early `%`. If total work is genuinely unmeasurable, use an **indeterminate skeleton/loader** rather than a dishonest percentage.
+- For **file uploads**, always pair `%` with remaining time (ETA) per `file-upload-ux`.
+
 ## Gotchas
 
 - **Optimistic UI without rollback**: If the request fails (offline/timeout) while the heart stays red, UI and DB diverge. Always revert state and show a concise error toast.

@@ -35,6 +35,18 @@ Stop defaulting to a generic gray `<select>` box whenever a user says "make a dr
    - Keyboard: `ArrowUp/Down` moves highlight, `Enter` selects, `Escape` closes, outside click dismisses.
    - Mobile: render long `Select`, `Combobox`, or `Action Menu` lists as a **Bottom Sheet** (aligned with `mobile-app-feel-ui`).
 
+## Context Menu UX Blueprint (5 Rules)
+
+Right-click / context menus are small surfaces with strict ergonomics:
+
+1. **Measure viewport space before opening (auto-flip)**: Never let a menu clip past screen edges. Near the bottom or right edge, flip opening upward or leftward, and flip submenus to the opposite side automatically.
+2. **Group actions by intent**: Separate groups with subtle dividers (general actions -> edit actions -> **isolated `Delete` at the bottom in danger red**), keeping destructive choices far from frequent clicks.
+3. **Safe triangle for submenus**: When moving the pointer diagonally toward a submenu, keep a forgiving triangular hover corridor plus a brief close delay so the submenu does not snap shut prematurely.
+4. **Full keyboard navigation**: `ArrowUp`/`ArrowDown` move focus, `ArrowRight` opens submenu, `ArrowLeft` closes submenu, `Enter` executes, `Esc` closes and **restores focus to the trigger element**, and letter keys jump to matching actions (e.g., `D` for *Duplicate*).
+5. **Mobile equivalent (long press -> Bottom Sheet)**: Phones have no right-click. Trigger a **Bottom Sheet** on long press with the same actions, `>= 48px` touch targets, danger action separated at the bottom, and swipe/backdrop dismiss.
+
+Additional hygiene: never use a kebab (`...`) menu for only 1-2 actions (display them directly), use consistent action verbs with icons + visible text labels, and never hide a primary action solely inside a context menu.
+
 ## Gotchas
 
 - **Hiding 2-3 options inside a Dropdown**: Forces 2 clicks for choices readable at a glance. Use a **Segmented Control**.

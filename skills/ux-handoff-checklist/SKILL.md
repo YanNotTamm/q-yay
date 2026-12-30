@@ -92,6 +92,14 @@ One-shot AI UIs often look "okay at a glance" but remain unshippable. Run these 
 5. **Check user control & accessibility**: Verify clear exits and WCAG contrast on text and controls.
 6. **Report concrete findings**: Cite the exact violated rule number, element, and fix.
 
+## High-Trust Interaction & Research Rules (Checkout, Journeys & Testing)
+
+1. **Hick's Law (Curate Choices)**: More simultaneous options slow decisions. Surface the **top 3 common options** first (e.g., payment methods, pricing plans), mark one *Recommended* / *Popular*, and tuck remaining options under **View all**.
+2. **Anti-Dark-Pattern Checkout**: Optional add-ons (insurance, protection, extra donations, subscriptions) must **never be pre-checked**. Show honest total pricing upfront before payment, and make declining just as easy as accepting.
+3. **Swipe-to-Confirm (Irreversible Actions Only)**: Reserve slide/swipe-to-confirm strictly for irreversible, high-stakes actions (pay, transfer, permanent delete) to prevent accidental taps. Do **not** overuse it (causes muscle-memory blindness), and **always provide a WCAG-accessible alternative** (tap-and-hold or explicit confirm button) for users who cannot drag.
+4. **User Flow vs User Journey (Design the Wait)**: A smooth 3-click submit (*flow*) fails if users sit in the dark for days (*journey*). After submission (refunds, approvals, shipping), display specific honest status, clear ETA, proactive status-change notifications, and a support shortcut carrying context.
+5. **5-User Usability Testing (Iterate Fast)**: Test with **5 representative users per distinct role** -> fix blockers -> test **5 fresh users**. Track where people get stuck, not generic *"do you like it?"* opinions.
+
 ## Gotchas
 
 - **Security exception for login errors**: On server-side login failures, **NEVER** distinguish *"Email not found"* vs *"Wrong password"* (enables account enumeration & brute-force). Return a combined message like *"Email or password does not match"*, while client-side format validation (empty field, invalid email syntax) stays field-specific.

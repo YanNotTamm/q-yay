@@ -58,3 +58,4 @@ Build tactile, unmistakable authentication screens using five battle-tested inte
 - **Storing session tokens in `localStorage`**: Exposes sessions to XSS. Use Better Auth's `HttpOnly`, `Secure`, `SameSite` cookies.
 - **Neumorphism failing WCAG `4.5:1` contrast**: Soft UI easily washes out labels/icons. Keep text, keypad digits, and error messages high-contrast (`>= 4.5:1`).
 - **Ambiguous OTP success state**: Beyond digit motion, always turn the shield/border distinctly green so users immediately recognize verification succeeded.
+- **Re-displaying the OTP code on the success screen**: Clear or mask verified OTP digits immediately after success instead of echoing the code back.

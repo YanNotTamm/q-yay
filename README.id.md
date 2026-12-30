@@ -16,7 +16,7 @@
 
 ## Yang Baru di v1.10.0 (Sejak v1.2.0)
 
-**Q-Yay** memuat **28 skill inti** (`q-yay-router` + 27 skill pendamping), **5 blueprint referensi mendalam**, **5 template HTML login/OTP siap jalan**, dan **skrip validator tanpa dependensi**.
+**Q-Yay** memuat **31 skill inti** (`q-yay-router` + 27 skill pendamping), **5 blueprint referensi mendalam**, **5 template HTML login/OTP siap jalan**, dan **skrip validator tanpa dependensi**.
 
 - **3 Skill Baru Riset, Media & Distribusi + 3 Submodule Vendor (`v1.10.0`)**:
   - Menambahkan `web-research-specialist` (alur kerja riset 5 fase, hierarki otoritas sumber 4-tier, triangulasi, penandaan tanggal/versi, nol URL/klaim karangan).
@@ -90,12 +90,12 @@ Wizard akan membersihkan layar, menampilkan logo Q-Yay, memberi pilihan **Englis
 | Kebutuhan | macOS / Linux / Git Bash | Windows (CMD / PowerShell) |
 | :--- | :--- | :--- |
 | Zero-Bloat (`q-yay-router` saja) | `./install.sh --lang id --router-only` | `.\install.cmd -Lang id -RouterOnly` |
-| Pasang semua 28 skill inti | `./install.sh --lang id --yes` | `.\install.cmd -Lang id -Yes` |
+| Pasang semua 31 skill inti | `./install.sh --lang id --yes` | `.\install.cmd -Lang id -Yes` |
 | Pasang khusus satu proyek | `./install.sh --project /path/to/app --router-only` | `.\install.cmd -Project C:\path\to\app -RouterOnly` |
 | Pasang skill tertentu saja | `./install.sh q-yay-router lean-engineering-workflow` | `.\install.cmd q-yay-router lean-engineering-workflow` |
 | Sekalian unduh 24 repo `vendor-skills/` | `./install.sh --with-vendor` | `.\install.cmd -WithVendor` |
 | Update repo & tautkan skill baru | `./install.sh --update` | `.\install.cmd -Update` |
-| Lihat daftar 28 skill | `./install.sh --list` | `.\install.cmd -List` |
+| Lihat daftar 31 skill | `./install.sh --list` | `.\install.cmd -List` |
 | Uninstall Q-Yay bersih | `./install.sh --uninstall` | `.\install.cmd -Uninstall` |
 
 *Ingin memanggil PowerShell langsung?* Ganti `.\install.cmd` dengan `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1`.
@@ -137,7 +137,7 @@ Contoh prompt singkat:
 
 ---
 
-## Katalog 28 Skill dalam Q-Yay (1 Router + 27 Core Skills)
+## Katalog 28 Skill dalam Q-Yay (1 Router + 30 Core Skills)
 
 | No | Nama Skill | Kategori | Fokus Utama |
 | :--- | :--- | :--- | :--- |
@@ -159,7 +159,7 @@ Contoh prompt singkat:
 | 15 | `redis-cache-aside-architecture` | Backend / Caching | Pola *Cache-Aside* Redis (RAM vs Disk) lengkap dengan TTL, invalidasi, pencegahan *cache stampede*, dan *graceful fallback* |
 | 16 | `codegraph-local-indexing` | Dev Tools / MCP Token Saver | **CodeGraph** (SQLite knowledge graph 100% lokal via MCP) untuk hemat token + **Peta Denah Rumah Codebase** bahasa manusia (read-only) lengkap dengan tanda titik rawan aplikasi AI |
 | 17 | `vibe-coding-security-guard` | Security / AppSec & AI Safety | 12 pilar AppSec (termasuk proteksi `/admin` & path sensitif via VPN/Zero-Trust/IP allowlist), OWASP A04:2025, mitigasi XSS/CSRF/Path Traversal/Clickjacking/Webhook HMAC/Mass Assignment, **OpenHack**, & 4 pagar anti-prompt-injection |
-| 18 | `vibe-coding-framework-selector` | Architecture / Tech Stack | Panduan pemilihan stack berbasis platform (Astro, Next.js, TanStack, Laravel + Filament, Expo, Flutter, Tauri) |
+| 18 | `vibe-coding-framework-selector` | Architecture / Tech Stack | Panduan pemilihan stack berbasis platform (Astro, Astro, Next.js, TanStack, Vite + React SPA + struktur folder, Laravel + Filament, Expo, Flutter, Tauri) |
 | 19 | `idempotent-transactions-prg` | Backend / Payment Safety | 3 lapis anti-double-charge: lock tombol frontend, HTTP `303 See Other` PRG, dan `Idempotency-Key` atomik di server |
 | 20 | `saas-webapp-ui-patterns` | UI Architecture / SaaS UI | Matriks 8 pola workspace SaaS (*Modal vs Side Drawer*, *Bulk Actions*, *Inline Edit*, *Kanban Board*, *Data Table*, *Tooltip*, & *Empty-State Onboarding Checklist / Product Tours*) |
 | 21 | `file-upload-ux` | UI & Async UX / Uploads | Uploader anti-menebak berbasis blueprint: drag-over glow, progres `%` + sisa waktu per file, queue independen, Retry & Cancel di tempat, validasi pra-upload, thumbnail bukti, & QA 5 keadaan HP/desktop |
@@ -169,6 +169,9 @@ Contoh prompt singkat:
 | 25 | `web-research-specialist` | Riset / Verifikasi | Riset web terstruktur berbasis bukti (dekomposisi kueri, hierarki otoritas sumber 4-tier, triangulasi multi-sumber, penandaan tanggal/versi, pelaporan konflik, sintesis bersitasi, & nol URL karangan) |
 | 26 | `mira-video-transcript` | Media / Transkrip Video | Transkrip & ekstraksi terstruktur dari TikTok, Instagram Reels/carousel, YouTube, Pinterest, X, Facebook, & halaman web via Mira MCP (`parse_video`, `get_result`, `get_account`; diadaptasi dari `Mira-AI-Tools/mira-skill`, MIT) |
 | 27 | `social-media-distribution-postiz` | Growth / Distribusi | Rencana, draf, persetujuan, & penjadwalan konten di 28+ kanal medsos via Postiz CLI/MCP + pipeline opsional SEO-ke-Shorts dengan gerbang publish ketat (`postiz-agent` / `postiz-content-skills`) |
+| 28 | `design-system-governance` | UI System / Governance | Aturan & tata kelola design system di luar component library: lebar teks `45-75ch`, 5 state input & 3 checkbox, toast/banner/modal, default form, docs otomatis |
+| 29 | `ui-audit-master` | UI QA / Master Audit | Audit UI menyeluruh 6 bagian A-F (`Pass/Fail/N/A` + bukti) termasuk **dashboard TV (`1920x1080`)**, alur kepercayaan, mobile, dan tata kelola |
+| 30 | `csr-vs-ssr` | Architecture / Rendering | Panduan pilih CSR, SSR, SSG, atau ISR/Hybrid berdasarkan SEO, kecepatan tampil, interaktivitas, link preview, privasi data, dan biaya server |
 
 ---
 

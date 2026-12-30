@@ -16,7 +16,7 @@
 
 ## What's New in v1.10.0 (Since v1.2.0)
 
-**Q-Yay** holds **28 core skills** (`q-yay-router` + 27 sibling skills), **5 deep reference blueprints**, **5 runnable HTML login/OTP templates**, and **zero-dependency validation scripts**.
+**Q-Yay** holds **31 core skills** (`q-yay-router` + 27 sibling skills), **5 deep reference blueprints**, **5 runnable HTML login/OTP templates**, and **zero-dependency validation scripts**.
 
 - **3 New Research, Media & Distribution Skills + 3 Vendor Submodules (`v1.10.0`)**:
   - Added `web-research-specialist` (5-phase research workflow, 4-tier source authority, triangulation, recency/version stamps, zero fabricated URLs/claims).
@@ -90,12 +90,12 @@ The wizard clears the screen, shows the Q-Yay logo, lets you pick **English** or
 | Goal | macOS / Linux / Git Bash | Windows (CMD / PowerShell) |
 | :--- | :--- | :--- |
 | Zero-Bloat (`q-yay-router` only) | `./install.sh --lang en --router-only` | `.\install.cmd -Lang en -RouterOnly` |
-| Install all 28 core skills | `./install.sh --lang en --yes` | `.\install.cmd -Lang en -Yes` |
+| Install all 31 core skills | `./install.sh --lang en --yes` | `.\install.cmd -Lang en -Yes` |
 | Install into one project folder | `./install.sh --project /path/to/app --router-only` | `.\install.cmd -Project C:\path\to\app -RouterOnly` |
 | Install specific skills only | `./install.sh q-yay-router lean-engineering-workflow` | `.\install.cmd q-yay-router lean-engineering-workflow` |
 | Also download 24 `vendor-skills/` repos | `./install.sh --with-vendor` | `.\install.cmd -WithVendor` |
 | Update repo & link new skills | `./install.sh --update` | `.\install.cmd -Update` |
-| List all 28 skills | `./install.sh --list` | `.\install.cmd -List` |
+| List all 31 skills | `./install.sh --list` | `.\install.cmd -List` |
 | Uninstall Q-Yay cleanly | `./install.sh --uninstall` | `.\install.cmd -Uninstall` |
 
 *Prefer invoking PowerShell directly?* Replace `.\install.cmd` with `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1`.
@@ -137,7 +137,7 @@ Quick example prompts:
 
 ---
 
-## Catalog of 28 Skills in Q-Yay (1 Router + 27 Core Skills)
+## Catalog of 28 Skills in Q-Yay (1 Router + 30 Core Skills)
 
 | No | Skill Name | Category | Primary Focus |
 | :--- | :--- | :--- | :--- |
@@ -159,7 +159,7 @@ Quick example prompts:
 | 15 | `redis-cache-aside-architecture` | Backend / Caching | Redis *Cache-Aside* pattern (RAM vs Disk) with TTL, invalidation, *cache stampede* prevention, and *graceful fallback* |
 | 16 | `codegraph-local-indexing` | Dev Tools / MCP Token Saver | **CodeGraph** (100% local SQLite MCP knowledge graph) for token savings + read-only **Human-Language Codebase Floorplan Map** (*denah rumah*) with AI blind-spot flags |
 | 17 | `vibe-coding-security-guard` | Security / AppSec & AI Safety | 12 AppSec pillars (incl. `/admin` & sensitive-path hardening via VPN/Zero-Trust/IP allowlist), OWASP A04:2025, XSS/CSRF/Path Traversal/Clickjacking/Webhook HMAC/Mass-Assignment mitigation, **OpenHack** testing, & 4 anti-prompt-injection guardrails |
-| 18 | `vibe-coding-framework-selector` | Architecture / Tech Stack | Platform-based stack selection guide (Astro, Next.js, TanStack, Laravel + Filament, Expo, Flutter, Tauri) |
+| 18 | `vibe-coding-framework-selector` | Architecture / Tech Stack | Platform-based stack selection guide (Astro, Astro, Next.js, TanStack, Vite + React SPA + folder layout, Laravel + Filament, Expo, Flutter, Tauri) |
 | 19 | `idempotent-transactions-prg` | Backend / Payment Safety | 3-layer anti-double-charge protection: frontend button lock, HTTP `303 See Other` PRG, and atomic server `Idempotency-Key` |
 | 20 | `saas-webapp-ui-patterns` | UI Architecture / SaaS UI | Matrix of 8 SaaS workspace patterns (*Modal vs Side Drawer*, *Bulk Actions*, *Inline Edit*, *Kanban Board*, *Data Table*, *Tooltip*, & *Empty-State Onboarding Checklists / Product Tours*) |
 | 21 | `file-upload-ux` | UI & Async UX / Uploads | Blueprint-first zero-guessing file uploader: drag-over glow, per-file `%` + ETA, independent multi-file queue, in-place Retry & Cancel, pre-upload validation, thumbnails, & 5-state mobile/desktop QA |
@@ -169,6 +169,9 @@ Quick example prompts:
 | 25 | `web-research-specialist` | Research / Verification | Structured evidence-first web research (query decomposition, 4-tier source authority, multi-source triangulation, recency/version stamps, conflict reporting, cited synthesis, & zero fabricated URLs) |
 | 26 | `mira-video-transcript` | Media / Video Transcript | Transcribe and extract structured info from TikTok, Instagram Reels/carousels, YouTube, Pinterest, X, Facebook, & web links via Mira MCP (`parse_video`, `get_result`, `get_account`; adapted from `Mira-AI-Tools/mira-skill`, MIT) |
 | 27 | `social-media-distribution-postiz` | Growth / Distribution | Plan, draft, approve, and schedule multi-platform social posts across 28+ channels via Postiz CLI/MCP + optional SEO-to-Shorts pipeline with strict publish gates (`postiz-agent` / `postiz-content-skills`) |
+| 28 | `design-system-governance` | UI System / Governance | Rules & governance beyond component libs: `45-75ch` copy, 5 input & 3 checkbox states, toast/banner/modal, form defaults, docs sync |
+| 29 | `ui-audit-master` | UI QA / Master Audit | Full 6-section A-F UI audit (`Pass/Fail/N/A` + evidence) covering hierarchy, design system, flows/trust, mobile, **TV dashboards (`1920x1080`)**, & governance |
+| 30 | `csr-vs-ssr` | Architecture / Rendering | Choose CSR, SSR, SSG, or ISR/Hybrid by SEO, first paint, interactivity, link previews, real-time privacy, and server cost |
 
 ---
 

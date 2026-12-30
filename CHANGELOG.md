@@ -2,6 +2,30 @@
 
 Seluruh pembaruan signifikan pada paket **Q-Yay** dicatat di sini.
 
+## v1.12.0 (2026-12-30) - CSR vs SSR Rendering Strategy & Context Menu UX Blueprint (31 Skills)
+
+- **Skill Baru: `csr-vs-ssr` (Total 31 Skill: 1 Router + 30 Core Skills)**: Panduan publik tanpa nama proyek pribadi untuk memilih **CSR**, **SSR**, **SSG**, atau **ISR/Hybrid** berdasarkan SEO, kecepatan tampil pertama, interaktivitas, pratinjau tautan media sosial, perangkat lemah, privasi cache, dan biaya server.
+- **Upgrade `ui-selection-controls`**: Menambahkan **Context Menu UX Blueprint (5 Rules)** tanpa membuat skill duplikat — *auto-flip* ukur layar, pengelompokan aksi & isolasi `Delete`, *safe triangle* submenu, navigasi keyboard penuh (termasuk pengembalian fokus `Esc`), serta padanan *long press -> Bottom Sheet* di HP.
+- **Sinkronisasi**: Memperbarui `q-yay-router/SKILL.md`, `README.md`, dan `README.id.md` ke **31 skill**.
+
+## v1.11.0 (2026-12-30) - Design System Governance & UI Audit Master (30 Skills)
+
+- **Skill Baru: `design-system-governance` (Total 30 Skill: 1 Router + 29 Core Skills)**: Aturan tata kelola design system & komponen tanpa duplikasi `ui-color-and-spacing` (lebar baca `45-75ch`, heading margin atas > bawah, tombol fixed vs baris tabel fleksibel, padding optik ikon, 5 state input, 3 state checkbox, **Toast vs Banner vs Modal**, **Tooltip vs Popover**, modal checkout anti outside-click, `DD/MM/YYYY` birthdate, default dropdown sadar, konsistensi kata kerja aksi, dan template pola halaman).
+- **Skill Baru: `ui-audit-master`**: Daftar periksa audit UI menyeluruh 6 bagian (**A–F**) berformat `Pass / Fail / N/A` + bukti layar, mencakup **aturan dashboard TV (`1920x1080`, teks `>= 14/18px`, padding bawah `>= 20px`)**, urutan prioritas perbaikan, dan format laporan audit siap pakai.
+- **Sinkronisasi**: Memperbarui `q-yay-router/SKILL.md`, `README.md`, dan `README.id.md` ke **30 skill** (tanpa menyertakan catatan mentah atau handle media sosial).
+
+## v1.10.2 (2026-12-30) - Core UI/UX Fundamentals Polish (Zero-Duplicate Integration)
+
+- **`perceived-performance-ux`**: Menambahkan aturan kurva progres *Peak-End* (hindari bar ngebut di awal lalu macet di 99%; pakai skeleton/loader tak tentu jika durasi tak terukur).
+- **`ux-handoff-checklist`**: Menambahkan 5 aturan baru — **Hick's Law** (tampilkan 3 opsi terpopuler + *View all*), **Anti-Dark-Pattern Checkout** (tanpa pre-checked add-on & total jujur di awal), **Swipe-to-Confirm** (khusus aksi permanen + alternatif WCAG), **User Flow vs User Journey** (desain masa tunggu pasca-submit), dan **5-User Usability Testing**.
+- **`ui-color-and-spacing`**: Menambahkan rasio **`line-height`** (`1.5x` paragraf sesuai WCAG, `1.1-1.25x` judul besar) dan alasan matematis grid **`8pt` vs `10pt`** pada layar `1.5x`.
+- **`anti-slop-ui`**: Menambahkan **Blur Test** pada verifikasi *Visual Hierarchy*.
+- **`interactive-login-auth-ui`**: Menambahkan larangan menampilkan ulang kode OTP pada layar sukses.
+
+## v1.10.1 (2026-12-30) - Vite + React Recommended Folder Structure
+
+- **Upgrade `vibe-coding-framework-selector`**: Menambahkan opsi **Vite + React** (lightweight client-side SPA / fast prototype) pada matriks pemilihan stack tanpa menghapus **Astro**, lengkap dengan pohon direktori standar (`index.html`, `public/`, `src/{assets,components,hooks,context,services,utils}`, `App.jsx`, `main.jsx`, `index.css`, `App.css`, `package.json`, `vite.config.js`, `README.md`), tabel tanggung jawab wajib vs opsional, serta *gotchas* perbedaan `public/` vs `src/assets/` dan keamanan `VITE_*` env vars.
+
 ## v1.10.0 (2026-12-30) - Web Research, Mira Video Transcript & Postiz Social Distribution
 
 - **Skill Baru: `web-research-specialist` (Total 28 Skill: 1 Router + 27 Core Skills)**: Alur kerja riset web terstruktur 5 fase (*Scope & Query Decomposition* → *Multi-Angle Search Strategy* → *4-Tier Source Authority Hierarchy* → *Cross-Verification / Triangulation & Conflict Resolution* → *Structured, Cited Synthesis*), 5 pagar wajib (nol URL/kutipan/metrik karangan, tanpa bypass paywall/login/CAPTCHA, penandaan tanggal/versi, pemisahan klaim marketing vs spek, higienitas prompt-injection), serta format output *Quick Lookup* dan *Deep Comparison / Decision Brief*.

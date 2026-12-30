@@ -85,6 +85,11 @@ Even when spacing tokens follow the 8pt scale, UI blocks still look unevenly spa
 }
 ```
 
+5. **Recommended `line-height` Ratios (WCAG Readability)**:
+   - **Body paragraphs**: **`1.5x` (`150%`)** of font size (e.g., `16px / 24px` — meets WCAG readability guidance without cramped or broken lines).
+   - **Large headings**: tighten to **`1.1-1.25x`** (e.g., `32px` heading at `150%` splits visually into disconnected lines).
+6. **Why `8pt` Beats `10pt`**: `10 / 2 = 5 -> * 1.5x = 7.5px` (blurry half-pixel on 1.5x displays), whereas `8 / 2 = 4 -> * 1.5x = 6px` stays crisp integer pixels across common DPI scales.
+
 ## Implementation Workflow
 
 1. **Define CSS tokens in `:root`**: Set spacing scale (`--space-1: 4px`, `--space-2: 8px`, `--space-4: 16px`, `--space-6: 24px`, `--space-8: 32px`) and color tokens (60% neutral, 30% secondary, 10% accent, plus separate `--color-error`, `--color-success`, `--color-warning`).
