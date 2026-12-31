@@ -56,7 +56,7 @@ msg() {
       list_header) echo "Q-Yay Skills ($arg1 total):" ;;
       ext_missing) echo "[SKIP] install-external.sh tidak ditemukan." ;;
       wizard_mode_header) echo "Pilih mode instalasi:" ;;
-      wizard_mode_1) echo "  [1] Zero-Bloat Router Saja (Direkomendasikan - hanya q-yay-router)" ;;
+      wizard_mode_1) echo "  [1] Router Saja - semua skill tetap bisa dipanggil (Direkomendasikan, paling hemat konteks)" ;;
       wizard_mode_2) echo "  [2] Semua skill inti ($arg1 skill)" ;;
       wizard_mode_3) echo "  [3] Pilih skill tertentu" ;;
       wizard_mode_4) echo "  [4] Uninstall Q-Yay" ;;
@@ -90,7 +90,7 @@ msg() {
       list_header) echo "Q-Yay Skills ($arg1 total):" ;;
       ext_missing) echo "[SKIP] install-external.sh not found." ;;
       wizard_mode_header) echo "Select install mode:" ;;
-      wizard_mode_1) echo "  [1] Zero-Bloat Router Only (Recommended - links only q-yay-router)" ;;
+      wizard_mode_1) echo "  [1] Router Only - every skill stays callable (Recommended, leanest context)" ;;
       wizard_mode_2) echo "  [2] All core skills ($arg1 skills)" ;;
       wizard_mode_3) echo "  [3] Pick specific skills" ;;
       wizard_mode_4) echo "  [4] Uninstall Q-Yay" ;;

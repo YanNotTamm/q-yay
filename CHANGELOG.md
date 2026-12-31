@@ -2,6 +2,12 @@
 
 Seluruh pembaruan signifikan pada paket **Q-Yay** dicatat di sini.
 
+## v1.13.0 (2026-12-31) - UX Laws Practical & Failure Recovery (33 Skills)
+
+- **Skill Baru: `named-layout-patterns` (Total 33 Skill)**: Tiga nama layout biar prompt tidak generik — bento grid (fitur, kotak beda ukuran), marquee (logo/testimoni jalan terus), sticky stacking cards (langkah menumpuk saat scroll) — lengkap aturan pakai, contoh prompt, dan fallback mobile/reduced-motion.
+- **Upgrade `ui-audit-master` + `perceived-performance-ux`**: Alur gagal-lalu-pulih (kasus Vite 8.4) — tombol Coba Lagi wajib memulihkan isi *dan* tampilan (CSS jangan tertinggal saat dynamic import dicoba ulang), tes offline→gagal→sambung→coba lagi di staging, dan rumus pesan gagal: apa yang terjadi + langkah berikutnya + keamanan data. Sengaja digabung, bukan skill baru.
+- **Skill Baru: `ux-laws-practical` (Total 32 Skill)**: Enam hukum UX praktis — Law of Closure (kartu berikutnya ngintip ~32%), Figure & Ground (redupkan latar modal ke ~2,5:1), Banner Blindness (info penting jangan mirip iklan), Parkinson's Law (isi otomatis, 30→7 ketikan), Uniform Connectedness (sambung langkah dengan garis), Choice Overload (studi selai 24→3% vs 6→30%).
+
 ## v1.12.0 (2026-12-30) - CSR vs SSR Rendering Strategy & Context Menu UX Blueprint (31 Skills)
 
 - **Skill Baru: `csr-vs-ssr` (Total 31 Skill: 1 Router + 30 Core Skills)**: Panduan publik tanpa nama proyek pribadi untuk memilih **CSR**, **SSR**, **SSG**, atau **ISR/Hybrid** berdasarkan SEO, kecepatan tampil pertama, interaktivitas, pratinjau tautan media sosial, perangkat lemah, privasi cache, dan biaya server.

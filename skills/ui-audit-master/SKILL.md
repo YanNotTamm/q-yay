@@ -75,3 +75,12 @@ Master checklist combining Q-Yay's UI/UX rules (`anti-slop-ui`, `ui-color-and-sp
 2. **Section A-F table** (`Pass` / `Fail` / `N/A` + concrete evidence).
 3. **Prioritized fix list** with module-by-module blueprint.
 4. **Copy-paste fix prompt** per module awaiting owner approval.
+
+## G. Failure & Recovery
+
+Audit the path *after* failure, not only the happy path. Test in staging: go offline, trigger the load/action, reconnect, retry.
+
+- [ ] Every "Coba Lagi" (Retry) actually recovers **content and styling** — a component that reappears unstyled (its CSS left behind after a failed dynamic import) is a Fail, not a pass.
+- [ ] Lazy-loaded routes/components survive a dropped connection: first load fails gracefully, retry after reconnect succeeds without a full page reload where the platform supports it (e.g. Vite 8.4 re-fetches CSS on dynamic-import retry in supporting browsers).
+- [ ] Failure message states three things: what happened, the next step, and whether user data is safe ("Periksa koneksi, lalu muat ulang halaman. Datamu tetap tersimpan.").
+- [ ] No dead-end errors: every failure screen offers retry, reload, or a way back — never a bare error code.

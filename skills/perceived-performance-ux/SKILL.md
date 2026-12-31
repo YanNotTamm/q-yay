@@ -56,3 +56,12 @@ Users do not count raw seconds; they judge waits by the ending (*Peak-End* effec
 - **Faking Labor Illusion delays on routine actions**: Never add fake 2-3s waits to tab switches, menu opens, or simple saves. Use only for genuine multi-step async work.
 - **Undo Send dropping actions on tab close**: Handle `visibilitychange`/`pagehide` (or flush immediately where appropriate) so queued actions do not vanish silently if the user closes the tab mid-grace-period.
 - **Over-friction on everyday actions**: Reserve *deliberate verification* strictly for risky logins, payments, or account-security edits.
+
+## Failure & Retry Recovery
+
+Perceived performance includes how failure *feels*. A retry button that does not truly recover reads as broken, however fast the app is.
+
+- **Retry must restore everything**: content, styling, and state. The classic trap is a lazily imported component whose JS reloads on retry but whose CSS does not, leaving an unstyled screen (fixed at platform level in Vite 8.4 for supporting browsers; verify on your stack).
+- **Test the recovery flow in staging**: offline -> trigger -> fail -> reconnect -> retry -> verify content *and* appearance. Happy-path testing never finds this.
+- **Failure copy formula**: what happened + next step + data safety. Example: "Laporan belum bisa dimuat. Periksa koneksi, lalu muat ulang halaman. Datamu tetap tersimpan."
+- **Keep user work intact** across failure: drafts, form input, and queued actions survive retry and reload.
