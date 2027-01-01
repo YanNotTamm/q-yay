@@ -14,9 +14,9 @@
 
 ---
 
-## Yang Baru di v1.13.0 (Sejak v1.2.0)
+## Yang Baru di v1.14.0 (Sejak v1.2.0)
 
-**Q-Yay** memuat **33 skill inti** (`q-yay-router` + 32 skill pendamping), **5 blueprint referensi mendalam**, **5 template HTML login/OTP siap jalan**, dan **skrip validator tanpa dependensi**.
+**Q-Yay** memuat **35 skill inti** (`q-yay-router` + 34 skill pendamping), **5 blueprint referensi mendalam**, **5 template HTML login/OTP siap jalan**, dan **skrip validator tanpa dependensi**.
 
 - **3 Skill Baru Riset, Media & Distribusi + 3 Submodule Vendor (`v1.10.0`)**:
   - Menambahkan `web-research-specialist` (alur kerja riset 5 fase, hierarki otoritas sumber 4-tier, triangulasi, penandaan tanggal/versi, nol URL/klaim karangan).
@@ -90,12 +90,12 @@ Wizard akan membersihkan layar, menampilkan logo Q-Yay, memberi pilihan **Englis
 | Kebutuhan | macOS / Linux / Git Bash | Windows (CMD / PowerShell) |
 | :--- | :--- | :--- |
 | Zero-Bloat (`q-yay-router` saja) | `./install.sh --lang id --router-only` | `.\install.cmd -Lang id -RouterOnly` |
-| Pasang semua 33 skill inti | `./install.sh --lang id --yes` | `.\install.cmd -Lang id -Yes` |
+| Pasang semua 35 skill inti | `./install.sh --lang id --yes` | `.\install.cmd -Lang id -Yes` |
 | Pasang khusus satu proyek | `./install.sh --project /path/to/app --router-only` | `.\install.cmd -Project C:\path\to\app -RouterOnly` |
 | Pasang skill tertentu saja | `./install.sh q-yay-router lean-engineering-workflow` | `.\install.cmd q-yay-router lean-engineering-workflow` |
 | Sekalian unduh 24 repo `vendor-skills/` | `./install.sh --with-vendor` | `.\install.cmd -WithVendor` |
 | Update repo & tautkan skill baru | `./install.sh --update` | `.\install.cmd -Update` |
-| Lihat daftar 33 skill | `./install.sh --list` | `.\install.cmd -List` |
+| Lihat daftar 35 skill | `./install.sh --list` | `.\install.cmd -List` |
 | Uninstall Q-Yay bersih | `./install.sh --uninstall` | `.\install.cmd -Uninstall` |
 
 *Ingin memanggil PowerShell langsung?* Ganti `.\install.cmd` dengan `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1`.
@@ -172,8 +172,10 @@ Contoh prompt singkat:
 | 28 | `design-system-governance` | UI System / Governance | Aturan & tata kelola design system di luar component library: lebar teks `45-75ch`, 5 state input & 3 checkbox, toast/banner/modal, default form, docs otomatis |
 | 29 | `ui-audit-master` | UI QA / Master Audit | Audit UI menyeluruh 6 bagian A-F (`Pass/Fail/N/A` + bukti) termasuk **dashboard TV (`1920x1080`)**, alur kepercayaan, mobile, dan tata kelola |
 | 30 | `csr-vs-ssr` | Architecture / Rendering | Panduan pilih CSR, SSR, SSG, atau ISR/Hybrid berdasarkan SEO, kecepatan tampil, interaktivitas, link preview, privasi data, dan biaya server |
-| 31 | `ux-laws-practical` | UI/UX / Hukum Praktis | Enam hukum UX yang bisa dites: kartu ngintip (Closure), redupkan latar modal, peringatan anti-banner, isi otomatis (Parkinson), stepper tersambung garis, sedikit opsi dulu (Choice Overload) |
+| 31 | `ux-laws-practical` | UI/UX / Hukum Praktis | Tujuh hukum UX yang bisa dites: kartu ngintip (Closure), redupkan latar modal, peringatan anti-banner, isi otomatis (Parkinson), stepper tersambung garis, sedikit opsi dulu (Choice Overload), tampilkan 3 lalu "lihat semua" (Hick's Law) |
 | 32 | `named-layout-patterns` | UI / Kosakata Layout | Sebut nama polanya, bukan "bikin keren": bento grid buat fitur, marquee buat logo/testimoni, sticky stacking cards buat langkah, lengkap dengan fallback mobile dan reduced-motion |
+| 33 | `card-design-variants` | UI / Kosakata Kartu | 15 desain kartu bernama (simple, outline, accent, stacked, floating, split, fold, ticket, dashed, offset, glass, gradient, inset, cut-corner, glow) dipilih sesuai tugas konten, satu varian ekspresif per layar |
+| 34 | `web-performance-diagnosis` | Performa / Diagnosis | Ukur waktu habis di mana (DNS, koneksi, TLS, byte pertama, transfer, rendering) beberapa kali di jaringan yang sama, lalu perbaiki fase terbesar dulu |
 
 ---
 

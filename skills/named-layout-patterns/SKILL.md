@@ -1,6 +1,6 @@
 ---
 name: named-layout-patterns
-description: Name the layout pattern in prompts instead of vague "make it cool" — bento grid, marquee, sticky stacking cards — with when to use each, prompt wording, and mobile/reduced-motion fallbacks. Use for landing page sections, feature blocks, logo/testimonial rows, and step-by-step storytelling.
+description: Name the layout pattern instead of vague prompts: bento grid, marquee, sticky stacking cards, with when to use each, prompt wording, and mobile/reduced-motion fallbacks. Use for landing sections, feature blocks, logo rows, and storytelling.
 ---
 
 # Named Layout Patterns

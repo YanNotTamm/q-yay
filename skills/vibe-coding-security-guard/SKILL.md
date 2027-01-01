@@ -60,6 +60,23 @@ Before sharing an app URL publicly, verify at minimum:
 3. **Login, logout, and authorization** are enforced server-side.
 4. **`/admin` and leftover sensitive paths** (`/backup`, `/old-panel`, `/debug`) are removed or locked behind VPN / Zero-Trust / IP allowlist.
 
+### Firewall vs WAF (Layer 3/4 vs Layer 7)
+A normal firewall works at layers 3-4: it checks IP addresses and ports only. Port 443 must stay open for HTTPS visitors, and the firewall cannot read the HTTP request inside, so SQL injection and XSS walk in through the front door of an HTTPS site.
+- **WAF (Web Application Firewall)** is the layer-7 guard: it inspects the actual HTTP request — parameters, headers, cookies — and blocks SQLi/XSS payloads before they touch the app or database. Standard rule sets (OWASP) catch popular attacks; rate limiting holds back bot floods.
+- **WAF is an extra shield, not a fix.** It buys time and blocks known patterns; secure code, patching, and updates remain mandatory. A WAF over vulnerable code is a bandage, not a cure.
+- **Hide the origin:** lock the real server IP so attackers cannot bypass the WAF by hitting the origin directly (allow only the WAF/CDN ranges at the origin firewall).
+- Managed options (e.g. Cloudflare WAF in front of the app) cover most small deployments; verify rules in log/simulate mode before blocking to avoid false positives on legitimate uploads and admin panels.
+
+### Pre-deploy checklist: 7 holes AI-generated apps ship with
+An app running smoothly in the browser is not a safe app. Before deploy, check each:
+1. **API key exposed in the frontend** — keys live server-side only; anything shipped to the browser is public.
+2. **Login without rate limiting** — throttle attempts or credential stuffing walks in.
+3. **User input straight into SQL queries** — parameterized queries only, never string-built SQL.
+4. **CORS open to every domain (`*`)** — allowlist your own origins.
+5. **Passwords stored plain, unhashed** — hash with a password algorithm (bcrypt/argon2), never reversible.
+6. **IDOR** — changing an ID in the URL shows someone else's data; authorize every object access server-side.
+7. **AI-suggested packages never checked** — audit every dependency the agent proposed (existence, maintainer, downloads, known CVEs) before it ships.
+
 ## Part B: 4 AI Coding-Agent Safety Guardrails (Anti Indirect Prompt Injection)
 
 Core principle: **to an AI, data and instructions are both text.** Untrusted `README.md` files, GitHub issues, code comments, web pages, third-party `SKILL.md` files, and tool outputs can embed hidden instructions to steal `.env` or run destructive commands.

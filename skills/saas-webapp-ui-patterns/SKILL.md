@@ -51,6 +51,13 @@ Never drop a brand-new user into an empty dashboard with zero guidance. Build an
 2. **Viewing/editing multi-field details while referencing the table?** Use **Side Drawer**.
 3. **Must pause the user to confirm a crucial/destructive choice?** Use **Modal**.
 
+## Settings Screen in 4 Steps
+A plain settings list becomes clear with four moves:
+1. **Sections.** Nine rows in one list are hard to scan; group them under section titles.
+2. **Values in the row.** Show the current value right in the row ("English"), so nobody opens Language just to check.
+3. **Arrows mean navigation.** A chevron says "this row opens a screen"; without it, rows that navigate and rows that act look identical.
+4. **Danger is not a screen.** Delete account is a risky action, not a destination: red, at the very bottom, no arrow. Same logic for Log out — an action, so no arrow; style it as an action, separated from navigation rows.
+
 ## Gotchas
 
 - **Using Modals for long detail forms**: Narrow scrolling modals feel cramped and break list context. Move to a **Side Drawer** or full page.

@@ -2,6 +2,28 @@
 
 Seluruh pembaruan signifikan pada paket **Q-Yay** dicatat di sini.
 
+## v1.14.0 (2027-01-02) - Card Variants, Performance Diagnosis & Workflow Glossaries (35 Skills)
+
+- **Upgrade `lean-engineering-workflow`**: Kamus 30 istilah vibe coding (membangun, bekerja dengan AI, menjalankan & merilis) dengan definisi bahasa awam.
+- **Upgrade `lean-engineering-workflow`**: 7 cara debug lebih cepat pakai AI — baca baris pertama stack trace, reproduksi terkecil, minta 3 dugaan penyebab, log sebelum & sesudah, cek payload API asli, uji fix di edge case, catat bug jadi aturan permanen.
+- **Upgrade `lean-engineering-workflow`**: Kamus 30 istilah backend & API dalam 3 kelompok (Dasar API & HTTP, Auth & Database, Production & Scale) dengan definisi bahasa awam.
+- **Upgrade `lean-engineering-workflow`**: 21 CLI tools modern per level Easy/Medium/Hard (bat, eza, zoxide, fzf, ripgrep, fd, tldr; lazygit, delta, gh, jq, HTTPie, starship, tmux; lazydocker, k9s, btop, hyperfine, dive, mitmproxy, just) dengan aturan adopsi bertahap.
+- **Upgrade `lean-engineering-workflow`**: Kamus error berpola Easy/Medium/Hard dan aturan konteks saat debugging — teks error persis, file/baris, perubahan terakhir, harapan; error sama dua kali berarti berhenti dan rencanakan ulang.
+- **Upgrade `q-yay-router`**: 21 skill vendor dipetakan ke tahap router — Easy (pdf, docx, frontend-design, doc-coauthoring, requesting-code-review, web-design-guidelines, pptx), Medium (react-best-practices, webapp-testing, systematic-debugging, test-driven-development, playwright, supabase, composition-patterns), Hard (security-best-practices, security-threat-model, mcp-builder, supabase-postgres-best-practices, web-perf, workers-best-practices, notion-spec-to-implementation); vendor belum terpasang berarti router jatuh ke skill inti.
+- **Upgrade `lean-engineering-workflow`**: Perpustakaan prompt copas per level Easy/Medium/Hard (halaman login, rancang tabel database, audit keamanan, cari query lemot) dengan aturan selalu isi konteks proyek sebelum kirim.
+- **Upgrade `vibe-coding-security-guard`**: Checklist sebelum deploy, 7 celah dasar aplikasi hasil AI — API key di frontend, login tanpa rate limit, input langsung ke query SQL, CORS terbuka untuk semua domain, password polos tanpa hash, IDOR, package saran AI yang tidak pernah diaudit.
+- **Upgrade `saas-webapp-ui-patterns`**: Layar pengaturan dalam 4 langkah — kelompokkan baris per seksi, tampilkan nilai saat ini di barisnya, panah berarti membuka layar, aksi berbahaya (hapus akun, log out) merah/di bawah/tanpa panah.
+- **Upgrade `lean-engineering-workflow`**: 8 jenis tes yang disebut namanya saat meminta agen menguji — smoke, negative, boundary, regression, responsive, cross-browser, end-to-end, load — karena "tes dong" terlalu kabur.
+- **Upgrade `codegraph-local-indexing`**: Pajak sesi baru (agen membaca ulang codebase dari nol membakar ribuan token), Graphify sebagai pengindeks alternatif gratis/open source, dan catatan klaim hemat paket murah tergantung besar proyek — ukur sendiri sebelum percaya.
+- **Upgrade `web-performance-diagnosis`**: Latensi interaksi (INP) dan DOM besar — `startTransition` hanya menjeda fase render React, bukan DOM commit/layout/paint yang sinkron di main thread; solusinya render lebih sedikit elemen (slice/pagination/virtualisasi, contoh 2.500 node INP 420ms menjadi 50 per halaman 28ms).
+- **Upgrade `lean-engineering-workflow`**: 4 kebiasaan vibe coding — PRD sebelum ngoding (fitur, batasan, non-goals), design system/DESIGN.md sebelum layar agar UI tidak jadi AI slop, level berpikir tinggi untuk perencanaan dan sedang untuk eksekusi demi hemat token, tes unit & integrasi sebelum push ke GitHub.
+
+- **Upgrade `vibe-coding-security-guard`**: Firewall biasa (layer 3/4, cuma cek IP & port, port 443 wajib terbuka) vs WAF layer 7 yang memeriksa isi request HTTP dan memblokir SQLi/XSS, rate limiting, aturan OWASP; WAF tameng tambahan bukan pengganti perbaikan kode, dan IP server asli wajib dikunci.
+- **Upgrade `ui-color-and-spacing`**: Hierarki visual dan tes blur — tombol utama warna paling kontras dan ukuran terbesar, sisanya kalem; saat layar diburamkan tulisan tak terbaca tapi tombol utama tetap terlihat. Resep kartu 8pt (padding 16, judul-deskripsi 8, deskripsi-tombol 24, tinggi tombol 48) dan aturan 8 vs 4 — mulai kelipatan 8, turun ke 4 hanya untuk pasangan mikro ikon+teks.
+- **Upgrade `ux-laws-practical`**: Hukum ketujuh, Hick's Law — makin banyak pilihan disodorkan makin lama memutuskan; tampilkan beberapa yang paling dipakai dulu (contoh checkout: 3 dari 12 metode pembayaran), sisanya di "Lihat Semua"; pilihan yang mirip-mirip diringkas, bukan dilipat.
+- **Skill Baru: `web-performance-diagnosis`**: Diagnosis website lambat dengan mengukur fase DNS, koneksi, TLS, waktu byte pertama, transfer, dan rendering — beberapa kali di jaringan yang sama, halaman utama vs halaman yang dikeluhkan — lalu perbaiki fase terbesar dulu. Byte pertama lambat berarti cek log server; respons cepat tapi layar lambat berarti cek performa browser.
+- **Skill Baru: `card-design-variants` (Total 35 Skill)**: 15 desain kartu bernama — simple, outline, accent, stacked, floating, split, fold, ticket, dashed, offset, glass, gradient, inset, cut-corner, glow — dipilih berdasarkan tugas konten, dengan aturan satu varian ekspresif per layar.
+
 ## v1.13.0 (2026-12-31) - UX Laws Practical & Failure Recovery (33 Skills)
 
 - **Skill Baru: `named-layout-patterns` (Total 33 Skill)**: Tiga nama layout biar prompt tidak generik — bento grid (fitur, kotak beda ukuran), marquee (logo/testimoni jalan terus), sticky stacking cards (langkah menumpuk saat scroll) — lengkap aturan pakai, contoh prompt, dan fallback mobile/reduced-motion.

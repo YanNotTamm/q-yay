@@ -1,11 +1,11 @@
 ---
 name: ux-laws-practical
-description: Apply six practical UX laws (Closure, Figure & Ground, Banner Blindness, Parkinson's Law, Uniform Connectedness, Choice Overload) as concrete UI checks with measurable targets. Use when designing or auditing lists, modals, alerts, forms, steppers, and option screens.
+description: Apply seven practical UX laws (Closure, Figure & Ground, Banner Blindness, Parkinson's, Uniform Connectedness, Choice Overload, Hick's) as concrete UI checks with measurable targets. Use when designing or auditing lists, modals, forms, and option screens.
 ---
 
 # UX Laws (Practical)
 
-Six laws, each as a testable UI rule. Numbers below are demonstration targets, not universal constants — treat them as starting targets, verify on the real screen.
+Seven laws, each as a testable UI rule. Numbers below are demonstration targets, not universal constants — treat them as starting targets, verify on the real screen.
 
 ## 1. Law of Closure — let the next card peek
 The eye completes cut-off shapes. A list that fills the screen exactly looks finished, so users stop scrolling.
@@ -38,6 +38,12 @@ In the classic jam study cited, 24 options converted 3% of stoppers; 6 options c
 - **Rule:** Show a small curated set first (around 3-6), hide the rest behind "see all"/search/filters. Applies to menus, plans, categories, and action sheets.
 - **Check:** Any screen presenting >6 equal-weight choices at once needs a default recommendation, grouping, or progressive disclosure.
 
+## 7. Hick's Law — few shown first, the rest behind "see all"
+Decision time grows with the number of choices presented at once. Checkout screens prove it: marketplaces with 12 payment methods show only 3 upfront (e.g. QRIS, e-wallet, PayLater); the rest sit behind "Lihat Semua" (see all). Twelve rows force up-down scanning even though users pick the same few every time.
+- **Rule:** When all options are genuinely needed, show the few most-used first and fold the rest behind an explicit "see all". Order by real usage, and remember the user's last choice as the default.
+- **Rule:** When options are merely similar (e.g. 7 subscription tiers), do not fold — consolidate with the team toward ~3 meaningfully different tiers.
+- **Check:** Count equal-weight options visible before any tap. More than ~5 without grouping, ordering by usage, or a see-all fold is a defect. Distinguish from Choice Overload (#6): overload is about willingness to choose at all; Hick's is about time to decide among presented options.
+
 ## Audit pass
 For each screen, mark Lulus/Gagal/Tidak berlaku with on-screen evidence:
 1. Rail/list peek visible at rest?
@@ -46,3 +52,4 @@ For each screen, mark Lulus/Gagal/Tidak berlaku with on-screen evidence:
 4. Derivable fields prefilled; keystroke count minimal?
 5. Sequence steps connected by a line?
 6. First-screen choices ≤6 or progressively disclosed?
+7. Many needed options folded behind "see all" with most-used first; similar options consolidated instead of folded?

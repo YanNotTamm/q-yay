@@ -50,6 +50,15 @@ For feature-complete dashboards/apps that look visually noisy (rainbow buttons, 
 | 5 | **Thumb Clearance (Touch Ergonomics)** | Primary button height `48px` (min `44px`), gap between adjacent buttons `>= 8px` (`8px` or `12px`) | Prevents *fat-finger* mis-taps on phones |
 | 6 | **Concentric Corner Radius** | Outer card and inner image/element must **not** share the same radius: **`R_inner = R_outer - padding`** (e.g., `24px` card, `8px` padding -> `16px` inner image) | Corners stay concentric with zero awkward diagonal gap |
 
+### Worked card recipe (8pt)
+A messy card with feeling-based gaps (13 / 10 / 19) cleans up to: card padding **16**, title-to-description **8**, description-to-button **24**, button height **48**. Audit any card by reading its four numbers; if none is a multiple of 8, it was spaced by feeling.
+- **8 vs 4:** start with multiples of 8 (6 choices, hard to go wrong). Drop to 4 only for micro pairs like icon + small text where 8 feels too far. A full 4pt scale doubles the choices (12) and demands discipline; adopt it deliberately, not by drift.
+
+### Visual hierarchy & the blur test
+Hierarchy means deciding what is seen first: the primary action gets the most contrasting color and the largest size; secondary actions stay present but muted (marketplace product pages: Chat and Cart sit quiet, Buy Now burns). All buttons same color and size = no primary action, and users mis-tap.
+- **Blur test:** blur the frame (Figma layer blur, or squint / shrink to thumbnail). Text should become unreadable while the primary button still reads as the obvious hotspot. If you cannot tell which button is primary while blurred, fix color and size before anything else. Familiarity blindness makes this check necessary — you have stared at your own screen too long to judge it fresh.
+- One primary per screen section; two burning buttons cancel each other out.
+
 ## Part C: 3 Micro-Polish Details (Cheap -> Premium)
 
 The exact same layout looks cheap or premium based on three micro-details (alongside *Tinted Neutrals* and *Concentric Corner Radius*):

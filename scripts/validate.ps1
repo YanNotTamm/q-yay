@@ -6,7 +6,7 @@
 
 param(
     [int]$MaxDescChars = 260,
-    [int]$MaxTotalDescChars = 5500
+    [int]$MaxTotalDescChars = 6500
 )
 
 $ErrorActionPreference = "Stop"

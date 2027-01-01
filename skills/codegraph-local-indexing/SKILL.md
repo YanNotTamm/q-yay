@@ -27,6 +27,12 @@ Index a repository once into a 100% local SQLite knowledge graph (functions, cal
    - Run `cd <project-dir> && codegraph init`.
    - Creates local `.codegraph/` and enables *auto-sync* (file watcher updates the graph on edits/deletes).
 
+## Why index once (the session-restart tax)
+Every new agent session otherwise re-reads the codebase from zero, burning thousands of tokens before the first real question. Indexing once into a knowledge graph turns later sessions into map lookups. Marketing claims like "a $20 plan that feels like $200" depend on project size — the saving is real on medium/large repos and negligible on small ones; measure token spend before/after on your own repo instead of trusting the slogan.
+- **Alternative indexer: Graphify** (free, open source, Apache-2.0). Scans a project once — code plus docs, SQL schemas, configs, PDFs — and builds a queryable knowledge graph in `graphify-out/` (`graph.html` clickable map, `GRAPH_REPORT.md`, `graph.json`). Code is parsed locally with tree-sitter AST: deterministic, every edge explained, no vector store, no LLM, nothing leaves the machine; semantic coverage of docs/media needs a model/API key.
+- **Works across agents, not one vendor:** one install registers the `/graphify` skill for Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot, OpenCode, Aider, Antigravity, and 20+ assistants on macOS/Linux/Windows. Install: `uv tool install graphifyy` (PyPI package has a double y; other `graphify*` packages are unaffiliated), then `graphify install` (add `--platform codex` etc. per agent, `--project` to install into the repo). Needs Python 3.11.5-3.14. Hooks can nudge the agent to query the graph before grep/read.
+- Same principle as CodeGraph; pick one indexer per repo, audit the tool before running it, and never install third-party code without the owner's permission.
+
 ## Agent Workflow When `.codegraph/` Exists
 
 1. **Query the graph first**: Before running broad `grep`/`cat` sweeps, call CodeGraph MCP tools to locate symbol definitions, callers, import chains, and route handlers.
