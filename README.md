@@ -7,16 +7,16 @@
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/English-Active-0EA5E9?style=for-the-badge" alt="English (Active)" /></a>
   <a href="README.id.md"><img src="https://img.shields.io/badge/Bahasa_Indonesia-Baca_ID-1E293B?style=for-the-badge" alt="Baca dalam Bahasa Indonesia" /></a>
-  <img src="https://img.shields.io/badge/Version-v1.14.0-10B981?style=for-the-badge" alt="Version v1.14.0" />
+  <img src="https://img.shields.io/badge/Version-v1.15.0-10B981?style=for-the-badge" alt="Version v1.15.0" />
 </p>
 
 **Q-Yay (Quality Your Agents Yield)** — **All-in-One, Cross-Agent AI Coding Skills Pack** following the open **Agent Skills (`SKILL.md`)** standard. Built to install once and work across major AI coding agents (**Claude Code**, **OpenAI Codex CLI**, **Gemini CLI**, **Antigravity IDE**, **Cursor**, **Windsurf**, **OpenCode**, **GitHub Copilot**, and `~/.agents/skills`), guided by **anti-bloat**, **zero duplication**, and **production-ready** principles.
 
 ---
 
-## What's New in v1.14.0 (Since v1.2.0)
+## What's New in v1.15.0 (Since v1.2.0)
 
-**Q-Yay** holds **35 core skills** (`q-yay-router` + 34 sibling skills), **5 deep reference blueprints**, **5 runnable HTML login/OTP templates**, and **zero-dependency validation scripts**.
+**Q-Yay** holds **38 core skills** (`q-yay-router` + 37 sibling skills), **5 deep reference blueprints**, **5 runnable HTML login/OTP templates**, and **zero-dependency validation scripts**.
 
 - **3 New Research, Media & Distribution Skills + 3 Vendor Submodules (`v1.10.0`)**:
   - Added `web-research-specialist` (5-phase research workflow, 4-tier source authority, triangulation, recency/version stamps, zero fabricated URLs/claims).
@@ -90,12 +90,12 @@ The wizard clears the screen, shows the Q-Yay logo, lets you pick **English** or
 | Goal | macOS / Linux / Git Bash | Windows (CMD / PowerShell) |
 | :--- | :--- | :--- |
 | Zero-Bloat (`q-yay-router` only) | `./install.sh --lang en --router-only` | `.\install.cmd -Lang en -RouterOnly` |
-| Install all 35 core skills | `./install.sh --lang en --yes` | `.\install.cmd -Lang en -Yes` |
+| Install all 38 core skills | `./install.sh --lang en --yes` | `.\install.cmd -Lang en -Yes` |
 | Install into one project folder | `./install.sh --project /path/to/app --router-only` | `.\install.cmd -Project C:\path\to\app -RouterOnly` |
 | Install specific skills only | `./install.sh q-yay-router lean-engineering-workflow` | `.\install.cmd q-yay-router lean-engineering-workflow` |
 | Also download 24 `vendor-skills/` repos | `./install.sh --with-vendor` | `.\install.cmd -WithVendor` |
 | Update repo & link new skills | `./install.sh --update` | `.\install.cmd -Update` |
-| List all 35 skills | `./install.sh --list` | `.\install.cmd -List` |
+| List all 36 skills | `./install.sh --list` | `.\install.cmd -List` |
 | Uninstall Q-Yay cleanly | `./install.sh --uninstall` | `.\install.cmd -Uninstall` |
 
 *Prefer invoking PowerShell directly?* Replace `.\install.cmd` with `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1`.
@@ -128,7 +128,7 @@ With [`skills/q-yay-router/SKILL.md`](skills/q-yay-router/SKILL.md), in any proj
 
 > **"Use q-yay-router to build feature X"**
 
-The agent automatically identifies the development stage and opens only the **1–3 most relevant skill directories (`skills/`) & upstream assets (`vendor-skills/`)**, keeping context lean and focused.
+The agent automatically identifies the development stage and opens the **most relevant skill directories for each stage, flexibly (`skills/`) & upstream assets (`vendor-skills/`)**, keeping context lean and focused.
 
 Quick example prompts:
 - *"Use q-yay-router to design a secure checkout & payment flow."*
@@ -141,7 +141,7 @@ Quick example prompts:
 
 | No | Skill Name | Category | Primary Focus |
 | :--- | :--- | :--- | :--- |
-| 00 | `q-yay-router` | Orchestrator / Router | Master orchestrator & directory map (17 dev stages) that automatically opens the 1–3 most relevant skills in `skills/` and assets in `vendor-skills/` |
+| 00 | `q-yay-router` | Orchestrator / Router | Master orchestrator & directory map (17 dev stages) that automatically opens the most relevant skills per stage, flexibly in `skills/` and assets in `vendor-skills/` |
 | 01 | `mobile-app-feel-ui` | Frontend / Mobile UI | 12 mobile app patterns + **6 animated bottom tab bar blueprints** (Sliding Pill, Liquid Bulge, Floating Notch, Icon Fill, Expanding Label, Bubble Float), safe-area & `100dvh` |
 | 02 | `premium-web-effects` | Frontend / Polish & Motion | 16 micro-interaction & tactile effects, **8 copy-paste button styles** (Soft UI, Glassmorphism, Neo-brutalism, Claymorphism, AI Gradient Border, Tactile 3D, Ghost Fill, Retro Pixel), *Scroll Pinning*, *Parallax*, plus Vanta.js, Rough Notation & Lottie |
 | 03 | `ux-handoff-checklist` | UX / Usability & Audit | 4 UX Laws (Jakob, Fitts, Proximity, Miller), borderless separation, sign-up/form input ergonomics (`48px` height, mark `(Optional)` only), 3-pillar error handler, AI-UI polish, & 5 Settings rules |

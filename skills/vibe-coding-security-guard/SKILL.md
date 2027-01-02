@@ -77,6 +77,9 @@ An app running smoothly in the browser is not a safe app. Before deploy, check e
 6. **IDOR** — changing an ID in the URL shows someone else's data; authorize every object access server-side.
 7. **AI-suggested packages never checked** — audit every dependency the agent proposed (existence, maintainer, downloads, known CVEs) before it ships.
 
+### SSH tarpit (Endlessh pattern)
+Bots brute-forcing SSH can be stalled before login: the SSH protocol lets the server send a banner first, and a tarpit like Endlessh (free, open source) sends one line every ~10 seconds, forever — compliant bots wait and never reach password guessing; one bot reportedly stayed stuck nearly 8 days. Honest limits: from 121k logged connections, half disconnected within 17 seconds, so it wastes bot time, it does not protect you. Real SSH stays key-only with password login disabled; the tarpit is a decoy port, never a replacement for hardening.
+
 ## Part B: 4 AI Coding-Agent Safety Guardrails (Anti Indirect Prompt Injection)
 
 Core principle: **to an AI, data and instructions are both text.** Untrusted `README.md` files, GitHub issues, code comments, web pages, third-party `SKILL.md` files, and tool outputs can embed hidden instructions to steal `.env` or run destructive commands.

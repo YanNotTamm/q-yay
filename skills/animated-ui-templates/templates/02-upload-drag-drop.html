@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02 — Neumorphic Drag & Drop Upload (@uixalamin75)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(180deg,#f8fafc 0%,#cbd5e1 100%);font-family:'Inter',sans-serif;overflow:hidden}
+@keyframes pulseRing{0%{transform:scale(1);opacity:.65}100%{transform:scale(1.48);opacity:0}}
+@keyframes checkPop{0%{transform:scale(.4) rotate(-18deg);opacity:0}65%{transform:scale(1.16) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+.wrap{width:360px;max-width:100%;display:flex;flex-direction:column;align-items:center;position:relative;user-select:none}
+.dial-box{position:relative;width:214px;height:214px;display:grid;place-items:center}
+.halo{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(0,184,255,.55);opacity:0;pointer-events:none}
+.halo.blast{animation:pulseRing .9s cubic-bezier(.16,1,.3,1) forwards}
+.dial{width:214px;height:214px;border-radius:50%;background:linear-gradient(145deg,#c4cfdc,#f1f5f9);box-shadow:inset 9px 9px 20px rgba(100,116,139,.38),inset -9px -9px 20px rgba(255,255,255,.95),0 22px 44px rgba(15,23,42,.12);display:grid;place-items:center;position:relative;cursor:pointer;transition:box-shadow .35s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.dial.over{box-shadow:0 0 55px rgba(0,194,255,.65),inset 6px 6px 14px rgba(14,165,233,.35);transform:scale(1.05)}
+.dial.done{box-shadow:0 0 60px rgba(0,194,255,.5),0 20px 44px rgba(14,165,233,.2)}
+.ring-svg{position:absolute;inset:0;width:214px;height:214px;transform:rotate(-90deg)}
+.track{fill:none;stroke:rgba(148,163,184,.25);stroke-width:18}
+.prog{fill:none;stroke:#00B8FF;stroke-width:18;stroke-linecap:round;stroke-dasharray:565;stroke-dashoffset:565;filter:drop-shadow(0 0 10px rgba(0,184,255,.75))}
+.knob{width:154px;height:154px;border-radius:50%;background:linear-gradient(145deg,#ffffff,#d5dde6);box-shadow:12px 12px 26px rgba(100,116,139,.35),-8px -8px 22px rgba(255,255,255,.98);display:grid;place-items:center;position:relative;z-index:2;transition:transform .25s}
+.inner{width:102px;height:102px;border-radius:50%;background:linear-gradient(145deg,#dfe6ee,#f8fafc);box-shadow:inset 4px 4px 10px rgba(100,116,139,.18),inset -4px -4px 10px rgba(255,255,255,.95);display:grid;place-items:center;color:#64748b}
+.check-anim{animation:checkPop .45s cubic-bezier(.34,1.56,.64,1) forwards}
+.status{margin-top:28px;font-size:12px;font-weight:800;letter-spacing:.16em;color:#475569;text-transform:uppercase;min-height:20px;transition:color .25s}
+.status.active{color:#0284c7}
+.files{display:flex;gap:16px;margin-top:28px;position:relative;z-index:4}
+.file{width:80px;text-align:center;cursor:grab;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .45s}
+.file:hover{transform:translateY(-8px) rotate(-2deg)}
+.fcard{width:76px;height:90px;border-radius:15px;background:#fff;box-shadow:0 12px 24px rgba(15,23,42,.14);padding:8px;display:flex;flex-direction:column;justify-content:space-between;margin:0 auto 6px;border:2px solid #fff}
+.file.fly-l{transform:translate(94px,-190px) scale(.72) rotate(-14deg);opacity:0}
+.file.fly-c{transform:translate(0,-195px) scale(.76) rotate(4deg);opacity:0}
+.file.fly-r{transform:translate(-94px,-190px) scale(.72) rotate(14deg);opacity:0}
+.bar{margin-top:22px;display:flex;gap:8px}
+.pill{background:rgba(255,255,255,.78);backdrop-filter:blur(8px);border:1px solid rgba(15,23,42,.08);color:#334155;border-radius:99px;padding:7px 14px;font-size:11px;font-weight:700;cursor:pointer}
+.pill.on{background:#0284c7;color:#fff;border-color:#0284c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="dial-box">
+    <div class="halo" id="halo"></div>
+    <div class="dial" id="dial">
+      <svg class="ring-svg" viewBox="0 0 214 214">
+        <circle class="track" cx="107" cy="107" r="90"/>
+        <circle class="prog" id="prog" cx="107" cy="107" r="90"/>
+      </svg>
+      <div class="knob"><div class="inner" id="icon"></div></div>
+    </div>
+  </div>
+  <div class="status" id="status">DROP FILES HERE</div>
+  <div class="files" id="files">
+    <div class="file" id="f1" draggable="true">
+      <div class="fcard" style="transform:rotate(-5deg)">
+        <div style="display:flex;gap:3px;align-items:flex-end;height:40px;justify-content:center">
+          <span style="width:7px;height:14px;background:#fca5a5;border-radius:2px"></span>
+          <span style="width:7px;height:25px;background:#f87171;border-radius:2px"></span>
+          <span style="width:7px;height:36px;background:#ef4444;border-radius:2px"></span>
+        </div>
+        <span style="background:#ef4444;color:#fff;font-size:8px;font-weight:800;padding:2px 5px;border-radius:4px;align-self:flex-start">PDF</span>
+      </div>
+      <div style="font-size:10px;font-weight:700;color:#475569">invoice.pdf</div>
+      <div style="font-size:9px;color:#94a3b8">1.1 MB</div>
+    </div>
+    <div class="file" id="f2" draggable="true">
+      <div class="fcard" style="background:linear-gradient(180deg,#4c1d95 0%,#c084fc 38%,#fb923c 68%,#1e1b4b 100%)">
+        <div style="width:18px;height:18px;border-radius:50%;background:#fef08a;margin:28px auto 0;box-shadow:0 0 14px #fde047"></div>
+      </div>
+      <div style="font-size:10px;font-weight:700;color:#475569">sunset.jpg</div>
+      <div style="font-size:9px;color:#94a3b8">4.2 MB</div>
+    </div>
+    <div class="file" id="f3" draggable="true">
+      <div class="fcard" style="background:linear-gradient(145deg,#3b0764,#6d28d9);color:#fff;transform:rotate(5deg)">
+        <div style="width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.75);display:grid;place-items:center;margin:15px auto 0;font-size:11px">▶</div>
+        <div style="display:flex;justify-content:space-between;font-size:7px;opacity:.85"><span>MP4</span><span>0:24</span></div>
+      </div>
+      <div style="font-size:10px;font-weight:700;color:#475569">teaser.mp4</div>
+      <div style="font-size:9px;color:#94a3b8">18.4 MB</div>
+    </div>
+  </div>
+  <div class="bar">
+    <button class="pill on" id="btn-auto">● Auto Loop Demo</button>
+    <button class="pill" id="btn-run">▶ Upload Now</button>
+  </div>
+</div>
+<script>
+const dial = document.getElementById('dial');
+const prog = document.getElementById('prog');
+const status = document.getElementById('status');
+const icon = document.getElementById('icon');
+const halo = document.getElementById('halo');
+const f1 = document.getElementById('f1'), f2 = document.getElementById('f2'), f3 = document.getElementById('f3');
+const autoBtn = document.getElementById('btn-auto');
+const cloudSvg = '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V8"/><path d="m9 11 3-3 3 3"/><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/></svg>';
+const checkSvg = '<svg class="check-anim" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#00A8F3" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+let autoLoop = true, busy = false, raf = null, seqTimers = [];
+function clearSeq(){ seqTimers.forEach(clearTimeout); seqTimers = []; if(raf) cancelAnimationFrame(raf); }
+
+function resetView(){
+  dial.classList.remove('over','done');
+  halo.classList.remove('blast');
+  prog.style.strokeDashoffset = 565;
+  status.textContent = 'DROP FILES HERE';
+  status.classList.remove('active');
+  icon.innerHTML = cloudSvg;
+  f1.classList.remove('fly-l'); f2.classList.remove('fly-c'); f3.classList.remove('fly-r');
+}
+
+function runSequence(){
+  if(busy) return;
+  busy = true;
+  clearSeq();
+  resetView();
+  // Step 1: hover + fly cards into dial
+  seqTimers.push(setTimeout(()=>{
+    dial.classList.add('over');
+    status.textContent = 'RELEASE TO UPLOAD';
+    status.classList.add('active');
+    f1.classList.add('fly-l'); f2.classList.add('fly-c'); f3.classList.add('fly-r');
+  }, 300));
+  // Step 2: smooth 60fps ring sweep 0 -> 100%
+  seqTimers.push(setTimeout(()=>{
+    dial.classList.remove('over');
+    status.textContent = 'UPLOADING...';
+    const t0 = performance.now(), dur = 1650;
+    function tick(now){
+      const k = Math.min(1, (now - t0) / dur);
+      const ease = k < .5 ? 2*k*k : 1 - Math.pow(-2*k+2, 2)/2;
+      prog.style.strokeDashoffset = (565 - 565 * ease).toFixed(1);
+      if(k < 1){ raf = requestAnimationFrame(tick); }
+      else {
+        dial.classList.add('done');
+        halo.classList.remove('blast'); void halo.offsetWidth; halo.classList.add('blast');
+        status.textContent = 'UPLOADED';
+        icon.innerHTML = checkSvg;
+        seqTimers.push(setTimeout(()=>{
+          busy = false;
+          resetView();
+          if(autoLoop) seqTimers.push(setTimeout(runSequence, 1100));
+        }, 1800));
+      }
+    }
+    raf = requestAnimationFrame(tick);
+  }, 900));
+}
+
+autoBtn.addEventListener('click', ()=>{
+  autoLoop = !autoLoop;
+  autoBtn.classList.toggle('on', autoLoop);
+  autoBtn.textContent = autoLoop ? '● Auto Loop Demo' : '○ Auto Loop Off';
+  if(autoLoop && !busy) runSequence();
+});
+document.getElementById('btn-run').addEventListener('click', ()=>{ if(!busy) runSequence(); });
+dial.addEventListener('dragover', e=>{ e.preventDefault(); dial.classList.add('over'); status.textContent='RELEASE TO UPLOAD'; status.classList.add('active'); });
+dial.addEventListener('dragleave', ()=>{ dial.classList.remove('over'); });
+dial.addEventListener('drop', e=>{ e.preventDefault(); autoLoop=false; autoBtn.classList.remove('on'); autoBtn.textContent='○ Auto Loop Off'; busy=false; runSequence(); });
+[dial, f1, f2, f3].forEach(el=>el.addEventListener('click', ()=>{ if(!busy) runSequence(); }));
+icon.innerHTML = cloudSvg;
+setTimeout(runSequence, 600);
+</script>
+</body>
+</html>

@@ -14,9 +14,9 @@
 
 ---
 
-## Yang Baru di v1.14.0 (Sejak v1.2.0)
+## Yang Baru di v1.15.0 (Sejak v1.2.0)
 
-**Q-Yay** memuat **35 skill inti** (`q-yay-router` + 34 skill pendamping), **5 blueprint referensi mendalam**, **5 template HTML login/OTP siap jalan**, dan **skrip validator tanpa dependensi**.
+**Q-Yay** memuat **38 skill inti** (`q-yay-router` + 37 skill pendamping), **5 blueprint referensi mendalam**, **5 template HTML login/OTP siap jalan**, dan **skrip validator tanpa dependensi**.
 
 - **3 Skill Baru Riset, Media & Distribusi + 3 Submodule Vendor (`v1.10.0`)**:
   - Menambahkan `web-research-specialist` (alur kerja riset 5 fase, hierarki otoritas sumber 4-tier, triangulasi, penandaan tanggal/versi, nol URL/klaim karangan).
@@ -90,12 +90,12 @@ Wizard akan membersihkan layar, menampilkan logo Q-Yay, memberi pilihan **Englis
 | Kebutuhan | macOS / Linux / Git Bash | Windows (CMD / PowerShell) |
 | :--- | :--- | :--- |
 | Zero-Bloat (`q-yay-router` saja) | `./install.sh --lang id --router-only` | `.\install.cmd -Lang id -RouterOnly` |
-| Pasang semua 35 skill inti | `./install.sh --lang id --yes` | `.\install.cmd -Lang id -Yes` |
+| Pasang semua 38 skill inti | `./install.sh --lang id --yes` | `.\install.cmd -Lang id -Yes` |
 | Pasang khusus satu proyek | `./install.sh --project /path/to/app --router-only` | `.\install.cmd -Project C:\path\to\app -RouterOnly` |
 | Pasang skill tertentu saja | `./install.sh q-yay-router lean-engineering-workflow` | `.\install.cmd q-yay-router lean-engineering-workflow` |
 | Sekalian unduh 24 repo `vendor-skills/` | `./install.sh --with-vendor` | `.\install.cmd -WithVendor` |
 | Update repo & tautkan skill baru | `./install.sh --update` | `.\install.cmd -Update` |
-| Lihat daftar 35 skill | `./install.sh --list` | `.\install.cmd -List` |
+| Lihat daftar 38 skill | `./install.sh --list` | `.\install.cmd -List` |
 | Uninstall Q-Yay bersih | `./install.sh --uninstall` | `.\install.cmd -Uninstall` |
 
 *Ingin memanggil PowerShell langsung?* Ganti `.\install.cmd` dengan `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1`.
@@ -128,7 +128,7 @@ Dengan [`skills/q-yay-router/SKILL.md`](skills/q-yay-router/SKILL.md), di proyek
 
 > **"Pakai q-yay-router untuk bikin fitur X"**
 
-Agent akan otomatis mengenali tahap pengembangan lalu membuka hanya **1–3 direktori skill (`skills/`) & aset upstream (`vendor-skills/`) yang paling tepat**, sehingga konteks tetap ringan dan fokus.
+Agent akan otomatis mengenali tahap pengembangan lalu membuka **direktori skill yang paling tepat per tahap, secara fleksibel (`skills/`) & aset upstream (`vendor-skills/`) yang paling tepat**, sehingga konteks tetap ringan dan fokus.
 
 Contoh prompt singkat:
 - *"Pakai q-yay-router untuk merancang fitur checkout & pembayaran yang aman."*
@@ -141,7 +141,7 @@ Contoh prompt singkat:
 
 | No | Nama Skill | Kategori | Fokus Utama |
 | :--- | :--- | :--- | :--- |
-| 00 | `q-yay-router` | Orchestrator / Router | Master orchestrator & peta direktori (17 tahap dev) untuk otomatis membuka 1–3 skill di `skills/` dan aset di `vendor-skills/` yang paling relevan |
+| 00 | `q-yay-router` | Orchestrator / Router | Master orchestrator & peta direktori (17 tahap dev) untuk otomatis membuka skill yang paling relevan per tahap secara fleksibel di `skills/` dan aset di `vendor-skills/` yang paling relevan |
 | 01 | `mobile-app-feel-ui` | Frontend / Mobile UI | 12 pola aplikasi mobile + **6 blueprint animasi bottom tab bar** (Sliding Pill, Liquid Bulge, Floating Notch, Icon Fill, Expanding Label, Bubble Float), safe-area & `100dvh` |
 | 02 | `premium-web-effects` | Frontend / Polish & Animasi | 16 efek micro-interaction & taktil, **8 gaya tombol siap pakai** (Soft UI, Glassmorphism, Neo-brutalism, Claymorphism, AI Gradient Border, Tactile 3D, Ghost Fill, Retro Pixel), *Scroll Pinning*, *Parallax*, plus Vanta.js, Rough Notation & Lottie |
 | 03 | `ux-handoff-checklist` | UX / Usability & Audit | 4 UX Laws (Jakob, Fitts, Proximity, Miller), borderless separation, ergonomi form & input (`48px`, tandai `(Optional)` saja), 3-pilar error handler, polish UI buatan AI, & 5 aturan layar Settings |

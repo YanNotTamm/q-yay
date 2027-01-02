@@ -72,6 +72,9 @@ Use this **read-only** workflow whenever a project owner asks you to read the wh
 2. Present the **floorplan blueprint** (rooms, paths, connections, blind-spot flags, 5-line summary, open questions) in chat first.
 3. Wait for the owner's approval before creating or saving any standalone map/diagram file (e.g., `docs/APP_MAP.md` or Mermaid diagram).
 
+## Quick Repo Diagram (no agent needed)
+Changing one word in a public GitHub URL can render the repository structure as a diagram (public repos only). No AI agent is required — it is a hosted viewer trick. Useful for a first look at an unfamiliar repo before cloning; for private repos or deep understanding, use the local indexing tools above instead, and never paste private repo URLs into third-party viewers.
+
 ## Gotchas
 
 - **Assuming `codegraph install` indexes projects**: `codegraph install` only wires MCP config into agents. You must still run `codegraph init` inside each repo to build `.codegraph/`.

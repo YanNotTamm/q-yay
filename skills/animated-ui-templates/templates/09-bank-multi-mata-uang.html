@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>09 — Multi-Currency Wallet & Rolling Balance (@uixalamin75)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(145deg,#ecf5e8,#d8e8d1);font-family:'Inter',sans-serif}
+.phone{width:360px;max-width:100%;background:#0E1D15;border-radius:44px;border:6px solid #18181b;overflow:hidden;box-shadow:0 32px 70px rgba(0,0,0,.22)}
+.topcard{background:#fff;color:#111;border-bottom-left-radius:28px;border-bottom-right-radius:28px;padding:12px 18px 18px}
+.bal{font-size:40px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-bottom:14px;display:flex;align-items:baseline}
+.bal sup{font-size:18px;color:#71717a;font-weight:700;margin-left:2px}
+.curs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cur{background:#F5F4F0;border-radius:16px;padding:10px;font-size:11px;transition:transform .2s}
+.cur:hover{transform:translateY(-3px)}
+.shelf{padding:0 16px;max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.22,1,.36,1),padding .5s;display:flex;gap:10px}
+.shelf.open{max-height:80px;padding:14px 16px}
+.abtn{flex:1;border:none;border-radius:99px;padding:12px;font-size:12px;font-weight:800;cursor:pointer;transition:transform .15s}
+.abtn:active{transform:scale(.94)}
+.act{background:#fff;color:#111;border-top-left-radius:28px;border-top-right-radius:28px;padding:10px 18px 20px;margin-top:2px}
+.handle{width:42px;height:4px;border-radius:99px;background:#d4d4d8;margin:0 auto 12px;cursor:pointer}
+.tx{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f4f4f5;font-size:12px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="topcard">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;margin-bottom:12px"><span>9:41</span><div style="width:84px;height:22px;background:#111;border-radius:99px"></div><span>5G 100</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:36px;height:36px;border-radius:50%;background:#111;color:#D4F852;display:grid;place-items:center;font-weight:800;font-size:12px">AS</div>
+        <div><div style="font-size:10px;color:#71717a">Good morning</div><div style="font-size:13px;font-weight:700">Alex Smith</div></div>
+      </div>
+      <button id="btn-shelf" style="background:#f4f4f5;border:none;border-radius:99px;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer">Pull Actions ⇅</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:#71717a;margin-bottom:4px"><span>Total balance</span><span style="color:#16a34a;font-weight:700" id="week">+$331.29 this week</span></div>
+    <div class="bal" id="bal">$24,566<sup>40</sup></div>
+    <div class="curs">
+      <div class="cur"><div style="font-size:16px">🇺🇸</div><div style="color:#71717a;font-size:10px;margin-top:4px">USD</div><b id="usd">$6,176.00</b></div>
+      <div class="cur"><div style="font-size:16px">🇬🇧</div><div style="color:#71717a;font-size:10px;margin-top:4px">GBP</div><b>£7,180.00</b></div>
+      <div class="cur"><div style="font-size:16px">🇪🇺</div><div style="color:#71717a;font-size:10px;margin-top:4px">EUR</div><b>€7,495.05</b></div>
+    </div>
+  </div>
+  <div class="shelf" id="shelf">
+    <button class="abtn" id="btn-tr" style="background:#D4F852;color:#0E1D15">⇄ Transfer (-$120)</button>
+    <button class="abtn" id="btn-rq" style="background:#fff;color:#111">↙ Request (+$250)</button>
+  </div>
+  <div class="act">
+    <div class="handle" id="handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:14px">Activity</b><span style="font-size:11px;color:#71717a">See all</span></div>
+    <div id="txlist"></div>
+  </div>
+</div>
+<script>
+let total = 24566.40, usd = 6176.00, week = 331.29;
+let txs = [
+  {name:'Emma Johnson',sub:'Sent you money',amt:'+$42.00',time:'8:52 AM',pos:true},
+  {name:'Blue Kettle Coffee',sub:'Food and drink',amt:'-$6.40',time:'8:10 AM',pos:false}
+];
+const shelf = document.getElementById('shelf'), balEl = document.getElementById('bal');
+function fmt(n){ const p = n.toFixed(2).split('.'); return '$'+Number(p[0]).toLocaleString('en-US')+'<sup>'+p[1]+'</sup>'; }
+function rollTo(from, to){
+  const t0 = performance.now();
+  function step(now){
+    const k = Math.min(1, (now-t0)/650);
+    const ease = 1 - Math.pow(1-k, 3);
+    balEl.innerHTML = fmt(from + (to-from)*ease);
+    if(k<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function render(){
+  document.getElementById('usd').textContent = '$' + usd.toLocaleString('en-US',{minimumFractionDigits:2});
+  document.getElementById('week').textContent = (week>=0?'+':'-') + '$' + Math.abs(week).toFixed(2) + ' this week';
+  document.getElementById('txlist').innerHTML = txs.slice(0,4).map(t=>`<div class="tx"><div><b>${t.name}</b><div style="font-size:10px;color:#71717a">${t.sub}</div></div><div style="text-align:right"><b style="color:${t.pos?'#16a34a':'#111'}">${t.amt}</b><div style="font-size:10px;color:#71717a">${t.time}</div></div></div>`).join('');
+}
+function doRequest(){ const prev=total; total+=250; usd+=250; week+=250; txs.unshift({name:'Client Payment',sub:'Request fulfilled',amt:'+$250.00',time:'Just now',pos:true}); rollTo(prev,total); render(); }
+function doTransfer(){ const prev=total; total-=120; usd-=120; week-=120; txs.unshift({name:'Liam Carter',sub:'Instant transfer',amt:'-$120.00',time:'Just now',pos:false}); rollTo(prev,total); render(); }
+document.getElementById('btn-shelf').addEventListener('click', ()=>shelf.classList.toggle('open'));
+document.getElementById('handle').addEventListener('click', ()=>shelf.classList.toggle('open'));
+document.getElementById('btn-rq').addEventListener('click', doRequest);
+document.getElementById('btn-tr').addEventListener('click', doTransfer);
+render();
+// Choreographed video sequence on load: pull shelf down -> trigger Request +$250 odometer roll!
+setTimeout(()=>shelf.classList.add('open'), 700);
+setTimeout(()=>doRequest(), 1650);
+</script>
+</body>
+</html>

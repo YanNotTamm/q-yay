@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>06 — NOA Smart Home Controls (@uixalamin75)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(145deg,#e7e7e5,#d4d4d1);font-family:'Inter',sans-serif}
+.grid{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;max-width:680px}
+.card{width:306px;background:#F7F7F6;border-radius:36px;padding:22px;box-shadow:0 24px 50px rgba(0,0,0,.1),inset 0 1px 0 #fff;position:relative;overflow:hidden;color:#111;transition:background .5s ease}
+.head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;position:relative;z-index:2}
+.sunbtn{width:40px;height:40px;border-radius:50%;background:#fff;border:none;box-shadow:0 4px 12px rgba(0,0,0,.08);cursor:pointer;font-size:17px;transition:transform .25s}
+.sunbtn:hover{transform:rotate(45deg)}
+.slider{width:80px;margin:8px auto 12px;background:#efefed;border-radius:18px;padding:9px;display:flex;flex-direction:column;gap:6px;box-shadow:inset 2px 2px 6px rgba(0,0,0,.09);position:relative;z-index:2}
+.bar{height:13px;border-radius:6px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1);cursor:pointer;transition:all .25s}
+.bar.on{background:linear-gradient(90deg,#fde047,#f59e0b);box-shadow:0 0 14px rgba(245,158,11,.7)}
+.dome{height:102px;margin:0 -22px -22px;border-top-left-radius:190px 72px;border-top-right-radius:190px 72px;border-top:2px solid rgba(0,0,0,.08);display:flex;align-items:flex-end;justify-content:space-between;padding:14px 18px;gap:8px;position:relative;z-index:2;transition:background .5s}
+.plus{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.94);border:none;font-size:18px;cursor:pointer}
+.room{flex:1;background:#111;color:#fff;border:none;border-radius:99px;padding:12px 14px;font-size:10px;font-weight:800;letter-spacing:.08em;cursor:pointer}
+.knob{width:144px;height:144px;border-radius:50%;background:#fff;box-shadow:0 12px 28px rgba(0,0,0,.08),inset 0 0 0 8px #f5f5f4;display:grid;place-items:center;position:relative}
+.tbtn{width:36px;height:30px;border-radius:99px;border:1px solid #e7e5e4;background:#fff;cursor:pointer;font-weight:800}
+</style>
+</head>
+<body>
+<div class="grid">
+  <div class="card" id="lcard">
+    <div class="head">
+      <div><div style="font-size:12px;letter-spacing:.08em;color:#78716c">NOA</div><div style="font-size:17px;font-weight:800">LIGHT</div></div>
+      <button class="sunbtn" id="ltog">☀</button>
+    </div>
+    <div class="slider" id="bars"></div>
+    <div style="text-align:center;font-size:10px;font-weight:800;letter-spacing:.12em;color:#78716c;margin-bottom:18px">BRIGHTNESS <b id="bval" style="color:#111">0%</b></div>
+    <div class="dome" id="ldome">
+      <button class="plus" id="lup">+</button>
+      <button class="room" id="lroom">BEDSIDE LAMP 2 ↓</button>
+    </div>
+  </div>
+  <div class="card" id="tcard">
+    <div class="head">
+      <div><div style="font-size:12px;letter-spacing:.08em;color:#78716c">NOA</div><div style="font-size:17px;font-weight:800">THERMO</div></div>
+      <span style="font-size:10px;font-weight:700;color:#16a34a">• CONNECTED</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0 14px">
+      <div style="font-size:10px;color:#78716c;display:flex;flex-direction:column;gap:12px">
+        <div>AIR<b style="display:block;font-size:12px;color:#111">GOOD</b></div>
+        <div>HUMIDITY<b id="hum" style="display:block;font-size:12px;color:#111">44%</b></div>
+      </div>
+      <div class="knob">
+        <svg viewBox="0 0 144 144" style="position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)">
+          <circle cx="72" cy="72" r="58" fill="none" stroke="#e7e5e4" stroke-width="6" stroke-dasharray="3 4"/>
+          <circle id="tarc" cx="72" cy="72" r="58" fill="none" stroke="#ea580c" stroke-width="6" stroke-dasharray="364" stroke-dashoffset="220" stroke-linecap="round" style="transition:stroke-dashoffset .4s ease,stroke .4s"/>
+        </svg>
+        <div style="text-align:center;z-index:2"><div id="tval" style="font-size:32px;font-weight:700;letter-spacing:-.04em">21°</div><div id="tmode" style="font-size:9px;letter-spacing:.12em;color:#a8a29e;font-weight:800">HEATING</div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center;margin-bottom:14px">
+      <button class="tbtn" id="tdn">−</button><button class="tbtn" id="tup">+</button>
+    </div>
+    <div class="dome" id="tdome">
+      <button class="plus" id="tboost">+</button>
+      <button class="room" id="troom">LIVING ROOM ↓</button>
+    </div>
+  </div>
+</div>
+<script>
+const bars = document.getElementById('bars'), lcard = document.getElementById('lcard'), ldome = document.getElementById('ldome'), bval = document.getElementById('bval');
+const tcard = document.getElementById('tcard'), tdome = document.getElementById('tdome'), tval = document.getElementById('tval'), tmode = document.getElementById('tmode'), hum = document.getElementById('hum'), tarc = document.getElementById('tarc');
+let lv = 0, temp = 20, lIdx = 0, rIdx = 0;
+const lamps = ['BEDSIDE LAMP 2 ↓','DESK STRIP ↓','STUDIO CEILING ↓'];
+const rooms = ['LIVING ROOM ↓','BEDROOM ↓','OFFICE ↓'];
+for(let i=8;i>=1;i--){
+  const d = document.createElement('div'); d.className='bar'; d.dataset.lv=i;
+  d.addEventListener('click', ()=>{ lv=i; renderL(); });
+  bars.appendChild(d);
+}
+function renderL(){
+  bval.textContent = Math.round(lv/8*100) + '%';
+  bars.querySelectorAll('.bar').forEach(b=>b.classList.toggle('on', Number(b.dataset.lv)<=lv));
+  const a = (lv/8)*0.26;
+  lcard.style.background = `linear-gradient(180deg,#F7F7F6 0%,rgba(251,191,36,${a.toFixed(2)}) 100%)`;
+  ldome.style.background = `radial-gradient(circle at 50% 10%,rgba(254,243,199,${0.35+a*2.2}),rgba(180,140,80,${0.2+a}) 65%,rgba(45,38,30,.68) 100%)`;
+}
+function renderT(){
+  tval.textContent = temp + '°';
+  hum.textContent = Math.max(32, 66-temp) + '%';
+  tmode.textContent = temp>=22 ? 'HEATING' : 'COOLING';
+  const r = (temp-16)/14;
+  tarc.style.strokeDashoffset = (364 - r*290).toFixed(1);
+  tarc.style.stroke = temp>=22 ? '#ea580c' : '#0284c7';
+  tcard.style.background = temp>=22
+    ? `linear-gradient(180deg,#F7F7F6 0%,rgba(234,88,12,${(r*0.28).toFixed(2)}) 100%)`
+    : `linear-gradient(180deg,#F7F7F6 0%,rgba(2,132,199,0.2) 100%)`;
+  tdome.style.background = temp>=22
+    ? `radial-gradient(circle at 50% 15%,rgba(255,237,213,.88),rgba(234,88,12,${0.22+r*0.3}) 65%,rgba(67,20,7,.75) 100%)`
+    : `radial-gradient(circle at 50% 15%,rgba(224,242,254,.88),rgba(2,132,199,.32) 65%,rgba(12,74,110,.72) 100%)`;
+}
+document.getElementById('ltog').addEventListener('click', ()=>{ lv=lv>0?0:8; renderL(); });
+document.getElementById('lup').addEventListener('click', ()=>{ lv=(lv%8)+1; renderL(); });
+document.getElementById('lroom').addEventListener('click', e=>{ lIdx=(lIdx+1)%lamps.length; e.target.textContent=lamps[lIdx]; });
+document.getElementById('tup').addEventListener('click', ()=>{ temp=Math.min(30,temp+1); renderT(); });
+document.getElementById('tdn').addEventListener('click', ()=>{ temp=Math.max(16,temp-1); renderT(); });
+document.getElementById('tboost').addEventListener('click', ()=>{ temp=Math.min(30,temp+1); renderT(); });
+document.getElementById('troom').addEventListener('click', e=>{ rIdx=(rIdx+1)%rooms.length; e.target.textContent=rooms[rIdx]; });
+// Choreographed startup sweep just like the video!
+renderL(); renderT();
+[1,2,3,4,5,6,7,8].forEach((v,i)=>setTimeout(()=>{ lv=v; renderL(); }, 350 + i*140));
+[21,22,23,24].forEach((v,i)=>setTimeout(()=>{ temp=v; renderT(); }, 900 + i*260));
+</script>
+</body>
+</html>

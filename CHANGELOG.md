@@ -2,6 +2,26 @@
 
 Seluruh pembaruan signifikan pada paket **Q-Yay** dicatat di sini.
 
+## v1.15.0 (2027-01-02) - Animated Templates, Local AI Media & Game Builder (38 Skills)
+
+- **Upgrade `local-ai-media-tools`**: 10 repo motion graphics dirinci dari videonya — lemari ~99 gaya, three.js, pixelfx, Blender MCP, prompt pack, starter kit p5.js emosi, React Three Rapier fisika, React Postprocessing glow/blur, librosa beat/BPM, pustaka shot recipes.
+- **Upgrade `local-ai-media-tools`**: Keluarga repo motion graphics gratis buat agen coding per gaya — film, 3D, efek pixel, fisika, promo produk otomatis; pilih sesuai gaya, audit dulu, verifikasi frame demi frame.
+- **Upgrade `local-ai-media-tools`**: Render Anything — bikin video, iklan, motion graphics, dan game di komputer sendiri, gratis tanpa akun, agen belajar dari skill bawaannya.
+- **Upgrade `codegraph-local-indexing`**: Trik diagram repo publik dengan mengganti satu kata di URL GitHub, tanpa agen AI; repo privat jangan ditempel ke penampil pihak ketiga.
+- **Upgrade `local-ai-media-tools`**: OpenMotion — video motion dari teks yang hasilnya tetap scene bisa diedit di canvas dan timeline, ekspor MP4; gratis selama pengembangan lewat langganan agen yang sudah ada.
+- **Upgrade `local-ai-media-tools`**: Catatan model gratis DeepSeek V4.1 Flash di OpenCode — gratis terbatas, data diklaim tidak dipakai melatih model, konteks versi gratis ~200 ribu token bukan 1 juta; cek dulu masih gratis sebelum membangun alur di atasnya.
+- **Skill Baru: `game-builder-3d` (Total 38 Skill)**: OpenGame mengubah agen coding jadi studio game 3D — 25 templat remix (3D, voxel, 9:16), 12 tools MCP QA otomatis, tes Chrome headless, trailer MP4; alur blueprint dulu, satu mekanik jalan, uji visual tiap tahap.
+- **Upgrade `local-ai-media-tools`**: Pipeline motion video otomatis — agen CLI + model gratis, skill HyperFrames/GSAP/FFmpeg/Whisper, tiga folder referensi/footage/hasil, workflow.md + design.md biar gaya konsisten, kunci TTS di .env.
+- **Upgrade `local-ai-media-tools`**: Firecrawl Local (scraper Rust satu binary, MCP), lima plugin agen (Superpowers, BugHunter, Diagram Design, App Store Compliance, CLI-Anything), dan Reanimate (bongkar animasi web jadi kode, verifikasi frame demi frame).
+- **Upgrade `local-ai-media-tools`**: Skill diganti nama dari `wangp-local-ai-media` jadi lebih umum, WanGP jadi salah satu isinya.
+- **Upgrade `local-ai-media-tools`**: Empat repo lokal gratis terkait — Forma (Blender headless Rust buat agen), PhoneBox (HP Android bekas jadi Stream Deck tanpa cloud), Yogurt (notulen meeting AI lokal), NeonClipping (alternatif OpusClip lokal) — lengkap syarat RAM/OS-nya.
+- **Skill Baru: `local-ai-media-tools` (Total 37 Skill)**: WanGP, aplikasi AI lokal gratis 5-in-1 (video, gambar, musik, aset 3D, dunia 3D interaktif) dengan model Wan 2.2/Flux/LTX, sutradara AI, dan integrasi MCP; syarat jujur GPU lokal mulai ~4 GB VRAM, lisensi bebas pribadi/kerja tapi bukan dijual ulang jadi SaaS.
+- **Upgrade `q-yay-router`**: Jumlah skill yang dibuka fleksibel per tahap, bukan dibatasi 2–3 — mulai dari yang dibutuhkan tahap awal, lalu panggil lagi skill lain saat tahap berubah (misalnya skill keamanan saat pengujian); aturannya relevansi, bukan angka tetap.
+- **Upgrade `ux-handoff-checklist`**: 20 prinsip UI terasa hidup — 12 prinsip animasi (squash & stretch sampai appeal, timing 150–300 ms) dan 8 hukum UX (Fitts, hit area 44–48 px, Hick, Miller, Doherty <0,4 detik, Postel, Jakob, frequency of use).
+- **Upgrade `ux-handoff-checklist`**: 5 detail sebelum rilis yang sering kelewat di layar buatan AI — validasi setelah kolom selesai diisi, keyboard angka + autofill OTP, siapkan tempat gambar biar layar tidak lompat, area tap minimal 44 pt/48 dp, kunci tombol bayar dan backend tolak transaksi dobel.
+- **Upgrade `vibe-coding-security-guard`**: Jebakan SSH Endlessh — banner dikirim sebaris tiap ~10 detik tanpa henti biar bot penebak password nyangkut sebelum login; bukan pengganti pengaman, SSH asli tetap key-only dan login password mati.
+- **Skill Baru: `animated-ui-templates` (Total 36 Skill)**: 11 templat HTML animasi siap pakai — minuman segar, upload drag-drop, travel hari libur, toggle siang-malam, onboarding ritsleting, rumah pintar, dashboard AI pabrik, komplikasi jam, bank multi mata uang, anggaran travel, verifikasi OTP — masing-masing satu mikro-interaksi utama, wajib di-reskin sebelum dipakai.
+
 ## v1.14.0 (2027-01-02) - Card Variants, Performance Diagnosis & Workflow Glossaries (35 Skills)
 
 - **Upgrade `lean-engineering-workflow`**: Kamus 30 istilah vibe coding (membangun, bekerja dengan AI, menjalankan & merilis) dengan definisi bahasa awam.

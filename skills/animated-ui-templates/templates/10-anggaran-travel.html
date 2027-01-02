@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 — Travel Budget & 3D Suitcases (@uixalamin75)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(145deg,#f3f6f4,#e1e9e3);font-family:'Inter',sans-serif}
+@keyframes bagBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes flyAcross{0%{transform:translate(-70px,10px) rotate(-8deg);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translate(420px,-14px) rotate(-4deg);opacity:0}}
+.phone{width:360px;max-width:100%;background:#F9FAFB;border-radius:44px;border:6px solid #18181b;padding:12px 18px 20px;color:#111;box-shadow:0 32px 70px rgba(0,0,0,.16);position:relative;overflow:hidden}
+.plane{position:absolute;top:46px;left:0;font-size:30px;z-index:10;pointer-events:none;opacity:0}
+.plane.fly{animation:flyAcross 1.7s cubic-bezier(.22,1,.36,1)}
+.addbtn{background:#198754;color:#fff;border:none;border-radius:12px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 6px 14px rgba(25,135,84,.3);transition:transform .2s}
+.addbtn:hover{transform:scale(1.06)}
+.ticket{background:#fff;border-radius:20px;box-shadow:0 10px 24px rgba(0,0,0,.06);display:flex;overflow:hidden;margin-bottom:18px;border:1px solid #f1f5f9}
+.tright{background:#198754;color:#fff;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;min-width:96px;cursor:pointer}
+.bags{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bag{text-align:center;cursor:pointer}
+.case{width:106px;height:94px;margin:10px auto 8px;border-radius:22px;position:relative;box-shadow:0 14px 24px rgba(0,0,0,.18),inset 0 4px 10px rgba(255,255,255,.45),inset 0 -8px 14px rgba(0,0,0,.22);display:grid;place-items:center;font-size:28px;animation:bagBob 3.4s ease-in-out infinite;transition:transform .25s}
+.bag:hover .case{transform:scale(1.08) rotate(-3deg)}
+.case::before{content:'';position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:36px;height:12px;border:4px solid #374151;border-bottom:none;border-radius:8px 8px 0 0}
+.sticker{position:absolute;top:8px;right:8px;background:#fff;border-radius:6px;padding:2px 4px;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="plane" id="plane">✈️</div>
+  <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:8px"><span>9:41</span><span>5G 100</span></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <div style="width:34px;height:34px;border-radius:50%;background:#FACC15;display:grid;place-items:center;font-weight:900;font-size:14px">A</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="addbtn" id="btn-add">+ Add trip</button>
+      <div style="width:34px;height:34px;border-radius:10px;background:#fff;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.06)">👛</div>
+    </div>
+  </div>
+  <div style="font-size:12px;color:#6b7280">Good evening</div>
+  <div style="font-size:38px;font-weight:800;letter-spacing:-.04em" id="tot">€4,286<span style="color:#9ca3af;font-size:26px">.40</span></div>
+  <div style="font-size:11px;color:#9ca3af">spent on travel in 2026</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 18px">
+    <div style="font-size:16px;letter-spacing:-2px">🇵🇹🇹🇷🇬🇷🇧🇷🇲🇽 <span style="background:#111;color:#fff;font-size:9px;padding:3px 6px;border-radius:99px">+2</span></div>
+    <span style="background:#dcfce7;color:#15803d;font-size:10px;font-weight:700;padding:4px 8px;border-radius:99px">↓ 12% vs 2025</span>
+  </div>
+  <div style="display:flex;justify-content:space-between;font-size:9px;font-weight:700;color:#9ca3af;letter-spacing:.06em;margin-bottom:6px">
+    <span>NOW EXPLORING</span><span id="leftb">€286 LEFT ON BUDGET</span>
+  </div>
+  <div class="ticket">
+    <div style="flex:1;padding:12px 14px">
+      <div style="display:flex;align-items:center;gap:8px"><span style="font-size:18px" id="cflag">🇵🇹</span><div><b style="font-size:13px" id="ccity">Lisbon, Portugal</b><div style="font-size:10px;color:#6b7280">Day 3 of 6</div></div></div>
+      <div style="display:flex;gap:4px;margin-top:10px">
+        <span style="flex:1;height:4px;border-radius:99px;background:#198754"></span><span style="flex:1;height:4px;border-radius:99px;background:#198754"></span><span style="flex:1;height:4px;border-radius:99px;background:#198754"></span><span style="flex:1;height:4px;border-radius:99px;background:#e5e7eb"></span><span style="flex:1;height:4px;border-radius:99px;background:#e5e7eb"></span>
+      </div>
+    </div>
+    <div class="tright" id="btn-spend"><b style="font-size:15px" id="leftt">€48</b><span style="font-size:10px;opacity:.9">Left today ›</span></div>
+  </div>
+  <div class="bags">
+    <div class="bag" data-city="Istanbul, Türkiye" data-flag="🇹🇷"><div class="case" style="background:linear-gradient(145deg,#ef4444,#b91c1c)">☕<span class="sticker">🇹🇷</span></div><b style="font-size:12px">Istanbul, Türkiye</b><div style="font-size:9px;color:#9ca3af">OCT 2025</div></div>
+    <div class="bag" data-city="Santorini, Greece" data-flag="🇬🇷"><div class="case" style="animation-delay:.4s;background:linear-gradient(145deg,#3b82f6,#1d4ed8)">🏛️<span class="sticker">🇬🇷</span></div><b style="font-size:12px">Santorini, Greece</b><div style="font-size:9px;color:#9ca3af">FEB 2026</div></div>
+    <div class="bag" data-city="Rio, Brazil" data-flag="🇧🇷"><div class="case" style="animation-delay:.8s;background:linear-gradient(145deg,#facc15,#ca8a04)">⚽<span class="sticker">🇧🇷</span></div><b style="font-size:12px">Rio, Brazil</b><div style="font-size:9px;color:#9ca3af">JUN 2026</div></div>
+    <div class="bag" data-city="Mexico City, MX" data-flag="🇲🇽"><div class="case" style="animation-delay:1.2s;background:linear-gradient(145deg,#ec4899,#be185d)">🌮<span class="sticker">🇲🇽</span></div><b style="font-size:12px">Mexico City, MX</b><div style="font-size:9px;color:#9ca3af">SEP 2026</div></div>
+  </div>
+</div>
+<script>
+let tot=4286.40, lb=286, lt=48;
+const plane = document.getElementById('plane');
+function fly(){ plane.classList.remove('fly'); void plane.offsetWidth; plane.classList.add('fly'); }
+function render(){
+  const p = tot.toFixed(2).split('.');
+  document.getElementById('tot').innerHTML = '€'+Number(p[0]).toLocaleString('en-US')+'<span style="color:#9ca3af;font-size:26px">.'+p[1]+'</span>';
+  document.getElementById('leftb').textContent = '€'+Math.max(0,lb)+' LEFT ON BUDGET';
+  document.getElementById('leftt').textContent = '€'+Math.max(0,lt);
+}
+document.getElementById('btn-add').addEventListener('click', ()=>{ fly(); tot+=320; lb+=120; lt=65; render(); });
+document.getElementById('btn-spend').addEventListener('click', ()=>{ if(lt>=12){ tot+=12; lb-=12; lt-=12; render(); } });
+document.querySelectorAll('.bag').forEach(b=>b.addEventListener('click', ()=>{ fly(); document.getElementById('ccity').textContent=b.dataset.city; document.getElementById('cflag').textContent=b.dataset.flag; }));
+render();
+setTimeout(fly, 400);
+setInterval(fly, 5200);
+</script>
+</body>
+</html>

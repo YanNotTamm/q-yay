@@ -83,6 +83,20 @@ One-shot AI UIs often look "okay at a glance" but remain unshippable. Run these 
 4. **Right control per row**: Use a **Switch** strictly for *On/Off* toggles, and show a **Chevron (`>`)** only when the row opens a child page.
 5. **Isolate the Danger Zone at the bottom**: Place destructive actions like **`Delete account`** alone in red at the very bottom (never next to `Profile` or above `Password`).
 
+## 5 Pre-Release Details AI-Built Screens Miss
+A pretty screen is not a used screen. Before release, check:
+1. **Validate after the field is finished**, not while the user is still typing.
+2. **Numeric keyboard + autofill for OTP codes.**
+3. **Reserve image space upfront** so the layout does not jump when images load.
+4. **Tap targets at least 44 pt (iOS) / 48 dp (Android)**, even when the icon is small.
+5. **Lock the pay button after the first tap**, and make the backend reject duplicate transactions (idempotency) — a double-tap must never mean double-charged.
+
+## 20 Principles for UI That Feels Alive
+**Motion (12 animation principles, applied to UI):**
+1. Squash & Stretch — bounce so elements feel mass. 2. Anticipation — wind up before moving. 3. Staging — direct the eye to one focus. 4. Pose to Pose — define start, middle, end. 5. Follow Through — contents settle after the container stops. 6. Slow In, Slow Out — ease both ends. 7. Arcs — curved paths feel natural. 8. Secondary Action — small effects reinforcing the main action. 9. Timing — about 150–300 ms. 10. Exaggeration — make feedback unmistakable. 11. Solid Drawing — consistent volume and shadow. 12. Appeal — pleasing to look at.
+**UX (8 laws):**
+13. Fitts's Law — big and near is fast to hit. 14. Hit Area — touch targets at least 44–48 px. 15. Hick's Law — fewer options, faster choice. 16. Miller's Law — chunk information into groups. 17. Doherty Threshold — respond under 0.4 seconds. 18. Postel's Law — flexible input, tidy output. 19. Jakob's Law — use familiar patterns. 20. Frequency of Use — frequent actions up front.
+
 ## Quick 6-Step UX & Visual Audit Flow
 
 1. **Scan friction points**: Inspect all forms, error states, modals, and action cards.
