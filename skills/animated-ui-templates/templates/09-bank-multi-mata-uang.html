@@ -13,8 +13,9 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;back
 .bal{font-size:40px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-bottom:14px;display:flex;align-items:baseline}
 .bal sup{font-size:18px;color:#71717a;font-weight:700;margin-left:2px}
 .curs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.cur{background:#F5F4F0;border-radius:16px;padding:10px;font-size:11px;transition:transform .2s}
+.cur{background:#F5F4F0;border:2px solid transparent;border-radius:16px;padding:10px;font-size:11px;cursor:pointer;text-align:left;transition:transform .2s cubic-bezier(.34,1.56,.64,1),border-color .2s,background .2s}
 .cur:hover{transform:translateY(-3px)}
+.cur.active{border-color:#0E1D15;background:#ecf5e8}
 .shelf{padding:0 16px;max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.22,1,.36,1),padding .5s;display:flex;gap:10px}
 .shelf.open{max-height:80px;padding:14px 16px}
 .abtn{flex:1;border:none;border-radius:99px;padding:12px;font-size:12px;font-weight:800;cursor:pointer;transition:transform .15s}
@@ -22,6 +23,20 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;back
 .act{background:#fff;color:#111;border-top-left-radius:28px;border-top-right-radius:28px;padding:10px 18px 20px;margin-top:2px}
 .handle{width:42px;height:4px;border-radius:99px;background:#d4d4d8;margin:0 auto 12px;cursor:pointer}
 .tx{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f4f4f5;font-size:12px}
+@keyframes txIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.tx:first-child{animation:txIn 280ms cubic-bezier(.22,1,.36,1)}
+button:focus-visible,.cur:focus-visible,.handle:focus-visible{outline:2px solid #16a34a;outline-offset:2px}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-force-motion="true"]) *, :root:not([data-force-motion="true"]) *::before, :root:not([data-force-motion="true"]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .rm-preview-pill { display: inline-flex; }
+}
+.rm-preview-pill{display:none;position:fixed;right:14px;bottom:14px;z-index:9999;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(15,23,42,.18);background:rgba(15,23,42,.88);color:#fff;font:700 12px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.rm-preview-pill[aria-pressed="true"]{background:#047857;border-color:#34d399}
 </style>
 </head>
 <body>
@@ -38,9 +53,9 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;back
     <div style="display:flex;justify-content:space-between;font-size:11px;color:#71717a;margin-bottom:4px"><span>Total balance</span><span style="color:#16a34a;font-weight:700" id="week">+$331.29 this week</span></div>
     <div class="bal" id="bal">$24,566<sup>40</sup></div>
     <div class="curs">
-      <div class="cur"><div style="font-size:16px">🇺🇸</div><div style="color:#71717a;font-size:10px;margin-top:4px">USD</div><b id="usd">$6,176.00</b></div>
-      <div class="cur"><div style="font-size:16px">🇬🇧</div><div style="color:#71717a;font-size:10px;margin-top:4px">GBP</div><b>£7,180.00</b></div>
-      <div class="cur"><div style="font-size:16px">🇪🇺</div><div style="color:#71717a;font-size:10px;margin-top:4px">EUR</div><b>€7,495.05</b></div>
+      <button type="button" class="cur active" data-sym="$" data-rate="1"><div style="font-size:16px">🇺🇸</div><div style="color:#71717a;font-size:10px;margin-top:4px">USD</div><b id="usd">$6,176.00</b></button>
+      <button type="button" class="cur" data-sym="£" data-rate="0.79"><div style="font-size:16px">🇬🇧</div><div style="color:#71717a;font-size:10px;margin-top:4px">GBP</div><b>£7,180.00</b></button>
+      <button type="button" class="cur" data-sym="€" data-rate="0.92"><div style="font-size:16px">🇪🇺</div><div style="color:#71717a;font-size:10px;margin-top:4px">EUR</div><b>€7,495.05</b></button>
     </div>
   </div>
   <div class="shelf" id="shelf">
@@ -59,14 +74,27 @@ let txs = [
   {name:'Emma Johnson',sub:'Sent you money',amt:'+$42.00',time:'8:52 AM',pos:true},
   {name:'Blue Kettle Coffee',sub:'Food and drink',amt:'-$6.40',time:'8:10 AM',pos:false}
 ];
+const prefersReduced = () => !document.documentElement.dataset.forceMotion && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rmBtn = document.createElement('button');
+rmBtn.type='button'; rmBtn.className='rm-preview-pill'; rmBtn.setAttribute('aria-pressed','false'); rmBtn.textContent='Play Motion Preview';
+document.body.appendChild(rmBtn);
+rmBtn.addEventListener('click',()=>{
+  const on=document.documentElement.dataset.forceMotion==='true';
+  if(on){ delete document.documentElement.dataset.forceMotion; rmBtn.setAttribute('aria-pressed','false'); rmBtn.textContent='Play Motion Preview'; }
+  else { document.documentElement.dataset.forceMotion='true'; rmBtn.setAttribute('aria-pressed','true'); rmBtn.textContent='Motion Preview: ON'; }
+  window.dispatchEvent(new CustomEvent('qyay-motion-change'));
+});
+let activeSym='$', activeRate=1, lastDisplayed=total;
 const shelf = document.getElementById('shelf'), balEl = document.getElementById('bal');
-function fmt(n){ const p = n.toFixed(2).split('.'); return '$'+Number(p[0]).toLocaleString('en-US')+'<sup>'+p[1]+'</sup>'; }
-function rollTo(from, to){
+function fmt(n,sym=activeSym){ const p = n.toFixed(2).split('.'); return sym+Number(p[0]).toLocaleString('en-US')+'<sup>'+p[1]+'</sup>'; }
+function rollTo(from, to, sym=activeSym){
+  lastDisplayed = to;
+  if(prefersReduced()){ balEl.innerHTML = fmt(to, sym); return; }
   const t0 = performance.now();
   function step(now){
     const k = Math.min(1, (now-t0)/650);
     const ease = 1 - Math.pow(1-k, 3);
-    balEl.innerHTML = fmt(from + (to-from)*ease);
+    balEl.innerHTML = fmt(from + (to-from)*ease, sym);
     if(k<1) requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
@@ -76,16 +104,25 @@ function render(){
   document.getElementById('week').textContent = (week>=0?'+':'-') + '$' + Math.abs(week).toFixed(2) + ' this week';
   document.getElementById('txlist').innerHTML = txs.slice(0,4).map(t=>`<div class="tx"><div><b>${t.name}</b><div style="font-size:10px;color:#71717a">${t.sub}</div></div><div style="text-align:right"><b style="color:${t.pos?'#16a34a':'#111'}">${t.amt}</b><div style="font-size:10px;color:#71717a">${t.time}</div></div></div>`).join('');
 }
-function doRequest(){ const prev=total; total+=250; usd+=250; week+=250; txs.unshift({name:'Client Payment',sub:'Request fulfilled',amt:'+$250.00',time:'Just now',pos:true}); rollTo(prev,total); render(); }
-function doTransfer(){ const prev=total; total-=120; usd-=120; week-=120; txs.unshift({name:'Liam Carter',sub:'Instant transfer',amt:'-$120.00',time:'Just now',pos:false}); rollTo(prev,total); render(); }
+function doRequest(){ const prev=lastDisplayed; total+=250; usd+=250; week+=250; txs.unshift({name:'Client Payment',sub:'Request fulfilled',amt:'+$250.00',time:'Just now',pos:true}); rollTo(prev,total*activeRate,activeSym); render(); }
+function doTransfer(){ const prev=lastDisplayed; total-=120; usd-=120; week-=120; txs.unshift({name:'Liam Carter',sub:'Instant transfer',amt:'-$120.00',time:'Just now',pos:false}); rollTo(prev,total*activeRate,activeSym); render(); }
+document.querySelectorAll('.cur').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.cur').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  const prev = lastDisplayed;
+  activeSym = btn.dataset.sym; activeRate = Number(btn.dataset.rate);
+  rollTo(prev, total*activeRate, activeSym);
+}));
 document.getElementById('btn-shelf').addEventListener('click', ()=>shelf.classList.toggle('open'));
 document.getElementById('handle').addEventListener('click', ()=>shelf.classList.toggle('open'));
 document.getElementById('btn-rq').addEventListener('click', doRequest);
 document.getElementById('btn-tr').addEventListener('click', doTransfer);
 render();
-// Choreographed video sequence on load: pull shelf down -> trigger Request +$250 odometer roll!
-setTimeout(()=>shelf.classList.add('open'), 700);
-setTimeout(()=>doRequest(), 1650);
+// Choreographed sequence on load (respects reduced motion)
+if(!prefersReduced()){
+  setTimeout(()=>shelf.classList.add('open'), 700);
+  setTimeout(()=>doRequest(), 1650);
+}
 </script>
 </body>
 </html>

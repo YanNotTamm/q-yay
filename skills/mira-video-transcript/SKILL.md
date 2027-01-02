@@ -1,6 +1,6 @@
 ---
 name: mira-video-transcript
-description: Transcribe and extract structured info from TikTok, Instagram Reels/carousels, YouTube, Pinterest, X, Facebook, and web links via the Mira MCP connector (parse_video, get_result, get_account).
+description: Transcribe and extract structured data from TikTok, Instagram Reels/carousels, YouTube, Pinterest, X, Facebook, and web links via Mira MCP (parse_video, get_result).
 ---
 
 # Mira Video Transcript — TikTok, Instagram Reels & YouTube

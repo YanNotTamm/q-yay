@@ -6,26 +6,38 @@
   <title>Preset D - KeyLock Dual-Mode Password + OTP (Better Auth Ready)</title>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f5f2eb;
       --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
+      --surface: #f8f6f1;
+      --ink: #111827;
+      --muted: #525866;
       --gold: #b45309;
+      --gold-hi: #f59e0b;
+      --gold-soft: rgba(180, 83, 9, 0.14);
       --btn-ink: #ffffff;
-      --border: #cbd5e1;
-      --error: #dc2626;
-      --success: #16a34a;
+      --border: #d6d3cb;
+      --error: #b91c1c;
+      --error-bg: #fef2f2;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --card: #111827;
+      --bg: #0b101b;
+      --card: #121826;
+      --surface: #0f1522;
       --ink: #f8fafc;
-      --muted: #94a3b8;
+      --muted: #9ca3af;
       --gold: #f59e0b;
-      --btn-ink: #0b1120;
-      --border: #334155;
+      --gold-hi: #fde68a;
+      --gold-soft: rgba(245, 158, 11, 0.2);
+      --btn-ink: #0b101b;
+      --border: #2a3448;
       --error: #f87171;
-      --success: #4ade80;
+      --error-bg: rgba(185, 28, 28, 0.16);
+      --success: #34d399;
+      --success-bg: rgba(4, 120, 87, 0.16);
     }
     * { box-sizing: border-box; }
     body {
@@ -33,31 +45,163 @@
       min-height: 100dvh;
       display: flex;
       padding: 24px 16px;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 18% 12%, var(--gold-soft), transparent 44%),
+        var(--bg);
       color: var(--ink);
-      font: 500 16px/1.45 system-ui, -apple-system, sans-serif;
+      font: 500 16px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: clip;
+      overflow-y: auto;
+      transition: background 260ms ease, color 240ms ease;
     }
+
     .card {
       margin: auto;
       width: 100%;
-      max-width: 420px;
-      padding: 28px 24px;
-      border-radius: 24px;
+      max-width: 440px;
+      padding: 28px 26px 26px;
+      border-radius: 26px;
       background: var(--card);
       border: 1px solid var(--border);
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 28px 64px -18px rgba(15, 23, 42, 0.18);
+      transition: background 260ms ease, border-color 260ms ease, box-shadow 280ms ease;
     }
-    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .card.is-unlocked {
+      border-color: var(--success);
+      box-shadow: 0 28px 64px -18px rgba(4, 120, 87, 0.26);
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-hi), var(--gold));
+      box-shadow: 0 0 0 4px var(--gold-soft);
+    }
+    .top-actions { display: flex; gap: 6px; align-items: center; }
+    .chip-btn {
+      min-height: 34px;
+      padding: 0 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 130ms var(--ease-spring), border-color 150ms ease;
+    }
+    .chip-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .chip-btn:active { transform: scale(0.96); }
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: color 160ms ease, transform 220ms var(--ease-spring);
+    }
+    .theme-btn:hover { color: var(--gold); transform: rotate(10deg); }
+    .theme-btn:focus-visible,
+    .chip-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    /* Interactive Key + Lock Stage */
+    .key-visual {
+      position: relative;
+      height: 86px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      overflow: hidden;
+      transition: background 280ms ease, border-color 280ms ease;
+    }
+    .card.is-unlocked .key-visual {
+      background: var(--success-bg);
+      border-color: var(--success);
+    }
+    .card.is-error .key-visual {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+    .key-group {
+      transform: translateX(-8px);
+      transition: transform 320ms var(--ease-out);
+    }
+    .card.is-testing .key-group { transform: translateX(14px); }
+    .card.is-unlocked .key-group { transform: translateX(18px); }
+    .card.is-error .key-group { animation: keyRecoil 340ms cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+    @keyframes keyRecoil {
+      0%, 100% { transform: translateX(-8px); }
+      25% { transform: translateX(10px); }
+      55% { transform: translateX(-14px); }
+      80% { transform: translateX(2px); }
+    }
+    .lock-arc {
+      transform-origin: 194px 20px;
+      transition: transform 420ms var(--ease-spring), stroke 240ms ease;
+    }
+    .card.is-unlocked .lock-arc { transform: translateY(-7px) rotate(-14deg); }
+    .dual-tooth {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: toothPop 180ms var(--ease-spring);
+    }
+    @keyframes toothPop {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+
+    /* Spring-Sliding Segmented Tabs */
     .tabs {
+      position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
       padding: 4px;
-      border-radius: 12px;
-      background: rgba(148, 163, 184, 0.16);
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
       margin-bottom: 18px;
     }
+    .tab-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      border-radius: 9px;
+      background: var(--card);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1);
+      transition: transform 300ms var(--ease-spring);
+      pointer-events: none;
+    }
+    .tabs.is-otp .tab-pill { transform: translateX(100%); }
     .tab {
-      min-height: 40px;
+      position: relative;
+      z-index: 1;
+      min-height: 42px;
       border: 0;
       border-radius: 9px;
       background: transparent;
@@ -65,111 +209,245 @@
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
+      transition: color 200ms ease;
     }
-    .tab[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-    .theme-btn {
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--muted);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 12px;
-      cursor: pointer;
+    .tab[aria-selected="true"] { color: var(--ink); }
+    .tab:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+
+    /* Panels with smooth entrance */
+    .panel {
+      animation: panelIn 260ms var(--ease-out);
     }
-    .key-visual {
-      height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
+    .panel[hidden] { display: none; }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translate3d(0, 8px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
-    label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+
+    label { display: block; margin-bottom: 6px; font-size: 13.5px; font-weight: 700; }
     .field { margin-bottom: 14px; }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    .field-icon {
+      position: absolute;
+      left: 14px;
+      width: 17px;
+      height: 17px;
+      color: var(--muted);
+      pointer-events: none;
+      transition: color 160ms ease;
+    }
     input {
       width: 100%;
       min-height: 48px;
-      padding: 0 14px;
+      padding: 0 14px 0 40px;
       border: 1.5px solid var(--border);
-      border-radius: 12px;
-      background: transparent;
+      border-radius: 13px;
+      background: var(--surface);
       color: var(--ink);
       font-size: 16px;
+      transition: border-color 160ms ease, background 160ms ease, box-shadow 180ms ease;
     }
-    input:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
-    .otp-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 14px; }
-    .otp-grid input { padding: 0; text-align: center; font-weight: 700; font-size: 18px; }
-    .btn {
-      width: 100%;
-      min-height: 48px;
+    input[type="password"], input.has-eye { padding-right: 46px; }
+    input:focus {
+      outline: none;
+      background: var(--card);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px var(--gold-soft);
+    }
+    .input-wrap:focus-within .field-icon { color: var(--gold); }
+    .eye-btn {
+      position: absolute;
+      right: 2px;
+      width: 44px;
+      height: 44px;
       border: 0;
-      border-radius: 12px;
-      background: var(--gold);
-      color: var(--btn-ink);
-      font-size: 15px;
-      font-weight: 700;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      display: grid;
+      place-items: center;
       cursor: pointer;
     }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .eye-btn:hover { color: var(--ink); }
+    .eye-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+
     .email-row { display: flex; gap: 8px; }
-    .email-row input { flex: 1; min-width: 0; }
+    .email-row .input-wrap { flex: 1; min-width: 0; }
     .send-btn {
       min-height: 48px;
       padding: 0 14px;
       border: 1.5px solid var(--gold);
-      border-radius: 12px;
+      border-radius: 13px;
       background: transparent;
       color: var(--gold);
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
+      transition: background 160ms ease, color 160ms ease;
     }
+    .send-btn:hover:not(:disabled) { background: var(--gold-soft); }
     .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .panel[hidden] { display: none; }
-    .status { min-height: 22px; margin: 12px 0 0; font-size: 14px; font-weight: 600; }
-    .status.err { color: var(--error); }
-    .status.ok { color: var(--success); }
+
+    .otp-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .otp-grid input {
+      padding: 0;
+      text-align: center;
+      font-weight: 800;
+      font-size: 19px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn {
+      position: relative;
+      width: 100%;
+      min-height: 50px;
+      border: 0;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--gold) 0%, #92400e 140%);
+      color: var(--btn-ink);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      overflow: hidden;
+      box-shadow: 0 10px 22px -10px rgba(180, 83, 9, 0.45);
+      transition: transform 150ms var(--ease-out), box-shadow 180ms ease, background 220ms ease;
+    }
+    [data-theme="dark"] .btn {
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 120%);
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1.5px); }
+    .btn:active:not(:disabled) { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.85; cursor: wait; }
+    .btn.is-success { background: linear-gradient(135deg, #059669, #047857); color: #ffffff; }
+    .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+    .spinner {
+      width: 17px;
+      height: 17px;
+      border: 2.5px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 999px;
+      animation: spin 680ms linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .check-draw path {
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      animation: drawCheck 380ms var(--ease-out) forwards;
+    }
+    @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+
+    .status {
+      min-height: 22px;
+      margin: 12px 0 0;
+      padding: 0;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: padding 180ms ease, background 180ms ease;
+    }
+    .status.err { padding: 9px 12px; color: var(--error); background: var(--error-bg); }
+    .status.ok { padding: 9px 12px; color: var(--success); background: var(--success-bg); }
+
+    @media (max-width: 375px) {
+      .card { padding: 22px 18px; }
+      .email-row { flex-direction: column; }
+      .otp-grid { gap: 6px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :root:not([data-force-motion="true"]) *, :root:not([data-force-motion="true"]) *::before, :root:not([data-force-motion="true"]) *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .rm-preview-pill { display: inline-flex; }
+    }
+    .rm-preview-pill { display: none; position: fixed; right: 14px; bottom: 14px; z-index: 9999; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(15,23,42,0.18); background: rgba(15,23,42,0.88); color: #fff; font: 700 12px/1 system-ui, sans-serif; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+    .rm-preview-pill[aria-pressed="true"] { background: #047857; border-color: #34d399; }
   </style>
 </head>
 <body>
-  <main class="card">
+  <main class="card" id="card">
     <div class="top">
-      <strong>KeyLock Auth</strong>
-      <button type="button" class="theme-btn" id="themeBtn">Dark Mode</button>
+      <span class="brand-mark"><span class="brand-dot"></span>KeyLock Auth</span>
+      <div class="top-actions">
+        <button type="button" class="chip-btn" id="fillDemoBtn">Fill demo</button>
+        <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle color theme" aria-pressed="false">
+          <svg id="themeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <div class="key-visual" aria-hidden="true">
-      <svg width="240" height="56" viewBox="0 0 240 56">
-        <circle cx="28" cy="28" r="14" fill="none" stroke="var(--gold)" stroke-width="5"/>
-        <rect x="42" y="25" width="110" height="6" rx="3" fill="var(--gold)"/>
-        <g id="dualTeeth"></g>
-        <rect x="172" y="14" width="42" height="32" rx="8" fill="none" stroke="var(--muted)" stroke-width="3"/>
-        <path id="lockArc" d="M182 14 V9 A11 11 0 0 1 204 9 V14" fill="none" stroke="var(--muted)" stroke-width="3"/>
+      <svg width="268" height="64" viewBox="0 0 268 64">
+        <defs>
+          <linearGradient id="goldKey" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fde68a" />
+            <stop offset="50%" stop-color="#f59e0b" />
+            <stop offset="100%" stop-color="#b45309" />
+          </linearGradient>
+        </defs>
+        <g class="key-group">
+          <circle cx="34" cy="34" r="15" fill="none" stroke="url(#goldKey)" stroke-width="6"/>
+          <rect x="49" y="30.5" width="112" height="7" rx="3.5" fill="url(#goldKey)"/>
+          <g id="dualTeeth"></g>
+        </g>
+        <path class="lock-arc" id="lockArc" d="M194 22 V14 A12 12 0 0 1 218 14 V22" fill="none" stroke="var(--muted)" stroke-width="4" stroke-linecap="round"/>
+        <rect x="184" y="20" width="44" height="34" rx="9" fill="var(--card)" stroke="var(--muted)" stroke-width="3" id="lockBody"/>
+        <circle cx="206" cy="35" r="3.5" fill="var(--muted)" id="lockHole"/>
+        <rect x="204.5" y="37" width="3" height="7" rx="1.5" fill="var(--muted)" id="lockSlot"/>
       </svg>
     </div>
 
-    <div class="tabs" role="tablist" aria-label="Sign-in method">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Sign-in method">
+      <span class="tab-pill" aria-hidden="true"></span>
       <button type="button" class="tab" role="tab" aria-selected="true" data-target="pwPanel">Password</button>
       <button type="button" class="tab" role="tab" aria-selected="false" data-target="otpPanel">6-Digit OTP</button>
     </div>
 
     <form class="panel" id="pwPanel" novalidate>
       <div class="field">
-        <label for="pwEmail">Email</label>
-        <input id="pwEmail" type="email" autocomplete="email" placeholder="demo@example.com" required />
+        <label for="pwEmail">Email address</label>
+        <div class="input-wrap">
+          <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <input id="pwEmail" type="email" autocomplete="email" placeholder="demo@example.com" required />
+        </div>
       </div>
       <div class="field">
         <label for="pwInput">Password</label>
-        <input id="pwInput" type="password" autocomplete="current-password" placeholder="Password123!" required />
+        <div class="input-wrap">
+          <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <input id="pwInput" type="password" autocomplete="current-password" placeholder="Password123!" required />
+          <button type="button" class="eye-btn" id="togglePwBtn" aria-label="Show password" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
       </div>
-      <button type="submit" class="btn">Unlock with Password</button>
+      <button type="submit" class="btn" id="pwSubmit">Unlock with Password</button>
     </form>
 
     <form class="panel" id="otpPanel" hidden novalidate>
       <div class="field">
-        <label for="otpEmail">Email</label>
+        <label for="otpEmail">Email address</label>
         <div class="email-row">
-          <input id="otpEmail" type="email" autocomplete="email" placeholder="demo@example.com" required />
+          <div class="input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <input id="otpEmail" type="email" autocomplete="email" placeholder="demo@example.com" required />
+          </div>
           <button type="button" class="send-btn" id="sendOtpBtn">Send Code</button>
         </div>
       </div>
@@ -182,7 +460,7 @@
         <input class="d-otp" inputmode="numeric" maxlength="1" aria-label="Digit 5" />
         <input class="d-otp" inputmode="numeric" maxlength="1" aria-label="Digit 6" />
       </div>
-      <button type="submit" class="btn">Verify 6-Digit OTP</button>
+      <button type="submit" class="btn" id="otpSubmit">Verify 6-Digit OTP</button>
     </form>
 
     <p class="status" id="status" role="status" aria-live="polite"></p>
@@ -193,62 +471,143 @@
     // authClient.emailOtp.sendVerificationOtp({ email, type: "sign-in" }) -> authClient.signIn.emailOtp({ email, otp })
     const betterAuthAdapter = {
       async signInPassword(email, password) {
-        await new Promise((r) => setTimeout(r, 180));
+        await new Promise((r) => setTimeout(r, 340));
         if (email === "demo@example.com" && password === "Password123!") return { ok: true };
         return { ok: false, message: "Email or password does not match." };
       },
       async sendEmailOtp(email) {
-        await new Promise((r) => setTimeout(r, 150));
+        await new Promise((r) => setTimeout(r, 200));
         if (!email) return { ok: false, message: "Enter your email first." };
         return { ok: true, message: "If an account exists, a 6-digit code has been sent." };
       },
       async verifyEmailOtp(email, otp) {
-        await new Promise((r) => setTimeout(r, 180));
+        await new Promise((r) => setTimeout(r, 340));
         if (email && otp === "123456") return { ok: true };
         return { ok: false, message: "Invalid or expired verification code." };
       }
     };
 
+    const rmBtn = document.createElement("button");
+    rmBtn.type = "button"; rmBtn.className = "rm-preview-pill"; rmBtn.setAttribute("aria-pressed", "false"); rmBtn.textContent = "Play Motion Preview";
+    document.body.appendChild(rmBtn);
+    rmBtn.addEventListener("click", () => {
+      const on = document.documentElement.dataset.forceMotion === "true";
+      if (on) { delete document.documentElement.dataset.forceMotion; rmBtn.setAttribute("aria-pressed", "false"); rmBtn.textContent = "Play Motion Preview"; }
+      else { document.documentElement.dataset.forceMotion = "true"; rmBtn.setAttribute("aria-pressed", "true"); rmBtn.textContent = "Motion Preview: ON"; }
+      window.dispatchEvent(new CustomEvent("qyay-motion-change"));
+    });
+    const card = document.getElementById("card");
+    const tabsWrap = document.getElementById("tabs");
+    const tabs = [...document.querySelectorAll(".tab")];
     const statusEl = document.getElementById("status");
     const teethEl = document.getElementById("dualTeeth");
     const lockArc = document.getElementById("lockArc");
+    const lockBody = document.getElementById("lockBody");
+    const lockHole = document.getElementById("lockHole");
+    const lockSlot = document.getElementById("lockSlot");
     const themeBtn = document.getElementById("themeBtn");
+    const themeIcon = document.getElementById("themeIcon");
+    const otpInputs = [...document.querySelectorAll(".d-otp")];
+    let activeTab = "pwPanel";
+    let isBusy = false;
+    let resendTimerId = null;
 
     themeBtn.addEventListener("click", () => {
       const dark = document.documentElement.getAttribute("data-theme") === "dark";
       document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
-      themeBtn.textContent = dark ? "Dark Mode" : "Light Mode";
+      themeBtn.setAttribute("aria-pressed", String(!dark));
+      themeIcon.innerHTML = dark
+        ? '<path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>'
+        : '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>';
     });
 
     function cutTeeth(seedStr) {
       teethEl.innerHTML = "";
       seedStr.slice(0, 8).split("").forEach((ch, i) => {
-        const h = 4 + (ch.charCodeAt(0) % 4) * 3;
+        const h = 4 + (ch.charCodeAt(0) % 4) * 3.2;
         const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-        r.setAttribute("x", String(56 + i * 11));
-        r.setAttribute("y", String(25 - h));
+        r.setAttribute("class", "dual-tooth");
+        r.setAttribute("x", String(62 + i * 11));
+        r.setAttribute("y", String(30.5 - h));
         r.setAttribute("width", "6");
         r.setAttribute("height", String(h));
-        r.setAttribute("fill", "var(--gold)");
+        r.setAttribute("rx", "1");
+        r.setAttribute("fill", "url(#goldKey)");
         teethEl.appendChild(r);
       });
     }
 
-    document.getElementById("pwInput").addEventListener("input", (e) => cutTeeth(e.target.value));
+    function clearLockVisual() {
+      card.classList.remove("is-unlocked", "is-error", "is-testing");
+      lockArc.setAttribute("stroke", "var(--muted)");
+      lockBody.setAttribute("stroke", "var(--muted)");
+      lockHole.setAttribute("fill", "var(--muted)");
+      lockSlot.setAttribute("fill", "var(--muted)");
+    }
 
-    const tabs = [...document.querySelectorAll(".tab")];
+    function setBtnState(btn, state, label) {
+      btn.classList.remove("is-success");
+      if (state === "loading") {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Verifying...</span>';
+      } else if (state === "success") {
+        btn.disabled = true;
+        btn.classList.add("is-success");
+        btn.innerHTML = '<svg class="check-draw" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>' + label + '</span>';
+      } else {
+        btn.disabled = false;
+        btn.textContent = label;
+      }
+    }
+
+    document.getElementById("pwInput").addEventListener("input", (e) => {
+      clearLockVisual();
+      cutTeeth(e.target.value);
+    });
+
+    document.getElementById("togglePwBtn").addEventListener("click", (e) => {
+      const btn = e.currentTarget;
+      const inp = document.getElementById("pwInput");
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      btn.setAttribute("aria-pressed", String(show));
+      btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    });
+
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
+        activeTab = tab.dataset.target;
         tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
-        document.getElementById("pwPanel").hidden = tab.dataset.target !== "pwPanel";
-        document.getElementById("otpPanel").hidden = tab.dataset.target !== "otpPanel";
+        tabsWrap.classList.toggle("is-otp", activeTab === "otpPanel");
+        document.getElementById("pwPanel").hidden = activeTab !== "pwPanel";
+        document.getElementById("otpPanel").hidden = activeTab !== "otpPanel";
+        statusEl.className = "status";
         statusEl.textContent = "";
+        clearLockVisual();
+        cutTeeth(activeTab === "pwPanel"
+          ? document.getElementById("pwInput").value
+          : otpInputs.map((i) => i.value).join(""));
       });
     });
 
-    const otpInputs = [...document.querySelectorAll(".d-otp")];
+    document.getElementById("fillDemoBtn").addEventListener("click", () => {
+      clearLockVisual();
+      if (activeTab === "pwPanel") {
+        document.getElementById("pwEmail").value = "demo@example.com";
+        document.getElementById("pwInput").value = "Password123!";
+        cutTeeth("Password123!");
+        document.getElementById("pwSubmit").focus();
+      } else {
+        document.getElementById("otpEmail").value = "demo@example.com";
+        "123456".split("").forEach((d, i) => { otpInputs[i].value = d; });
+        cutTeeth("123456");
+        document.getElementById("otpSubmit").focus();
+      }
+    });
+
     otpInputs.forEach((inp, idx) => {
       inp.addEventListener("input", (e) => {
+        clearLockVisual();
         e.target.value = e.target.value.replace(/\D/g, "").slice(-1);
         cutTeeth(otpInputs.map((i) => i.value).join(""));
         if (e.target.value && idx < 5) otpInputs[idx + 1].focus();
@@ -262,6 +621,7 @@
       });
       inp.addEventListener("paste", (e) => {
         e.preventDefault();
+        clearLockVisual();
         const digits = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, 6);
         digits.split("").forEach((d, i) => { if (otpInputs[i]) otpInputs[i].value = d; });
         otpInputs[Math.min(digits.length, 5)].focus();
@@ -269,10 +629,7 @@
       });
     });
 
-    let isBusy = false;
-    let resendTimerId = null;
     const sendOtpBtn = document.getElementById("sendOtpBtn");
-
     sendOtpBtn.addEventListener("click", async () => {
       if (isBusy) return;
       const email = document.getElementById("otpEmail").value.trim();
@@ -298,45 +655,66 @@
     });
 
     function setUnlocked(ok, msg) {
+      card.classList.remove("is-testing", "is-unlocked", "is-error");
+      void card.offsetWidth;
+      card.classList.add(ok ? "is-unlocked" : "is-error");
+      const color = ok ? "var(--success)" : "var(--error)";
+      lockArc.setAttribute("stroke", color);
+      lockBody.setAttribute("stroke", color);
+      lockHole.setAttribute("fill", color);
+      lockSlot.setAttribute("fill", color);
       statusEl.className = ok ? "status ok" : "status err";
       statusEl.textContent = msg;
-      lockArc.style.transform = ok ? "translateY(-5px)" : "translateY(0)";
-      lockArc.setAttribute("stroke", ok ? "var(--success)" : "var(--error)");
     }
 
     document.getElementById("pwPanel").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (isBusy) return;
-      const btn = e.target.querySelector('button[type="submit"]');
+      const btn = document.getElementById("pwSubmit");
       isBusy = true;
-      btn.disabled = true;
+      clearLockVisual();
+      card.classList.add("is-testing");
+      setBtnState(btn, "loading", "Unlock with Password");
       try {
         const res = await betterAuthAdapter.signInPassword(
           document.getElementById("pwEmail").value.trim(),
           document.getElementById("pwInput").value
         );
         setUnlocked(res.ok, res.ok ? "Unlocked. Session established." : res.message);
+        if (res.ok) {
+          setBtnState(btn, "success", "Unlocked");
+          setTimeout(() => setBtnState(btn, "idle", "Unlock with Password"), 2200);
+        } else {
+          setBtnState(btn, "idle", "Unlock with Password");
+        }
       } finally {
         isBusy = false;
-        btn.disabled = false;
       }
     });
 
     document.getElementById("otpPanel").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (isBusy) return;
-      const btn = e.target.querySelector('button[type="submit"]');
+      const btn = document.getElementById("otpSubmit");
       isBusy = true;
-      btn.disabled = true;
+      clearLockVisual();
+      card.classList.add("is-testing");
+      setBtnState(btn, "loading", "Verify 6-Digit OTP");
       try {
         const res = await betterAuthAdapter.verifyEmailOtp(
           document.getElementById("otpEmail").value.trim(),
           otpInputs.map((i) => i.value).join("")
         );
         setUnlocked(res.ok, res.ok ? "OTP verified. Session established." : res.message);
+        if (res.ok) {
+          otpInputs.forEach((i) => (i.value = "•"));
+          setBtnState(btn, "success", "Verified");
+          setTimeout(() => setBtnState(btn, "idle", "Verify 6-Digit OTP"), 2200);
+        } else {
+          setBtnState(btn, "idle", "Verify 6-Digit OTP");
+        }
       } finally {
         isBusy = false;
-        btn.disabled = false;
       }
     });
   </script>

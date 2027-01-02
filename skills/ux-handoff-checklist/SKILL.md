@@ -12,6 +12,7 @@ Keep every interface clear, forgiving, and visually breathable by enforcing foun
 - Before UI handoff or shipping frontend components (forms, settings, tables, lists, modals, checkout, product cards).
 - UX/UI audits ("UI looks clean but users get confused", "settings screen has too many borders", "review this form UX").
 - Mandatory quality gate alongside `mobile-app-feel-ui`, `premium-web-effects`, and `responsive-layout-foundations`.
+- **Scope note:** Covers full pre-handoff usability (forms, borders, errors, Settings, checkout trust, 20 motion/UX principles). For a measurable pass/fail audit of 7 behavioral laws (Closure peek, Figure & Ground, Banner Blindness, Parkinson, Connectedness, Choice Overload, Hick's fold), use `../ux-laws-practical/SKILL.md`.
 
 ## 4 Foundational UX Laws (UX Law 101)
 

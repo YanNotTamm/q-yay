@@ -1,6 +1,6 @@
 ---
 name: web-performance-diagnosis
-description: Diagnose a slow website by measuring where time goes (DNS, connection, TLS, time-to-first-byte, transfer, browser rendering) before choosing a fix. Use when a site feels slow, TTFB is suspected, or performance work needs evidence instead of guessing.
+description: Diagnose slow sites by measuring DNS, TCP, TLS, TTFB, transfer, and render across repeat runs before fixing the biggest bottleneck.
 ---
 
 # Web Performance Diagnosis

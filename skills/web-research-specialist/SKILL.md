@@ -1,6 +1,6 @@
 ---
 name: web-research-specialist
-description: Structured, evidence-first web research workflow: query decomposition, 4-tier source authority, multi-source triangulation, recency verification, and cited synthesis with zero fabricated URLs or claims.
+description: Evidence-first web research: query decomposition, 4-tier authority, triangulation, recency stamps, cited synthesis, and zero fabricated URLs.
 ---
 
 # Web Research Specialist

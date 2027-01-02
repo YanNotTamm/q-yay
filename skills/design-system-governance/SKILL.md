@@ -1,6 +1,6 @@
 ---
 name: design-system-governance
-description: Build and govern scalable design systems (tokens, 45-75ch copy, component variants/states, toast vs banner vs modal, form defaults, docs). Use for UI libraries or consistency.
+description: Govern design systems: tokens, 45-75ch copy, component variants/states, toast vs banner vs modal, form defaults, and docs sync.
 ---
 
 # Design System & Component Governance

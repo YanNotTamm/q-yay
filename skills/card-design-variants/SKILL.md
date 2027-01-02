@@ -1,6 +1,6 @@
 ---
 name: card-design-variants
-description: Choose among 15 named card designs (simple, outline, accent, stacked, floating, split, fold, ticket, dashed, offset, glass, gradient, inset, cut-corner, glow) by content job, with restraint rules. Use for dashboard, list, pricing, event, and feature cards.
+description: Pick from 15 named card variants (simple, outline, accent, split, floating, glass, ticket, glow) by job with restraint rules. Use for dashboards and lists.
 ---
 
 # Card Design Variants

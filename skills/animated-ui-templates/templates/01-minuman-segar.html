@@ -42,6 +42,21 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;back
 .dot{position:absolute;top:-5px;right:-9px;background:#111;color:#FCE68A;font-size:9px;font-weight:800;min-width:17px;height:17px;border-radius:99px;display:grid;place-items:center;padding:0 4px}
 .drawer{position:absolute;left:14px;right:14px;bottom:14px;background:#111;color:#fff;border-radius:26px;padding:16px;z-index:10;box-shadow:0 24px 48px rgba(0,0,0,.35);transform:translateY(125%);transition:transform .38s cubic-bezier(.22,1,.36,1)}
 .drawer.open{transform:translateY(0)}
+.icbtn:focus-visible,.vpill:focus-visible,.add:focus-visible,.dock-btn:focus-visible,.fab:focus-visible{outline:2px solid #0284c7;outline-offset:2px}
+.add:active,.fab:active,.vpill:active,.icbtn:active{transform:scale(.92)}
+@keyframes badgePop{0%{transform:scale(1)}45%{transform:scale(1.45)}100%{transform:scale(1)}}
+.dot.pop{animation:badgePop 280ms cubic-bezier(.34,1.56,.64,1)}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-force-motion="true"]) *, :root:not([data-force-motion="true"]) *::before, :root:not([data-force-motion="true"]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .rm-preview-pill { display: inline-flex; }
+}
+.rm-preview-pill{display:none;position:fixed;right:14px;bottom:14px;z-index:9999;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(15,23,42,.18);background:rgba(15,23,42,.88);color:#fff;font:700 12px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.rm-preview-pill[aria-pressed="true"]{background:#047857;border-color:#34d399}
 </style>
 </head>
 <body>
@@ -120,6 +135,11 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;back
 let tokens=24, cart=[];
 const tokEl=document.getElementById('token-num'), cntEl=document.getElementById('cart-cnt'), drawer=document.getElementById('drawer'), listEl=document.getElementById('cart-list');
 function pop(){ tokEl.classList.add('pop'); setTimeout(()=>tokEl.classList.remove('pop'),260); }
+function popBadge(){ cntEl.classList.remove('pop'); void cntEl.offsetWidth; cntEl.classList.add('pop'); }
+const rmBtn=document.createElement('button');
+rmBtn.type='button'; rmBtn.className='rm-preview-pill'; rmBtn.setAttribute('aria-pressed','false'); rmBtn.textContent='Play Motion Preview';
+document.body.appendChild(rmBtn);
+rmBtn.addEventListener('click',()=>{ const on=document.documentElement.dataset.forceMotion==='true'; if(on){ delete document.documentElement.dataset.forceMotion; rmBtn.setAttribute('aria-pressed','false'); rmBtn.textContent='Play Motion Preview'; } else { document.documentElement.dataset.forceMotion='true'; rmBtn.setAttribute('aria-pressed','true'); rmBtn.textContent='Motion Preview: ON'; } window.dispatchEvent(new CustomEvent('qyay-motion-change')); });
 function render(){
   tokEl.textContent=tokens; cntEl.textContent=cart.length;
   if(!cart.length){ listEl.textContent='Tap + on Matcha Cloud or Berry Shake.'; return; }
@@ -127,8 +147,8 @@ function render(){
   listEl.innerHTML=cart.map(i=>`<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #222"><span>${i.name}</span><span style="color:#FCE68A">${i.tok} tok</span></div>`).join('')+`<div style="margin-top:8px;font-weight:700;color:#fff;display:flex;justify-content:space-between"><span>Total</span><span>${sum} tokens</span></div>`;
 }
 document.getElementById('btn-swipe').addEventListener('click',()=>{ tokens++; pop(); render(); });
-document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',()=>{ cart.push({name:b.dataset.name,tok:Number(b.dataset.tok)}); render(); }));
-document.getElementById('btn-fab').addEventListener('click',()=>{ cart.push({name:'Matcha Cloud',tok:3}); render(); });
+document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',()=>{ cart.push({name:b.dataset.name,tok:Number(b.dataset.tok)}); popBadge(); render(); }));
+document.getElementById('btn-fab').addEventListener('click',()=>{ cart.push({name:'Matcha Cloud',tok:3}); popBadge(); render(); });
 document.getElementById('nav-cart').addEventListener('click',()=>drawer.classList.toggle('open'));
 document.getElementById('nav-shop').addEventListener('click',()=>drawer.classList.remove('open'));
 document.getElementById('btn-close').addEventListener('click',()=>drawer.classList.remove('open'));

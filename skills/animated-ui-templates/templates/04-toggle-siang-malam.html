@@ -39,6 +39,19 @@ body.night .stars{opacity:1}
 .ctrl{margin-top:34px;display:flex;gap:8px;background:rgba(15,15,20,.48);backdrop-filter:blur(14px);padding:6px;border-radius:99px;border:1px solid rgba(255,255,255,.16)}
 .cbtn{border:none;background:transparent;color:#e2e8f0;font-size:12px;font-weight:700;padding:8px 16px;border-radius:99px;cursor:pointer;transition:all .2s}
 .cbtn.active{background:#fff;color:#111}
+button:focus-visible,.pill:focus-visible{outline:2px solid #0284c7;outline-offset:3px}
+.pill:active,.cbtn:active{transform:scale(.95)}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-force-motion="true"]) *, :root:not([data-force-motion="true"]) *::before, :root:not([data-force-motion="true"]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .rm-preview-pill { display: inline-flex; }
+}
+.rm-preview-pill{display:none;position:fixed;right:14px;bottom:14px;z-index:9999;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(15,23,42,.18);background:rgba(15,23,42,.88);color:#fff;font:700 12px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.rm-preview-pill[aria-pressed="true"]{background:#047857;border-color:#34d399}
 </style>
 </head>
 <body>
@@ -76,9 +89,19 @@ function setMode(m){
   document.body.className = m;
   document.querySelectorAll('.cbtn[data-m]').forEach(b=>b.classList.toggle('active', b.dataset.m===m));
 }
+const prefersReduced = () => !document.documentElement.dataset.forceMotion && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rmBtn = document.createElement('button');
+rmBtn.type = 'button'; rmBtn.className = 'rm-preview-pill'; rmBtn.setAttribute('aria-pressed','false'); rmBtn.textContent = 'Play Motion Preview';
+document.body.appendChild(rmBtn);
+rmBtn.addEventListener('click', ()=>{
+  const on = document.documentElement.dataset.forceMotion === 'true';
+  if(on){ delete document.documentElement.dataset.forceMotion; rmBtn.setAttribute('aria-pressed','false'); rmBtn.textContent = 'Play Motion Preview'; clearInterval(timer); }
+  else { document.documentElement.dataset.forceMotion = 'true'; rmBtn.setAttribute('aria-pressed','true'); rmBtn.textContent = 'Motion Preview: ON'; startAuto(); }
+  window.dispatchEvent(new CustomEvent('qyay-motion-change'));
+});
 function startAuto(){
   clearInterval(timer);
-  if(auto) timer = setInterval(()=>setMode(modes[(idx+1)%3]), 2400);
+  if(auto && !prefersReduced()) timer = setInterval(()=>setMode(modes[(idx+1)%3]), 2400);
 }
 document.getElementById('pill').addEventListener('click', ()=>{ auto=false; autoBtn.classList.remove('active'); clearInterval(timer); setMode(modes[(idx+1)%3]); });
 document.querySelectorAll('.cbtn[data-m]').forEach(b=>b.addEventListener('click', ()=>{ auto=false; autoBtn.classList.remove('active'); clearInterval(timer); setMode(b.dataset.m); }));

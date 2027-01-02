@@ -1,11 +1,13 @@
 ---
 name: ux-laws-practical
-description: Apply seven practical UX laws (Closure, Figure & Ground, Banner Blindness, Parkinson's, Uniform Connectedness, Choice Overload, Hick's) as concrete UI checks with measurable targets. Use when designing or auditing lists, modals, forms, and option screens.
+description: Audit screens with 7 measurable UX laws (Closure peek, Figure & Ground, Banner Blindness, Parkinson autofill, Connectedness, Choice Overload, Hick's fold).
 ---
 
 # UX Laws (Practical)
 
 Seven laws, each as a testable UI rule. Numbers below are demonstration targets, not universal constants — treat them as starting targets, verify on the real screen.
+
+> **Scope note:** Use this skill for a measurable pass/fail audit of these 7 behavioral UX laws per screen. For broader pre-handoff checks (48px form ergonomics, border restraint, 3-pillar error handling, Settings screens, checkout trust, and 20 motion/UX principles), pair with `../ux-handoff-checklist/SKILL.md`.
 
 ## 1. Law of Closure — let the next card peek
 The eye completes cut-off shapes. A list that fills the screen exactly looks finished, so users stop scrolling.

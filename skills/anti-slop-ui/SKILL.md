@@ -1,6 +1,6 @@
 ---
 name: anti-slop-ui
-description: Anti-slop UI framework enforcing 6 rules (hierarchy, 8px spacing, 3-size type, semantic color, thumb zone, micro-interaction). Use when building or auditing web/mobile screens.
+description: Anti-slop UI framework: 6 rules (hierarchy, 8px spacing, 3-size type, semantic color, thumb zone, micro-interaction) for web/mobile builds and audits.
 ---
 
 # Anti-Slop UI (6-Term Precision Prompt & Audit Framework)

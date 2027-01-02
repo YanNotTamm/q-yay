@@ -30,6 +30,22 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;back
 .check{display:none;width:58px;height:58px;margin:14px auto 10px;border-radius:18px;background:linear-gradient(145deg,#22c55e,#16a34a);color:#fff;font-size:30px;place-items:center;box-shadow:0 14px 28px rgba(22,163,74,.4)}
 .check.show{display:grid;animation:popIn .45s cubic-bezier(.34,1.56,.64,1)}
 .foot{margin-top:14px;background:#fff;border-radius:18px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 10px 24px rgba(15,23,42,.05);font-size:11px}
+@keyframes errShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.inputs.shake{animation:errShake 340ms cubic-bezier(.36,.07,.19,.97)}
+.box.err{border-color:#dc2626!important;color:#dc2626!important;box-shadow:0 0 0 3px rgba(220,38,38,.15)!important}
+.box:hover{border-color:#94a3b8}
+button:focus-visible,.box:focus-visible{outline:2px solid #3b5bdb;outline-offset:2px}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-force-motion="true"]) *, :root:not([data-force-motion="true"]) *::before, :root:not([data-force-motion="true"]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .rm-preview-pill { display: inline-flex; }
+}
+.rm-preview-pill{display:none;position:fixed;right:14px;bottom:14px;z-index:9999;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(15,23,42,.18);background:rgba(15,23,42,.88);color:#fff;font:700 12px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.rm-preview-pill[aria-pressed="true"]{background:#047857;border-color:#34d399}
 </style>
 </head>
 <body>
@@ -82,6 +98,16 @@ const boxes = Array.from(document.querySelectorAll('.box'));
 const stage = document.getElementById('stage'), karc = document.getElementById('karc');
 const lst = document.getElementById('lst'), hd = document.getElementById('hd'), sb = document.getElementById('sb');
 const inputs = document.getElementById('inputs'), chk = document.getElementById('chk');
+const prefersReduced = () => !document.documentElement.dataset.forceMotion && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rmBtn = document.createElement('button');
+rmBtn.type='button'; rmBtn.className='rm-preview-pill'; rmBtn.setAttribute('aria-pressed','false'); rmBtn.textContent='Play Motion Preview';
+document.body.appendChild(rmBtn);
+rmBtn.addEventListener('click',()=>{
+  const on=document.documentElement.dataset.forceMotion==='true';
+  if(on){ delete document.documentElement.dataset.forceMotion; rmBtn.setAttribute('aria-pressed','false'); rmBtn.textContent='Play Motion Preview'; }
+  else { document.documentElement.dataset.forceMotion='true'; rmBtn.setAttribute('aria-pressed','true'); rmBtn.textContent='Motion Preview: ON'; playDemo(); }
+  window.dispatchEvent(new CustomEvent('qyay-motion-change'));
+});
 let timers = [];
 function clearT(){ timers.forEach(clearTimeout); timers=[]; }
 function reset(){
@@ -92,10 +118,11 @@ function reset(){
   karc.style.strokeDashoffset = '100.5';
   lst.textContent = '• Locked'; lst.style.color = '#64748b';
   hd.textContent = 'Welcome back, Alamin'; hd.style.color = '#0f172a';
-  sb.textContent = 'Enter the 4-digit code we sent you';
+  sb.textContent = 'Enter the 4-digit code (demo: 7524)';
   inputs.style.display = 'flex';
+  inputs.classList.remove('shake');
   chk.classList.remove('show');
-  boxes.forEach(b=>{ b.value=''; b.classList.remove('filled'); });
+  boxes.forEach(b=>{ b.value=''; b.classList.remove('filled','err'); b.disabled=false; });
 }
 function updateRing(){
   const n = boxes.filter(b=>b.value.trim()!=='').length;
@@ -104,24 +131,37 @@ function updateRing(){
   if(n===4) verify();
 }
 function verify(){
+  const code = boxes.map(b=>b.value).join('');
   lst.textContent = '• Checking'; lst.style.color = '#3b5bdb';
   sb.textContent = 'Verifying your code...';
   karc.classList.add('checking');
+  boxes.forEach(b=>b.disabled=true);
   timers.push(setTimeout(()=>{
     karc.classList.remove('checking');
-    stage.classList.add('unlocked');
-    karc.style.stroke = '#16a34a';
-    lst.textContent = '• Unlocked'; lst.style.color = '#16a34a';
-    hd.textContent = "You're in, Alamin"; hd.style.color = '#16a34a';
-    sb.textContent = 'Identity confirmed. Your account is open.';
-    inputs.style.display = 'none';
-    chk.classList.add('show');
-  }, 800));
+    if(code === '7524'){
+      boxes.forEach(b=>{ b.value='•'; });
+      stage.classList.add('unlocked');
+      karc.style.stroke = '#16a34a';
+      lst.textContent = '• Unlocked'; lst.style.color = '#16a34a';
+      hd.textContent = "You're in, Alamin"; hd.style.color = '#16a34a';
+      sb.textContent = 'Identity confirmed. Your account is open.';
+      inputs.style.display = 'none';
+      chk.classList.add('show');
+    } else {
+      karc.style.stroke = '#dc2626';
+      lst.textContent = '• Invalid'; lst.style.color = '#dc2626';
+      sb.textContent = 'Wrong code. Try demo code 7524.';
+      boxes.forEach(b=>b.classList.add('err'));
+      inputs.classList.remove('shake'); void inputs.offsetWidth; inputs.classList.add('shake');
+      timers.push(setTimeout(()=>{ reset(); boxes[0].focus(); }, 650));
+    }
+  }, prefersReduced() ? 180 : 800));
 }
 function playDemo(){
   reset();
+  const step = prefersReduced() ? 40 : 260;
   ['7','5','2','4'].forEach((d,i)=>{
-    timers.push(setTimeout(()=>{ boxes[i].value=d; updateRing(); }, 450 + i*260));
+    timers.push(setTimeout(()=>{ boxes[i].value=d; updateRing(); }, 250 + i*step));
   });
 }
 boxes.forEach((b,i)=>{
@@ -131,10 +171,17 @@ boxes.forEach((b,i)=>{
     updateRing();
   });
   b.addEventListener('keydown', e=>{ if(e.key==='Backspace' && !b.value && i>0) boxes[i-1].focus(); });
+  b.addEventListener('paste', e=>{
+    e.preventDefault();
+    const digits = (e.clipboardData?.getData('text')||'').replace(/\D/g,'').slice(0,4);
+    digits.split('').forEach((d,idx)=>{ if(boxes[idx]) boxes[idx].value=d; });
+    boxes[Math.min(digits.length,3)].focus();
+    updateRing();
+  });
 });
 document.getElementById('btn-replay').addEventListener('click', playDemo);
 document.getElementById('btn-clear').addEventListener('click', reset);
-playDemo();
+if(!prefersReduced()) playDemo(); else reset();
 </script>
 </body>
 </html>

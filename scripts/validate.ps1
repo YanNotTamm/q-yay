@@ -86,11 +86,21 @@ foreach ($file in $SkillFiles) {
     }
 }
 
-# Validate UTF-8 no BOM & line endings
+# Validate router & README coverage for every skill folder
+$RouterPath = Join-Path $SkillsDir "q-yay-router/SKILL.md"
+$RouterText = if (Test-Path -LiteralPath $RouterPath) { [System.IO.File]::ReadAllText($RouterPath, [System.Text.Encoding]::UTF8) } else { "" }
+foreach ($folder in $SkillFolders) {
+    if ($folder.Name -ne "q-yay-router" -and $RouterText -notmatch [regex]::Escape($folder.Name)) {
+        $Errors.Add("Orphan skill not routed in skills/q-yay-router/SKILL.md: $($folder.Name)")
+    }
+}
+
+# Validate UTF-8 no BOM & line endings (exclude .git, node_modules, and vendor-skills)
 $CheckFiles = Get-ChildItem -LiteralPath $RepoDir -Recurse -File |
     Where-Object {
         $_.FullName -notmatch '\\\.git(\\|$)' -and
         $_.FullName -notmatch '\\node_modules(\\|$)' -and
+        $_.FullName -notmatch '\\vendor-skills(\\|$)' -and
         ($_.Extension -in '.sh', '.ps1', '.md', '.html' -or $_.Name -like '.git*')
     }
 
@@ -107,13 +117,18 @@ foreach ($f in $CheckFiles) {
     }
 }
 
-# Verify skill count parity in README.md and README.id.md
+# Verify skill count & catalog coverage in README.md and README.id.md
 foreach ($readmeName in @("README.md", "README.id.md")) {
     $rp = Join-Path $RepoDir $readmeName
     if (Test-Path -LiteralPath $rp) {
         $rt = [System.IO.File]::ReadAllText($rp, [System.Text.Encoding]::UTF8)
         if ($rt -notmatch "\b$SkillCount\s+(?:core\s+)?skills\b" -and $rt -notmatch "\b$SkillCount\s+skill\b") {
             $Errors.Add("Skill count ($SkillCount) not mentioned accurately in $readmeName")
+        }
+        foreach ($folder in $SkillFolders) {
+            if ($rt -notmatch [regex]::Escape($folder.Name)) {
+                $Errors.Add("Skill '$($folder.Name)' missing from $readmeName")
+            }
         }
     }
 }

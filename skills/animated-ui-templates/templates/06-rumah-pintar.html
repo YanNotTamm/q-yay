@@ -21,6 +21,22 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;back
 .room{flex:1;background:#111;color:#fff;border:none;border-radius:99px;padding:12px 14px;font-size:10px;font-weight:800;letter-spacing:.08em;cursor:pointer}
 .knob{width:144px;height:144px;border-radius:50%;background:#fff;box-shadow:0 12px 28px rgba(0,0,0,.08),inset 0 0 0 8px #f5f5f4;display:grid;place-items:center;position:relative}
 .tbtn{width:36px;height:30px;border-radius:99px;border:1px solid #e7e5e4;background:#fff;cursor:pointer;font-weight:800}
+@keyframes domeBreathe{0%,100%{filter:brightness(1)}50%{filter:brightness(1.08)}}
+.dome{animation:domeBreathe 3.8s ease-in-out infinite}
+.slider{touch-action:none;user-select:none}
+button:focus-visible{outline:2px solid #ea580c;outline-offset:2px}
+button:active{transform:scale(.93)}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-force-motion="true"]) *, :root:not([data-force-motion="true"]) *::before, :root:not([data-force-motion="true"]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .rm-preview-pill { display: inline-flex; }
+}
+.rm-preview-pill{display:none;position:fixed;right:14px;bottom:14px;z-index:9999;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(15,23,42,.18);background:rgba(15,23,42,.88);color:#fff;font:700 12px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.rm-preview-pill[aria-pressed="true"]{background:#047857;border-color:#34d399}
 </style>
 </head>
 <body>
@@ -96,17 +112,44 @@ function renderT(){
     ? `radial-gradient(circle at 50% 15%,rgba(255,237,213,.88),rgba(234,88,12,${0.22+r*0.3}) 65%,rgba(67,20,7,.75) 100%)`
     : `radial-gradient(circle at 50% 15%,rgba(224,242,254,.88),rgba(2,132,199,.32) 65%,rgba(12,74,110,.72) 100%)`;
 }
-document.getElementById('ltog').addEventListener('click', ()=>{ lv=lv>0?0:8; renderL(); });
-document.getElementById('lup').addEventListener('click', ()=>{ lv=(lv%8)+1; renderL(); });
-document.getElementById('lroom').addEventListener('click', e=>{ lIdx=(lIdx+1)%lamps.length; e.target.textContent=lamps[lIdx]; });
-document.getElementById('tup').addEventListener('click', ()=>{ temp=Math.min(30,temp+1); renderT(); });
-document.getElementById('tdn').addEventListener('click', ()=>{ temp=Math.max(16,temp-1); renderT(); });
-document.getElementById('tboost').addEventListener('click', ()=>{ temp=Math.min(30,temp+1); renderT(); });
-document.getElementById('troom').addEventListener('click', e=>{ rIdx=(rIdx+1)%rooms.length; e.target.textContent=rooms[rIdx]; });
-// Choreographed startup sweep just like the video!
+const prefersReduced = () => !document.documentElement.dataset.forceMotion && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rmBtn = document.createElement('button');
+rmBtn.type='button'; rmBtn.className='rm-preview-pill'; rmBtn.setAttribute('aria-pressed','false'); rmBtn.textContent='Play Motion Preview';
+document.body.appendChild(rmBtn);
+let sweepTimers=[];
+function stopSweep(){ sweepTimers.forEach(clearTimeout); sweepTimers=[]; }
+function scrubBars(clientY){
+  const rect=bars.getBoundingClientRect();
+  const ratio=1-Math.max(0,Math.min(1,(clientY-rect.top)/rect.height));
+  const next=Math.max(0,Math.min(8,Math.round(ratio*8)));
+  if(next!==lv){ lv=next; renderL(); }
+}
+let draggingBars=false;
+bars.addEventListener('pointerdown',e=>{ stopSweep(); draggingBars=true; bars.setPointerCapture?.(e.pointerId); scrubBars(e.clientY); });
+bars.addEventListener('pointermove',e=>{ if(draggingBars) scrubBars(e.clientY); });
+bars.addEventListener('pointerup',()=>{ draggingBars=false; });
+document.getElementById('ltog').addEventListener('click', ()=>{ stopSweep(); lv=lv>0?0:8; renderL(); });
+document.getElementById('lup').addEventListener('click', ()=>{ stopSweep(); lv=(lv%8)+1; renderL(); });
+document.getElementById('lroom').addEventListener('click', e=>{ stopSweep(); lIdx=(lIdx+1)%lamps.length; e.target.textContent=lamps[lIdx]; });
+document.getElementById('tup').addEventListener('click', ()=>{ stopSweep(); temp=Math.min(30,temp+1); renderT(); });
+document.getElementById('tdn').addEventListener('click', ()=>{ stopSweep(); temp=Math.max(16,temp-1); renderT(); });
+document.getElementById('tboost').addEventListener('click', ()=>{ stopSweep(); temp=Math.min(30,temp+1); renderT(); });
+document.getElementById('troom').addEventListener('click', e=>{ stopSweep(); rIdx=(rIdx+1)%rooms.length; e.target.textContent=rooms[rIdx]; });
+function playSweep(){
+  stopSweep(); lv=0; temp=20; renderL(); renderT();
+  [1,2,3,4,5,6,7,8].forEach((v,i)=>sweepTimers.push(setTimeout(()=>{ lv=v; renderL(); }, 250 + i*120)));
+  [21,22,23,24].forEach((v,i)=>sweepTimers.push(setTimeout(()=>{ temp=v; renderT(); }, 700 + i*220)));
+}
+rmBtn.addEventListener('click',()=>{
+  const on=document.documentElement.dataset.forceMotion==='true';
+  if(on){ delete document.documentElement.dataset.forceMotion; rmBtn.setAttribute('aria-pressed','false'); rmBtn.textContent='Play Motion Preview'; }
+  else { document.documentElement.dataset.forceMotion='true'; rmBtn.setAttribute('aria-pressed','true'); rmBtn.textContent='Motion Preview: ON'; playSweep(); }
+  window.dispatchEvent(new CustomEvent('qyay-motion-change'));
+});
+// Choreographed startup sweep (respects reduced motion)
 renderL(); renderT();
-[1,2,3,4,5,6,7,8].forEach((v,i)=>setTimeout(()=>{ lv=v; renderL(); }, 350 + i*140));
-[21,22,23,24].forEach((v,i)=>setTimeout(()=>{ temp=v; renderT(); }, 900 + i*260));
+if(!prefersReduced()) playSweep();
+else { lv=6; temp=23; renderL(); renderT(); }
 </script>
 </body>
 </html>

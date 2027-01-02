@@ -1,6 +1,6 @@
 ---
 name: lean-engineering-workflow
-description: Lean engineering discipline: clarify first, minimal diffs, native-first, guard clauses, S.O.L.I.D., TDD, execution proof, and HANDOFF.md. Use for features, refactors, or reviews.
+description: Lean engineering discipline: clarify first, minimal diffs, guard clauses, S.O.L.I.D., TDD, execution proof, and HANDOFF.md. Use for features, refactors, or reviews.
 ---
 
 # Lean Engineering Workflow (Anti-Bloat & Vibe Coding Discipline)

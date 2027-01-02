@@ -25,6 +25,19 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;back
 .pull::after{content:'';width:10px;height:24px;border-radius:99px;background:#334155}
 .top{position:absolute;top:14px;left:18px;right:18px;z-index:10;display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:11px;font-weight:700}
 .zbtn{background:rgba(0,0,0,.62);backdrop-filter:blur(6px);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer}
+button:focus-visible,#pull:focus-visible{outline:2px solid #f59e0b;outline-offset:3px}
+#pull{touch-action:none}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-force-motion="true"]) *, :root:not([data-force-motion="true"]) *::before, :root:not([data-force-motion="true"]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .rm-preview-pill { display: inline-flex; }
+}
+.rm-preview-pill{display:none;position:fixed;right:14px;bottom:14px;z-index:9999;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(15,23,42,.92);color:#fff;font:700 12px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.rm-preview-pill[aria-pressed="true"]{background:#047857;border-color:#34d399}
 </style>
 </head>
 <body>
@@ -46,7 +59,12 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;back
 <script>
 const phone=document.getElementById('phone'), dl=document.getElementById('dl'), dr=document.getElementById('dr'), teeth=document.getElementById('teeth'), pull=document.getElementById('pull'), headline=document.getElementById('headline'), btn=document.getElementById('btn-zip'), sparks=document.getElementById('sparks');
 for(let i=0;i<28;i++){ const s=document.createElement('span'); s.className='spark'; s.style.left=Math.random()*100+'%'; s.style.top=(22+Math.random()*68)+'%'; s.style.animationDelay=(Math.random()*3.4).toFixed(2)+'s'; sparks.appendChild(s); }
-let p=0.08, drag=false;
+const prefersReduced = () => !document.documentElement.dataset.forceMotion && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rmBtn = document.createElement('button');
+rmBtn.type = 'button'; rmBtn.className = 'rm-preview-pill'; rmBtn.setAttribute('aria-pressed','false'); rmBtn.textContent = 'Play Motion Preview';
+document.body.appendChild(rmBtn);
+let p=0.08, drag=false, rafId=0, autoTimer=0;
+function cancelAuto(){ if(autoTimer){ clearTimeout(autoTimer); autoTimer=0; } if(rafId){ cancelAnimationFrame(rafId); rafId=0; } }
 function apply(v){
   p=Math.max(0,Math.min(1,v));
   dl.style.transform=`translateX(${-p*112}%) rotate(${-p*16}deg)`;
@@ -58,22 +76,27 @@ function apply(v){
   btn.textContent=p>0.5?'Zip Up ↑':'Unzip ↓';
 }
 function animateTo(target,dur=1200){
+  cancelAuto();
+  if(prefersReduced()){ apply(target); return; }
   const start=p, diff=target-start, t0=performance.now();
-  function step(now){ const k=Math.min(1,(now-t0)/dur); apply(start+diff*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(step); }
-  requestAnimationFrame(step);
+  function step(now){ const k=Math.min(1,(now-t0)/dur); apply(start+diff*(1-Math.pow(1-k,3))); if(k<1) rafId=requestAnimationFrame(step); else rafId=0; }
+  rafId=requestAnimationFrame(step);
 }
 function onMove(y){ const r=phone.getBoundingClientRect(); apply((y-r.top-50)/(r.height-110)); }
-pull.addEventListener('mousedown',()=>drag=true);
-window.addEventListener('mousemove',e=>{ if(drag) onMove(e.clientY); });
-window.addEventListener('mouseup',()=>drag=false);
-pull.addEventListener('touchstart',()=>drag=true,{passive:true});
-window.addEventListener('touchmove',e=>{ if(drag) onMove(e.touches[0].clientY); },{passive:true});
-window.addEventListener('touchend',()=>drag=false);
+pull.addEventListener('pointerdown',e=>{ cancelAuto(); drag=true; pull.setPointerCapture?.(e.pointerId); });
+window.addEventListener('pointermove',e=>{ if(drag) onMove(e.clientY); });
+window.addEventListener('pointerup',()=>{ drag=false; });
 btn.addEventListener('click',()=>animateTo(p>0.5?0.08:1,750));
 document.getElementById('btn-rezip').addEventListener('click',()=>animateTo(0.08,750));
 document.getElementById('btn-cont').addEventListener('click',()=>{ headline.innerHTML='WELCOME<br>ABOARD!'; });
+rmBtn.addEventListener('click',()=>{
+  const on = document.documentElement.dataset.forceMotion === 'true';
+  if(on){ delete document.documentElement.dataset.forceMotion; rmBtn.setAttribute('aria-pressed','false'); rmBtn.textContent = 'Play Motion Preview'; }
+  else { document.documentElement.dataset.forceMotion = 'true'; rmBtn.setAttribute('aria-pressed','true'); rmBtn.textContent = 'Motion Preview: ON'; animateTo(p>0.5?0.08:1,1100); }
+  window.dispatchEvent(new CustomEvent('qyay-motion-change'));
+});
 apply(0.08);
-setTimeout(()=>animateTo(1,1450),650);
+if(!prefersReduced()) autoTimer=setTimeout(()=>animateTo(1,1450),650);
 </script>
 </body>
 </html>

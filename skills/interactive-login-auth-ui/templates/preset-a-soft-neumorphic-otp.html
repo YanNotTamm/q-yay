@@ -6,26 +6,36 @@
   <title>Preset A - Soft Neumorphic OTP (Better Auth Ready)</title>
   <style>
     :root {
-      --bg: #e9eef5;
-      --surface: #e9eef5;
+      --bg: #e4ebf3;
+      --surface: #e8eef5;
       --text: #0f172a;
       --muted: #475569;
       --accent: #0369a1;
-      --error: #dc2626;
-      --success: #16a34a;
-      --shadow-dark: #c5cedb;
+      --accent-soft: rgba(3, 105, 161, 0.16);
+      --error: #b91c1c;
+      --error-soft: rgba(185, 28, 28, 0.16);
+      --success: #047857;
+      --success-soft: rgba(4, 120, 87, 0.18);
+      --shadow-dark: #bcc7d6;
       --shadow-light: #ffffff;
+      --rim: rgba(255, 255, 255, 0.78);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
     [data-theme="dark"] {
-      --bg: #161b26;
-      --surface: #161b26;
+      --bg: #121722;
+      --surface: #171d2b;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.2);
       --error: #f87171;
-      --success: #4ade80;
-      --shadow-dark: #0b0e14;
-      --shadow-light: #232b3d;
+      --error-soft: rgba(248, 113, 113, 0.2);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.22);
+      --shadow-dark: #0a0d14;
+      --shadow-light: #242d42;
+      --rim: rgba(255, 255, 255, 0.06);
     }
     * { box-sizing: border-box; }
     body {
@@ -33,101 +43,261 @@
       min-height: 100dvh;
       display: flex;
       padding: 24px 16px;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 20% 15%, var(--shadow-light), transparent 46%),
+        radial-gradient(circle at 82% 85%, var(--shadow-dark), transparent 52%),
+        var(--bg);
       color: var(--text);
-      font: 500 16px/1.45 system-ui, -apple-system, sans-serif;
+      font: 500 16px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: clip;
       overflow-y: auto;
-      transition: background 220ms ease, color 220ms ease;
+      transition: background 280ms ease, color 260ms ease;
     }
+
     .card {
       margin: auto;
+      position: relative;
       width: 100%;
-      max-width: 390px;
-      padding: 28px 24px;
-      border-radius: 28px;
-      background: var(--surface);
-      box-shadow: 12px 12px 26px var(--shadow-dark), -12px -12px 26px var(--shadow-light);
+      max-width: 400px;
+      padding: 26px 24px 24px;
+      border-radius: 32px;
+      background: linear-gradient(145deg, color-mix(in srgb, var(--shadow-light) 35%, var(--surface)), var(--surface));
+      border: 1px solid var(--rim);
+      box-shadow:
+        16px 16px 34px var(--shadow-dark),
+        -14px -14px 30px var(--shadow-light),
+        inset 1px 1px 2px var(--rim);
       text-align: center;
+      transition: background 280ms ease, box-shadow 280ms ease, border-color 280ms ease;
     }
+
     .top-bar {
       display: flex;
-      justify-content: flex-end;
-      margin-bottom: 8px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
     }
-    .theme-btn {
+    .demo-chip {
       min-height: 36px;
       padding: 0 12px;
       border: 0;
       border-radius: 999px;
       background: var(--surface);
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
+      box-shadow: 4px 4px 9px var(--shadow-dark), -4px -4px 9px var(--shadow-light);
+      transition: transform 140ms var(--ease-spring), box-shadow 160ms ease;
     }
+    .demo-chip:hover { transform: translateY(-1px); }
+    .demo-chip:active {
+      transform: scale(0.96);
+      box-shadow: inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
+    }
+    .demo-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .theme-btn {
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 5px 5px 11px var(--shadow-dark), -5px -5px 11px var(--shadow-light);
+      transition: transform 240ms var(--ease-spring), color 180ms ease, box-shadow 180ms ease;
+    }
+    .theme-btn:hover { color: var(--accent); transform: rotate(12deg); }
+    .theme-btn:active {
+      transform: scale(0.94);
+      box-shadow: inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
+    }
+    .theme-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .theme-btn svg { width: 19px; height: 19px; transition: transform 320ms var(--ease-spring); }
+
+    /* Raised shield emblem with pulse aura */
+    .shield-wrap {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      margin: 2px auto 16px;
+      display: grid;
+      place-items: center;
+    }
+    .shield-aura {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      border: 2px solid var(--accent);
+      opacity: 0.22;
+      animation: auraPulse 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes auraPulse {
+      0%, 100% { transform: scale(0.96); opacity: 0.16; }
+      50% { transform: scale(1.12); opacity: 0.36; }
+    }
+    .shield-wrap.is-success .shield-aura {
+      border-color: var(--success);
+      animation: rippleOut 720ms var(--ease-out) forwards;
+    }
+    .shield-wrap.is-error .shield-aura {
+      border-color: var(--error);
+      animation: rippleOut 540ms var(--ease-out) forwards;
+    }
+    @keyframes rippleOut {
+      from { transform: scale(0.92); opacity: 0.65; }
+      to { transform: scale(1.55); opacity: 0; }
+    }
+
     .shield {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 16px;
-      border-radius: 20px;
+      position: relative;
+      width: 68px;
+      height: 68px;
+      border-radius: 22px;
       display: grid;
       place-items: center;
       color: var(--accent);
-      box-shadow: 6px 6px 14px var(--shadow-dark), -6px -6px 14px var(--shadow-light);
-      transition: color 240ms ease, transform 240ms ease;
+      background: var(--surface);
+      border: 1px solid var(--rim);
+      box-shadow: 7px 7px 16px var(--shadow-dark), -7px -7px 16px var(--shadow-light);
+      transition: color 240ms ease, transform 340ms var(--ease-spring), box-shadow 260ms ease;
     }
-    .shield.is-success { color: var(--success); transform: scale(1.06); }
-    .shield.is-error { color: var(--error); }
-    h1 { margin: 0 0 6px; font-size: 22px; }
-    .sub { margin: 0 0 22px; font-size: 14px; color: var(--muted); }
+    .shield.is-success {
+      color: var(--success);
+      transform: scale(1.08);
+      box-shadow: 0 0 24px var(--success-soft), 7px 7px 16px var(--shadow-dark), -7px -7px 16px var(--shadow-light);
+    }
+    .shield.is-error {
+      color: var(--error);
+      transform: scale(0.95);
+      box-shadow: 0 0 20px var(--error-soft), inset 4px 4px 10px var(--shadow-dark), inset -4px -4px 10px var(--shadow-light);
+    }
+    .shield-check {
+      stroke-dasharray: 20;
+      stroke-dashoffset: 0;
+    }
+    .shield.is-success .shield-check {
+      stroke-dashoffset: 20;
+      animation: drawCheck 420ms var(--ease-out) forwards;
+    }
+    @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0 0 20px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .sub strong { color: var(--text); }
+
+    /* Recessed OTP digit wells */
     .otp-row {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 10px;
+      gap: 9px;
       margin-bottom: 14px;
     }
-    .otp-row.shake { animation: shake 340ms ease; }
+    .otp-row.shake { animation: shake 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97); }
     .otp-box {
       width: 100%;
-      height: 52px;
+      height: 54px;
+      min-width: 0;
       border: 2px solid transparent;
-      border-radius: 14px;
+      border-radius: 15px;
       background: var(--surface);
       color: var(--text);
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 21px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
       text-align: center;
-      box-shadow: inset 4px 4px 9px var(--shadow-dark), inset -4px -4px 9px var(--shadow-light);
+      box-shadow: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
       outline: none;
-      transition: border-color 160ms ease, color 160ms ease;
+      transition: transform 200ms var(--ease-spring), border-color 160ms ease, color 160ms ease, box-shadow 200ms ease;
     }
-    .otp-box:focus { border-color: var(--accent); }
-    .otp-box.is-error { border-color: var(--error); color: var(--error); }
-    .otp-box.is-success { border-color: var(--success); color: var(--success); }
+    .otp-box:focus {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 4px var(--accent-soft), inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
+    }
+    .otp-box.has-digit {
+      animation: digitPop 220ms var(--ease-spring);
+    }
+    @keyframes digitPop {
+      0% { transform: scale(0.88); }
+      60% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    .otp-box.is-error {
+      border-color: var(--error);
+      color: var(--error);
+      box-shadow: 0 0 0 3px var(--error-soft), inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
+    }
+    .otp-box.is-success {
+      border-color: var(--success);
+      color: var(--success);
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 8px 16px var(--success-soft), inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light);
+    }
+
     .status {
-      min-height: 22px;
-      margin: 0 0 14px;
-      font-size: 14px;
-      font-weight: 600;
+      min-height: 24px;
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      font-weight: 700;
       color: var(--muted);
+      transition: color 200ms ease;
     }
     .status.is-error { color: var(--error); }
     .status.is-success { color: var(--success); }
+
+    /* Circular SVG countdown ring + resend button */
     .resend {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
       margin-bottom: 18px;
-      font-size: 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
       color: var(--muted);
+      box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+    }
+    .ring-svg { width: 20px; height: 20px; transform: rotate(-90deg); flex-shrink: 0; }
+    .ring-track { fill: none; stroke: var(--shadow-dark); stroke-width: 2.5; opacity: 0.55; }
+    .ring-prog {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-dasharray: 50.27;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 920ms linear;
     }
     .resend button {
       border: 0;
       background: transparent;
       color: var(--accent);
-      font-weight: 700;
-      font-size: 14px;
+      font-weight: 800;
+      font-size: 13px;
       cursor: pointer;
+      padding: 2px 4px;
     }
-    .resend button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .resend button:disabled { opacity: 0.42; cursor: not-allowed; }
+    .resend button:focus-visible { outline: 2px solid var(--accent); border-radius: 6px; }
+
+    /* Tactile T9 keypad */
     .keypad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -135,44 +305,75 @@
     }
     .key {
       min-height: 52px;
-      border: 0;
-      border-radius: 16px;
-      background: var(--surface);
+      border: 1px solid var(--rim);
+      border-radius: 17px;
+      background: linear-gradient(145deg, color-mix(in srgb, var(--shadow-light) 30%, var(--surface)), var(--surface));
       color: var(--text);
-      font-size: 19px;
-      font-weight: 700;
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
       cursor: pointer;
-      box-shadow: 5px 5px 12px var(--shadow-dark), -5px -5px 12px var(--shadow-light);
-      transition: transform 100ms ease, box-shadow 100ms ease;
+      box-shadow: 6px 6px 13px var(--shadow-dark), -5px -5px 12px var(--shadow-light);
+      transition: transform 120ms var(--ease-spring), box-shadow 120ms ease, color 120ms ease;
     }
-    .key:active {
-      transform: scale(0.97);
-      box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+    .key:hover { color: var(--accent); transform: translateY(-1px); }
+    .key:active,
+    .key.is-pressed {
+      transform: scale(0.95);
+      box-shadow: inset 4px 4px 9px var(--shadow-dark), inset -4px -4px 9px var(--shadow-light);
     }
-    .key.secondary { font-size: 14px; color: var(--muted); }
+    .key:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .key.secondary { font-size: 13.5px; font-weight: 700; color: var(--muted); }
+
     @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-7px); }
-      40%, 80% { transform: translateX(7px); }
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      20%, 60% { transform: translate3d(-8px, 0, 0); }
+      40%, 80% { transform: translate3d(8px, 0, 0); }
     }
+
+    @media (max-width: 375px) {
+      .card { padding: 22px 16px 20px; border-radius: 26px; }
+      .otp-row { gap: 6px; }
+      .otp-box { height: 48px; font-size: 18px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .otp-row.shake { animation: none; }
+      :root:not([data-force-motion="true"]) *, :root:not([data-force-motion="true"]) *::before, :root:not([data-force-motion="true"]) *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      :root:not([data-force-motion="true"]) .shield-aura { animation: none !important; opacity: 0.16; }
+      .rm-preview-pill { display: inline-flex; }
     }
+    .rm-preview-pill { display: none; position: fixed; right: 14px; bottom: 14px; z-index: 9999; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(15,23,42,0.18); background: rgba(15,23,42,0.88); color: #fff; font: 700 12px/1 system-ui, sans-serif; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,0.22); }
+    .rm-preview-pill[aria-pressed="true"] { background: #047857; border-color: #34d399; }
   </style>
 </head>
 <body>
   <main class="card">
     <div class="top-bar">
-      <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+      <button type="button" class="demo-chip" id="fillDemoBtn">Fill demo: 123456</button>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle color theme" aria-pressed="false">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
+        </svg>
+      </button>
     </div>
-    <div class="shield" id="shield" aria-hidden="true">
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-        <path d="m9 12 2 2 4-4"/>
-      </svg>
+
+    <div class="shield-wrap" id="shieldWrap" aria-hidden="true">
+      <span class="shield-aura"></span>
+      <div class="shield" id="shield">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path class="shield-check" d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
     </div>
+
     <h1>Verify your code</h1>
-    <p class="sub">Enter the 6-digit code sent to your email or authenticator. Demo code: <strong>123456</strong></p>
+    <p class="sub">Enter the 6-digit code sent to your email or authenticator. Demo: <strong>123456</strong></p>
 
     <div class="otp-row" id="otpRow" role="group" aria-label="6-digit verification code">
       <input class="otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" />
@@ -184,8 +385,13 @@
     </div>
 
     <p class="status" id="status" role="status" aria-live="polite"></p>
+
     <div class="resend">
-      <span id="timerText">Resend code in 0:30</span>
+      <svg class="ring-svg" viewBox="0 0 20 20" aria-hidden="true">
+        <circle class="ring-track" cx="10" cy="10" r="8" />
+        <circle class="ring-prog" id="ringProg" cx="10" cy="10" r="8" />
+      </svg>
+      <span id="timerText">Resend in 0:30</span>
       <button type="button" id="resendBtn" disabled>Resend</button>
     </div>
 
@@ -211,55 +417,98 @@
     // See references/better-auth-security.md for full server/client setup.
     const betterAuthAdapter = {
       async verifyOtp(code) {
-        await new Promise((r) => setTimeout(r, 220));
+        await new Promise((r) => setTimeout(r, 340));
         if (code === "123456") return { ok: true };
         return { ok: false, message: "Invalid or expired code. Please try again." };
       },
       async resendOtp() {
-        await new Promise((r) => setTimeout(r, 150));
+        await new Promise((r) => setTimeout(r, 180));
         return { ok: true };
       }
     };
 
+    const prefersReduced = () => !document.documentElement.dataset.forceMotion && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const rmBtn = document.createElement("button");
+    rmBtn.type = "button"; rmBtn.className = "rm-preview-pill"; rmBtn.setAttribute("aria-pressed", "false"); rmBtn.textContent = "Play Motion Preview";
+    document.body.appendChild(rmBtn);
+    rmBtn.addEventListener("click", () => {
+      const on = document.documentElement.dataset.forceMotion === "true";
+      if (on) { delete document.documentElement.dataset.forceMotion; rmBtn.setAttribute("aria-pressed", "false"); rmBtn.textContent = "Play Motion Preview"; }
+      else { document.documentElement.dataset.forceMotion = "true"; rmBtn.setAttribute("aria-pressed", "true"); rmBtn.textContent = "Motion Preview: ON"; }
+      window.dispatchEvent(new CustomEvent("qyay-motion-change"));
+    });
     const inputs = [...document.querySelectorAll(".otp-box")];
     const otpRow = document.getElementById("otpRow");
+    const shieldWrap = document.getElementById("shieldWrap");
     const shield = document.getElementById("shield");
     const statusEl = document.getElementById("status");
     const resendBtn = document.getElementById("resendBtn");
     const timerText = document.getElementById("timerText");
+    const ringProg = document.getElementById("ringProg");
     const themeBtn = document.getElementById("themeBtn");
+    const themeIcon = document.getElementById("themeIcon");
+    const RING_CIRC = 50.27;
 
     themeBtn.addEventListener("click", () => {
       const dark = document.documentElement.getAttribute("data-theme") === "dark";
       document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
-      themeBtn.textContent = dark ? "Dark Mode" : "Light Mode";
+      themeBtn.setAttribute("aria-pressed", String(!dark));
+      themeIcon.innerHTML = dark
+        ? '<path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>'
+        : '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>';
     });
 
     let isBusy = false;
+    let isVerified = false;
     let timerId = null;
 
     function clearStates() {
+      shieldWrap.classList.remove("is-error", "is-success");
       shield.classList.remove("is-error", "is-success");
       statusEl.className = "status";
       statusEl.textContent = "";
       inputs.forEach((el) => el.classList.remove("is-error", "is-success"));
     }
 
+    function flashKeypadKey(digit) {
+      const key = document.querySelector(`[data-digit="${digit}"]`);
+      if (!key) return;
+      key.classList.add("is-pressed");
+      setTimeout(() => key.classList.remove("is-pressed"), 140);
+    }
+
+    function triggerPop(el) {
+      el.classList.remove("has-digit");
+      void el.offsetWidth;
+      el.classList.add("has-digit");
+    }
+
     async function submitIfComplete() {
-      if (isBusy) return;
+      if (isBusy || isVerified) return;
       const code = inputs.map((el) => el.value).join("");
       if (code.length < 6) return;
       isBusy = true;
       inputs.forEach((el) => (el.disabled = true));
-      statusEl.textContent = "Verifying...";
+      statusEl.className = "status";
+      statusEl.textContent = "Verifying code...";
       try {
         const res = await betterAuthAdapter.verifyOtp(code);
         if (res.ok) {
+          isVerified = true;
+          shieldWrap.classList.add("is-success");
           shield.classList.add("is-success");
-          inputs.forEach((el, i) => setTimeout(() => el.classList.add("is-success"), i * 45));
+          // Mask digits immediately on success instead of echoing back the verified OTP
+          const step = prefersReduced() ? 0 : 50;
+          inputs.forEach((el, i) => {
+            setTimeout(() => {
+              el.value = "•";
+              el.classList.add("is-success");
+            }, i * step);
+          });
           statusEl.className = "status is-success";
           statusEl.textContent = "Verified. Redirecting safely...";
         } else {
+          shieldWrap.classList.add("is-error");
           shield.classList.add("is-error");
           inputs.forEach((el) => el.classList.add("is-error"));
           otpRow.classList.remove("shake");
@@ -268,10 +517,14 @@
           statusEl.className = "status is-error";
           statusEl.textContent = res.message;
           setTimeout(() => {
-            inputs.forEach((el) => { el.value = ""; el.disabled = false; el.classList.remove("is-error"); });
+            inputs.forEach((el) => {
+              el.value = "";
+              el.disabled = false;
+              el.classList.remove("is-error", "has-digit");
+            });
             isBusy = false;
             inputs[0].focus();
-          }, 420);
+          }, 480);
         }
       } catch (_) {
         inputs.forEach((el) => (el.disabled = false));
@@ -283,26 +536,35 @@
 
     inputs.forEach((input, idx) => {
       input.addEventListener("input", (e) => {
-        if (isBusy) return;
+        if (isBusy || isVerified) return;
         clearStates();
         const digit = e.target.value.replace(/\D/g, "").slice(-1);
         e.target.value = digit;
-        if (digit && idx < 5) inputs[idx + 1].focus();
+        if (digit) {
+          flashKeypadKey(digit);
+          triggerPop(e.target);
+          if (idx < 5) inputs[idx + 1].focus();
+        }
         submitIfComplete();
       });
       input.addEventListener("keydown", (e) => {
-        if (isBusy) return;
+        if (isBusy || isVerified) return;
         if (e.key === "Backspace" && !input.value && idx > 0) {
           inputs[idx - 1].value = "";
           inputs[idx - 1].focus();
         }
       });
       input.addEventListener("paste", (e) => {
-        if (isBusy) return;
+        if (isBusy || isVerified) return;
         e.preventDefault();
         clearStates();
         const digits = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, 6);
-        digits.split("").forEach((d, i) => { if (inputs[i]) inputs[i].value = d; });
+        digits.split("").forEach((d, i) => {
+          if (inputs[i]) {
+            inputs[i].value = d;
+            triggerPop(inputs[i]);
+          }
+        });
         inputs[Math.min(digits.length, 5)].focus();
         submitIfComplete();
       });
@@ -310,11 +572,12 @@
 
     document.querySelectorAll("[data-digit]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (isBusy) return;
+        if (isBusy || isVerified) return;
         clearStates();
         const emptyIdx = inputs.findIndex((el) => !el.value);
         if (emptyIdx !== -1) {
           inputs[emptyIdx].value = btn.dataset.digit;
+          triggerPop(inputs[emptyIdx]);
           inputs[Math.min(emptyIdx + 1, 5)].focus();
           submitIfComplete();
         }
@@ -322,7 +585,7 @@
     });
 
     document.getElementById("backBtn").addEventListener("click", () => {
-      if (isBusy) return;
+      if (isBusy || isVerified) return;
       clearStates();
       const lastFilled = [...inputs].reverse().findIndex((el) => el.value);
       if (lastFilled !== -1) {
@@ -334,20 +597,50 @@
 
     document.getElementById("clearBtn").addEventListener("click", () => {
       if (isBusy) return;
+      isVerified = false;
       clearStates();
-      inputs.forEach((el) => (el.value = ""));
+      inputs.forEach((el) => {
+        el.value = "";
+        el.disabled = false;
+        el.classList.remove("has-digit");
+      });
       inputs[0].focus();
     });
 
-    let remaining = 30;
+    document.getElementById("fillDemoBtn").addEventListener("click", () => {
+      if (isBusy) return;
+      isVerified = false;
+      clearStates();
+      inputs.forEach((el) => { el.value = ""; el.disabled = false; });
+      const step = prefersReduced() ? 0 : 65;
+      "123456".split("").forEach((d, i) => {
+        setTimeout(() => {
+          inputs[i].value = d;
+          triggerPop(inputs[i]);
+          flashKeypadKey(d);
+          if (i === 5) submitIfComplete();
+        }, i * step);
+      });
+    });
+
+    const TOTAL = 30;
+    let remaining = TOTAL;
+    function updateRing() {
+      const ratio = Math.max(0, Math.min(1, remaining / TOTAL));
+      ringProg.style.strokeDashoffset = String(RING_CIRC * (1 - ratio));
+    }
     function startTimer() {
       if (timerId) clearInterval(timerId);
-      remaining = 30;
+      remaining = TOTAL;
       resendBtn.disabled = true;
-      timerText.textContent = `Resend code in 0:${String(remaining).padStart(2, "0")}`;
+      timerText.textContent = `Resend in 0:${String(remaining).padStart(2, "0")}`;
+      updateRing();
       timerId = setInterval(() => {
         remaining -= 1;
-        timerText.textContent = remaining > 0 ? `Resend code in 0:${String(remaining).padStart(2, "0")}` : "Didn't receive a code?";
+        updateRing();
+        timerText.textContent = remaining > 0
+          ? `Resend in 0:${String(remaining).padStart(2, "0")}`
+          : "No code yet?";
         if (remaining <= 0) {
           clearInterval(timerId);
           timerId = null;
@@ -355,11 +648,18 @@
         }
       }, 1000);
     }
+
     resendBtn.addEventListener("click", async () => {
       await betterAuthAdapter.resendOtp();
+      isVerified = false;
+      clearStates();
+      inputs.forEach((el) => { el.value = ""; el.disabled = false; });
+      statusEl.className = "status";
       statusEl.textContent = "A new code has been sent.";
+      inputs[0].focus();
       startTimer();
     });
+
     startTimer();
     inputs[0].focus();
   </script>

@@ -23,6 +23,19 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;back
 .bag:hover .case{transform:scale(1.08) rotate(-3deg)}
 .case::before{content:'';position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:36px;height:12px;border:4px solid #374151;border-bottom:none;border-radius:8px 8px 0 0}
 .sticker{position:absolute;top:8px;right:8px;background:#fff;border-radius:6px;padding:2px 4px;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.bag.active{outline:2.5px solid #0284c7;outline-offset:3px;transform:translateY(-4px) scale(1.04)}
+button:focus-visible,.bag:focus-visible{outline:2px solid #0284c7;outline-offset:3px}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-force-motion="true"]) *, :root:not([data-force-motion="true"]) *::before, :root:not([data-force-motion="true"]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .rm-preview-pill { display: inline-flex; }
+}
+.rm-preview-pill{display:none;position:fixed;right:14px;bottom:14px;z-index:9999;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(15,23,42,.18);background:rgba(15,23,42,.88);color:#fff;font:700 12px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.rm-preview-pill[aria-pressed="true"]{background:#047857;border-color:#34d399}
 </style>
 </head>
 <body>
@@ -63,21 +76,45 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;back
   </div>
 </div>
 <script>
-let tot=4286.40, lb=286, lt=48;
+const prefersReduced = () => !document.documentElement.dataset.forceMotion && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rmBtn = document.createElement('button');
+rmBtn.type='button'; rmBtn.className='rm-preview-pill'; rmBtn.setAttribute('aria-pressed','false'); rmBtn.textContent='Play Motion Preview';
+document.body.appendChild(rmBtn);
+let tot=4286.40, prevTot=4286.40, lb=286, lt=48, flyTimer=0;
 const plane = document.getElementById('plane');
-function fly(){ plane.classList.remove('fly'); void plane.offsetWidth; plane.classList.add('fly'); }
-function render(){
-  const p = tot.toFixed(2).split('.');
+function fly(){ if(prefersReduced()) return; plane.classList.remove('fly'); void plane.offsetWidth; plane.classList.add('fly'); }
+function renderTot(v){
+  const p = v.toFixed(2).split('.');
   document.getElementById('tot').innerHTML = '€'+Number(p[0]).toLocaleString('en-US')+'<span style="color:#9ca3af;font-size:26px">.'+p[1]+'</span>';
+}
+function rollTot(from, to){
+  if(prefersReduced()){ renderTot(to); return; }
+  const t0 = performance.now();
+  function step(now){ const k=Math.min(1,(now-t0)/550); const e=1-Math.pow(1-k,3); renderTot(from+(to-from)*e); if(k<1) requestAnimationFrame(step); }
+  requestAnimationFrame(step);
+}
+function render(){
+  rollTot(prevTot, tot); prevTot = tot;
   document.getElementById('leftb').textContent = '€'+Math.max(0,lb)+' LEFT ON BUDGET';
   document.getElementById('leftt').textContent = '€'+Math.max(0,lt);
 }
+function startFlyLoop(){
+  if(flyTimer) clearInterval(flyTimer);
+  if(!prefersReduced()){ setTimeout(fly, 400); flyTimer = setInterval(fly, 5200); }
+}
+rmBtn.addEventListener('click',()=>{
+  const on=document.documentElement.dataset.forceMotion==='true';
+  if(on){ delete document.documentElement.dataset.forceMotion; rmBtn.setAttribute('aria-pressed','false'); rmBtn.textContent='Play Motion Preview'; clearInterval(flyTimer); }
+  else { document.documentElement.dataset.forceMotion='true'; rmBtn.setAttribute('aria-pressed','true'); rmBtn.textContent='Motion Preview: ON'; startFlyLoop(); }
+  window.dispatchEvent(new CustomEvent('qyay-motion-change'));
+});
 document.getElementById('btn-add').addEventListener('click', ()=>{ fly(); tot+=320; lb+=120; lt=65; render(); });
 document.getElementById('btn-spend').addEventListener('click', ()=>{ if(lt>=12){ tot+=12; lb-=12; lt-=12; render(); } });
-document.querySelectorAll('.bag').forEach(b=>b.addEventListener('click', ()=>{ fly(); document.getElementById('ccity').textContent=b.dataset.city; document.getElementById('cflag').textContent=b.dataset.flag; }));
-render();
-setTimeout(fly, 400);
-setInterval(fly, 5200);
+document.querySelectorAll('.bag').forEach(b=>b.addEventListener('click', ()=>{ document.querySelectorAll('.bag').forEach(x=>x.classList.remove('active')); b.classList.add('active'); fly(); document.getElementById('ccity').textContent=b.dataset.city; document.getElementById('cflag').textContent=b.dataset.flag; }));
+renderTot(tot);
+document.getElementById('leftb').textContent = '€'+Math.max(0,lb)+' LEFT ON BUDGET';
+document.getElementById('leftt').textContent = '€'+Math.max(0,lt);
+startFlyLoop();
 </script>
 </body>
 </html>

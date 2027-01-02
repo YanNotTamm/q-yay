@@ -1,6 +1,6 @@
 ---
 name: social-media-distribution-postiz
-description: Plan, draft, approve, and schedule multi-platform social posts across 28+ channels via Postiz CLI/MCP, plus optional SEO-to-Shorts content pipeline with strict publish gates.
+description: Draft, approve, and schedule posts across 28+ social channels via Postiz CLI/MCP, plus optional SEO-to-Shorts pipeline with draft-first publish gates.
 ---
 
 # Social Media Distribution & Content Pipeline (Postiz)

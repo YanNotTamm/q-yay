@@ -80,6 +80,14 @@ for root, dirs, files in os.walk(repo_dir):
         if ext in (".sh", ".md", ".html") and b"\r\n" in b:
             errors.append(f"CRLF detected in LF-only file: {rel}")
 
+# Validate router coverage for every skill folder
+skill_names = sorted(d for d in os.listdir(skills_dir) if os.path.isdir(os.path.join(skills_dir, d)))
+router_path = os.path.join(skills_dir, "q-yay-router", "SKILL.md")
+router_text = open(router_path, "r", encoding="utf-8").read() if os.path.isfile(router_path) else ""
+for sname in skill_names:
+    if sname != "q-yay-router" and sname not in router_text:
+        errors.append(f"Orphan skill not routed in skills/q-yay-router/SKILL.md: {sname}")
+
 for readme in ("README.md", "README.id.md"):
     rp = os.path.join(repo_dir, readme)
     if os.path.isfile(rp):
@@ -87,6 +95,9 @@ for readme in ("README.md", "README.id.md"):
             rt = f.read()
         if not re.search(rf"\b{skill_count}\s+(?:core\s+)?skills?\b", rt, re.IGNORECASE):
             errors.append(f"Skill count ({skill_count}) not mentioned accurately in {readme}")
+        for sname in skill_names:
+            if sname not in rt:
+                errors.append(f"Skill '{sname}' missing from {readme}")
 
 print(f"Validated {skill_count} skills | Total description chars: {total_desc_chars} / {max_total}")
 if errors:

@@ -1,6 +1,6 @@
 ---
 name: project-kickoff-intake
-description: Single-message new-project kickoff intake with a mandatory 4-mode landing page choice (cinematic scroll, classic, catalog/portfolio, or no-landing app) mapped to q-yay-router. Skip for small edits.
+description: Single-message new-project kickoff with a mandatory 4-mode landing page gate (cinematic, classic, catalog/portfolio, or no-landing app) mapped to q-yay-router.
 ---
 
 # Project Kickoff Intake (Router Optimizer)

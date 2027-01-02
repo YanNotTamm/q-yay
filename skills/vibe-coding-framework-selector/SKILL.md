@@ -1,6 +1,6 @@
 ---
 name: vibe-coding-framework-selector
-description: Platform-based stack guide (Astro, Next.js, TanStack, Vite+React SPA, Laravel+Filament, Expo, Flutter, Tauri) with Vite+React folder layout. Use when starting a project or choosing a stack.
+description: Platform-based stack selector (Astro, Next.js, TanStack, Vite+React SPA, Laravel+Filament, Expo, Flutter, Tauri) with folder layout. Use when choosing a stack.
 ---
 
 # Vibe Coding Framework Selector (Right Stack First)

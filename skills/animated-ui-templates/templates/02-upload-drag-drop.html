@@ -35,6 +35,18 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;back
 .bar{margin-top:22px;display:flex;gap:8px}
 .pill{background:rgba(255,255,255,.78);backdrop-filter:blur(8px);border:1px solid rgba(15,23,42,.08);color:#334155;border-radius:99px;padding:7px 14px;font-size:11px;font-weight:700;cursor:pointer}
 .pill.on{background:#0284c7;color:#fff;border-color:#0284c7}
+button:focus-visible,[role="button"]:focus-visible,.dial:focus-visible{outline:2px solid #0284c7;outline-offset:3px}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-force-motion="true"]) *, :root:not([data-force-motion="true"]) *::before, :root:not([data-force-motion="true"]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .rm-preview-pill { display: inline-flex; }
+}
+.rm-preview-pill{display:none;position:fixed;right:14px;bottom:14px;z-index:9999;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(15,23,42,.18);background:rgba(15,23,42,.88);color:#fff;font:700 12px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.rm-preview-pill[aria-pressed="true"]{background:#047857;border-color:#34d399}
 </style>
 </head>
 <body>
@@ -113,6 +125,14 @@ function runSequence(){
   busy = true;
   clearSeq();
   resetView();
+  if(prefersReduced()){
+    prog.style.strokeDashoffset = '0';
+    dial.classList.add('done');
+    status.textContent = 'UPLOADED';
+    icon.innerHTML = checkSvg;
+    busy = false;
+    return;
+  }
   // Step 1: hover + fly cards into dial
   seqTimers.push(setTimeout(()=>{
     dial.classList.add('over');
@@ -157,8 +177,19 @@ dial.addEventListener('dragover', e=>{ e.preventDefault(); dial.classList.add('o
 dial.addEventListener('dragleave', ()=>{ dial.classList.remove('over'); });
 dial.addEventListener('drop', e=>{ e.preventDefault(); autoLoop=false; autoBtn.classList.remove('on'); autoBtn.textContent='○ Auto Loop Off'; busy=false; runSequence(); });
 [dial, f1, f2, f3].forEach(el=>el.addEventListener('click', ()=>{ if(!busy) runSequence(); }));
+const prefersReduced = () => !document.documentElement.dataset.forceMotion && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rmBtn = document.createElement('button');
+rmBtn.type = 'button'; rmBtn.className = 'rm-preview-pill'; rmBtn.setAttribute('aria-pressed','false'); rmBtn.textContent = 'Play Motion Preview';
+document.body.appendChild(rmBtn);
+rmBtn.addEventListener('click', ()=>{
+  const on = document.documentElement.dataset.forceMotion === 'true';
+  if(on){ delete document.documentElement.dataset.forceMotion; rmBtn.setAttribute('aria-pressed','false'); rmBtn.textContent = 'Play Motion Preview'; }
+  else { document.documentElement.dataset.forceMotion = 'true'; rmBtn.setAttribute('aria-pressed','true'); rmBtn.textContent = 'Motion Preview: ON'; if(autoLoop && !busy) runSequence(); }
+  window.dispatchEvent(new CustomEvent('qyay-motion-change'));
+});
 icon.innerHTML = cloudSvg;
-setTimeout(runSequence, 600);
+if(!prefersReduced()) setTimeout(runSequence, 600);
+else { autoLoop = false; autoBtn.classList.remove('on'); autoBtn.textContent = '○ Auto Loop Off'; }
 </script>
 </body>
 </html>

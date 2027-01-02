@@ -1,6 +1,6 @@
 ---
 name: animated-ui-templates
-description: Eleven ready animated UI templates (drinks, drag-drop upload, travel, day-night toggle, zipper onboarding, smart home, AI dashboard, watch rings, banking, budget, OTP). Use as micro-interaction starting points.
+description: 11 animated HTML UI templates (drinks, upload, travel, day-night, zipper, smart home, AI factory, watch rings, banking, budget, OTP) ready to reskin.
 ---
 
 # Animated UI Templates

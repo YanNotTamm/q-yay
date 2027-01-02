@@ -7,16 +7,28 @@
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/English-Active-0EA5E9?style=for-the-badge" alt="English (Active)" /></a>
   <a href="README.id.md"><img src="https://img.shields.io/badge/Bahasa_Indonesia-Baca_ID-1E293B?style=for-the-badge" alt="Baca dalam Bahasa Indonesia" /></a>
-  <img src="https://img.shields.io/badge/Version-v1.15.0-10B981?style=for-the-badge" alt="Version v1.15.0" />
+  <img src="https://img.shields.io/badge/Version-v1.15.1-10B981?style=for-the-badge" alt="Version v1.15.1" />
 </p>
 
 **Q-Yay (Quality Your Agents Yield)** — **All-in-One, Cross-Agent AI Coding Skills Pack** following the open **Agent Skills (`SKILL.md`)** standard. Built to install once and work across major AI coding agents (**Claude Code**, **OpenAI Codex CLI**, **Gemini CLI**, **Antigravity IDE**, **Cursor**, **Windsurf**, **OpenCode**, **GitHub Copilot**, and `~/.agents/skills`), guided by **anti-bloat**, **zero duplication**, and **production-ready** principles.
 
 ---
 
-## What's New in v1.15.0 (Since v1.2.0)
+## What's New in v1.15.1 (Since v1.2.0)
 
-**Q-Yay** holds **38 core skills** (`q-yay-router` + 37 sibling skills), **5 deep reference blueprints**, **5 runnable HTML login/OTP templates**, and **zero-dependency validation scripts**.
+**Q-Yay** holds **38 core skills** (`q-yay-router` + 37 sibling skills), **5 deep reference blueprints**, **16 runnable HTML templates** (5 login/OTP + 11 animated UI micro-interactions), and **zero-dependency validation scripts**.
+
+- **Audit Fine-Tune, 16 Motion-Ready HTML Templates & Validator Hardening (`v1.15.1`)**:
+  - Redesigned all **5 `interactive-login-auth-ui/templates/` presets (`preset-a` through `preset-e`)** with rich depth, tactile physics-feel motion, 100% offline SVG/CSS/JS, one-click `Fill demo` helpers, and preserved `betterAuthAdapter` hooks.
+  - Polished all **11 `animated-ui-templates/templates/` (`01–11`)** while keeping all original base64 artwork intact — adding `:focus-visible`, `prefers-reduced-motion` + an automatic **`Play Motion Preview`** pill when OS Reduce Motion is enabled, fixed competing `rAF` loops (`05`), drag-to-scrub brightness (`06`), clickable currency conversion odometer (`09`), Euro odometer (`10`), and 4-digit paste + error shake (`11`).
+  - Wired 3 orphan skills (`ux-laws-practical`, `named-layout-patterns`, `card-design-variants`) into `q-yay-router` Stage 4, separated external skills from `vendor-skills/`, compressed frontmatter descriptions (**`6868` → `5949 / 7000` chars**), clarified `ux-laws-practical` vs `ux-handoff-checklist`, restructured `local-ai-media-tools`, and expanded `game-builder-3d`.
+  - Hardened `scripts/validate.{ps1,sh}` (`vendor-skills/` exclusion parity + router/README coverage checks), synced both READMEs (removed outdated `< 1 MB` claim), and renormalized EOL git index for `install.cmd` & `install.ps1`.
+
+- **Animated Templates, Local AI Media, 3D Game Builder & Flexible Router (`v1.11.0–v1.15.0`)**:
+  - **v1.15.0**: Added `animated-ui-templates` (11 ready HTML micro-interaction templates with `prefers-reduced-motion`), `local-ai-media-tools` (WanGP, Forma, NeonClipping, Reanimate, OpenMotion, Render Anything & motion-video pipelines), `game-builder-3d` (OpenGame 3D/voxel/9:16 browser games), flexible stage-based loading in `q-yay-router`, plus pre-release checks, 20 UI motion/UX principles, and Endlessh SSH tarpit guidance.
+  - **v1.14.0**: Added `card-design-variants` (15 named card designs) and `web-performance-diagnosis` (measure DNS/TCP/TLS/TTFB/transfer/render before fixing).
+  - **v1.13.0**: Added `ux-laws-practical` (7 measurable UX law checks) and `named-layout-patterns` (bento grid, marquee, sticky stacking cards).
+  - **v1.12.0**: Added `design-system-governance`, `ui-audit-master` (6-section A-F audit incl. TV dashboards), and `csr-vs-ssr`.
 
 - **3 New Research, Media & Distribution Skills + 3 Vendor Submodules (`v1.10.0`)**:
   - Added `web-research-specialist` (5-phase research workflow, 4-tier source authority, triangulation, recency/version stamps, zero fabricated URLs/claims).
@@ -95,14 +107,14 @@ The wizard clears the screen, shows the Q-Yay logo, lets you pick **English** or
 | Install specific skills only | `./install.sh q-yay-router lean-engineering-workflow` | `.\install.cmd q-yay-router lean-engineering-workflow` |
 | Also download 24 `vendor-skills/` repos | `./install.sh --with-vendor` | `.\install.cmd -WithVendor` |
 | Update repo & link new skills | `./install.sh --update` | `.\install.cmd -Update` |
-| List all 36 skills | `./install.sh --list` | `.\install.cmd -List` |
+| List all 38 skills | `./install.sh --list` | `.\install.cmd -List` |
 | Uninstall Q-Yay cleanly | `./install.sh --uninstall` | `.\install.cmd -Uninstall` |
 
 *Prefer invoking PowerShell directly?* Replace `.\install.cmd` with `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1`.
 
 </details>
 
-> **About `vendor-skills/`:** To respect upstream licenses, attribution, and commit history while keeping this repository lightweight (`< 1 MB`), the 24 upstream repositories inside `vendor-skills/` are registered as **Git Submodules** (`.gitmodules`). Initial clones only download the **Q-Yay** core; pass `--with-vendor` / `-WithVendor` only when you need full scripts, datasets, or assets from the upstream repositories.
+> **About `vendor-skills/`:** To respect upstream licenses, attribution, and commit history, the 24 upstream repositories inside `vendor-skills/` are registered as **Git Submodules** (`.gitmodules`). Initial clones only download the **Q-Yay** core; pass `--with-vendor` / `-WithVendor` only when you need full scripts, datasets, or assets from the upstream repositories.
 
 ### Option 3: External Tools, Skills & MCPs (Optional)
 
@@ -137,7 +149,7 @@ Quick example prompts:
 
 ---
 
-## Catalog of 28 Skills in Q-Yay (1 Router + 30 Core Skills)
+## Catalog of 38 Skills in Q-Yay (1 Router + 37 Core Skills)
 
 | No | Skill Name | Category | Primary Focus |
 | :--- | :--- | :--- | :--- |
@@ -176,6 +188,9 @@ Quick example prompts:
 | 32 | `named-layout-patterns` | UI / Layout Vocabulary | Name the pattern, not "make it cool": bento grid for features, marquee for logos/testimonials, sticky stacking cards for steps, with mobile and reduced-motion fallbacks |
 | 33 | `card-design-variants` | UI / Card Vocabulary | 15 named card designs (simple, outline, accent, stacked, floating, split, fold, ticket, dashed, offset, glass, gradient, inset, cut-corner, glow) chosen by content job, one expressive variant per screen |
 | 34 | `web-performance-diagnosis` | Performance / Diagnosis | Measure where time goes (DNS, connection, TLS, TTFB, transfer, rendering) with repeat runs on one network, then fix the largest phase first |
+| 35 | `animated-ui-templates` | Frontend / Micro-Interactions | 11 self-contained animated HTML templates (drinks, drag-drop upload, travel, day-night toggle, zipper onboarding, smart home, AI factory, watch rings, banking, budget, OTP) with `prefers-reduced-motion` |
+| 36 | `local-ai-media-tools` | Media / Local AI Tools | Free local AI media engines (WanGP, Forma, NeonClipping, Reanimate, OpenMotion, Render Anything), motion-video pipelines, 3D/motion libraries & companion utilities with honest GPU/VRAM specs |
+| 37 | `game-builder-3d` | 3D / Browser Games | Playable 3D, voxel, and 9:16 browser game prototypes using OpenGame (`nexu-io/opengame`, Apache-2.0) templates, MCP QA tools, headless Chrome tests, and MP4 trailers |
 
 ---
 
@@ -266,7 +281,28 @@ q-yay/
 │   │   └── SKILL.md
 │   ├── mira-video-transcript/
 │   │   └── SKILL.md
-│   └── social-media-distribution-postiz/
+│   ├── social-media-distribution-postiz/
+│   │   └── SKILL.md
+│   ├── design-system-governance/
+│   │   └── SKILL.md
+│   ├── ui-audit-master/
+│   │   └── SKILL.md
+│   ├── csr-vs-ssr/
+│   │   └── SKILL.md
+│   ├── ux-laws-practical/
+│   │   └── SKILL.md
+│   ├── named-layout-patterns/
+│   │   └── SKILL.md
+│   ├── card-design-variants/
+│   │   └── SKILL.md
+│   ├── web-performance-diagnosis/
+│   │   └── SKILL.md
+│   ├── animated-ui-templates/
+│   │   ├── SKILL.md
+│   │   └── templates/                # 11 runnable animated HTML micro-interaction templates
+│   ├── local-ai-media-tools/
+│   │   └── SKILL.md
+│   └── game-builder-3d/
 │       └── SKILL.md
 └── vendor-skills/                    # Git Submodules to 24 upstream repos (scripts, references, data & assets)
 ```

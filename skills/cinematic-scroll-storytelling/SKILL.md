@@ -1,6 +1,6 @@
 ---
 name: cinematic-scroll-storytelling
-description: Build film-like scroll-driven landing pages (6-act scene arc, GSAP ScrollTrigger pin+scrub, Lenis, layered parallax, chapter indicator) with anti-slop, contrast, and reduced-motion guards. Use for cinematic storytelling sites.
+description: Build 6-act film-like scroll landing pages (GSAP ScrollTrigger pin+scrub, Lenis, parallax, chapter rail) with anti-slop, WCAG contrast, and reduced-motion guards.
 ---
 
 # Cinematic Scroll Storytelling

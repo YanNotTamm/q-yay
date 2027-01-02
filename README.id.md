@@ -7,16 +7,28 @@
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/English-Read_EN-1E293B?style=for-the-badge" alt="Read in English" /></a>
   <a href="README.id.md"><img src="https://img.shields.io/badge/Bahasa_Indonesia-Aktif-F59E0B?style=for-the-badge" alt="Bahasa Indonesia (Aktif)" /></a>
-  <img src="https://img.shields.io/badge/Versi-v1.12.0-10B981?style=for-the-badge" alt="Versi v1.12.0" />
+  <img src="https://img.shields.io/badge/Versi-v1.15.1-10B981?style=for-the-badge" alt="Versi v1.15.1" />
 </p>
 
 **Q-Yay (*Quality Your Agents Yield*)** — **All-in-One, Cross-Agent AI Coding Skills Pack** mengikuti standar terbuka **Agent Skills (`SKILL.md`)**. Dirancang agar sekali pasang langsung bisa dipakai di berbagai AI coding agent (**Claude Code**, **OpenAI Codex CLI**, **Gemini CLI**, **Antigravity IDE**, **Cursor**, **Windsurf**, **OpenCode**, **GitHub Copilot**, hingga `~/.agents/skills`), dengan prinsip **anti-bloat**, **nol duplikasi**, dan **siap pakai untuk produksi**.
 
 ---
 
-## Yang Baru di v1.15.0 (Sejak v1.2.0)
+## Yang Baru di v1.15.1 (Sejak v1.2.0)
 
-**Q-Yay** memuat **38 skill inti** (`q-yay-router` + 37 skill pendamping), **5 blueprint referensi mendalam**, **5 template HTML login/OTP siap jalan**, dan **skrip validator tanpa dependensi**.
+**Q-Yay** memuat **38 skill inti** (`q-yay-router` + 37 skill pendamping), **5 blueprint referensi mendalam**, **16 template HTML siap jalan** (5 login/OTP + 11 mikro-interaksi UI animasi), dan **skrip validator tanpa dependensi**.
+
+- **Fine-Tune Audit, 16 Template HTML Motion-Ready & Penguatan Validator (`v1.15.1`)**:
+  - Mendesain ulang penuh seluruh **5 preset `interactive-login-auth-ui/templates/` (`preset-a` s/d `preset-e`)** dengan kedalaman visual, motion halus, 100% *offline self-contained*, tombol `Fill demo` sekali klik, dan hook `betterAuthAdapter` tetap utuh.
+  - Memoles seluruh **11 template `animated-ui-templates/templates/` (`01–11`)** dengan seluruh aset base64 asli tetap utuh — menambahkan `:focus-visible`, `prefers-reduced-motion` + tombol **`Play Motion Preview`** otomatis saat *Reduce Motion* OS aktif, memperbaiki bentrok `rAF` (`05`), geser/scrub brightness (`06`), konversi mata uang odometer klik (`09`), odometer Euro (`10`), serta paste 4 digit + shake error (`11`).
+  - Mendaftarkan 3 skill yatim (`ux-laws-practical`, `named-layout-patterns`, `card-design-variants`) ke Stage 4 `q-yay-router`, memisahkan label skill eksternal dari `vendor-skills/`, memadatkan deskripsi frontmatter (**`6868` → `5949 / 7000` karakter**), memperjelas batas `ux-laws-practical` vs `ux-handoff-checklist`, merapikan `local-ai-media-tools`, dan melengkapi `game-builder-3d`.
+  - Memperkuat `scripts/validate.{ps1,sh}` (eksklusi `vendor-skills/` + cek cakupan router & README), menyinkronkan kedua README (menghapus klaim `< 1 MB`), dan menormalisasi EOL git index `install.cmd` & `install.ps1`.
+
+- **Template Animasi, Tools Media AI Lokal, Game Builder 3D & Router Fleksibel (`v1.11.0–v1.15.0`)**:
+  - **v1.15.0**: Menambahkan `animated-ui-templates` (11 template HTML mikro-interaksi dengan `prefers-reduced-motion`), `local-ai-media-tools` (WanGP, Forma, NeonClipping, Reanimate, OpenMotion, Render Anything & pipeline motion video), `game-builder-3d` (game browser 3D/voxel/9:16 via OpenGame), pemuatan skill fleksibel per tahap di `q-yay-router`, plus cek pra-rilis, 20 prinsip motion/UX, dan panduan SSH Endlessh.
+  - **v1.14.0**: Menambahkan `card-design-variants` (15 desain kartu bernama) dan `web-performance-diagnosis` (ukur DNS/TCP/TLS/TTFB/transfer/render sebelum perbaikan).
+  - **v1.13.0**: Menambahkan `ux-laws-practical` (7 uji hukum UX terukur) dan `named-layout-patterns` (bento grid, marquee, sticky stacking cards).
+  - **v1.12.0**: Menambahkan `design-system-governance`, `ui-audit-master` (audit A-F 6 bagian termasuk dashboard TV), dan `csr-vs-ssr`.
 
 - **3 Skill Baru Riset, Media & Distribusi + 3 Submodule Vendor (`v1.10.0`)**:
   - Menambahkan `web-research-specialist` (alur kerja riset 5 fase, hierarki otoritas sumber 4-tier, triangulasi, penandaan tanggal/versi, nol URL/klaim karangan).
@@ -102,7 +114,7 @@ Wizard akan membersihkan layar, menampilkan logo Q-Yay, memberi pilihan **Englis
 
 </details>
 
-> **Catatan tentang `vendor-skills/`:** Untuk menghormati lisensi, atribusi, dan riwayat commit pembuat asli sekaligus menjaga ukuran repositori tetap ringan (`< 1 MB`), 24 repositori upstream di dalam `vendor-skills/` ditautkan sebagai **Git Submodule** (`.gitmodules`). Clone awal hanya mengunduh inti **Q-Yay**; gunakan `--with-vendor` / `-WithVendor` hanya bila kamu membutuhkan skrip, dataset, atau aset lengkap dari repositori upstream.
+> **Catatan tentang `vendor-skills/`:** Untuk menghormati lisensi, atribusi, dan riwayat commit pembuat asli, 24 repositori upstream di dalam `vendor-skills/` ditautkan sebagai **Git Submodule** (`.gitmodules`). Clone awal hanya mengunduh inti **Q-Yay**; gunakan `--with-vendor` / `-WithVendor` hanya bila kamu membutuhkan skrip, dataset, atau aset lengkap dari repositori upstream.
 
 ### Opsi 3: Tool, Skill & MCP Eksternal (Opsional)
 
@@ -137,7 +149,7 @@ Contoh prompt singkat:
 
 ---
 
-## Katalog 28 Skill dalam Q-Yay (1 Router + 30 Core Skills)
+## Katalog 38 Skill dalam Q-Yay (1 Router + 37 Core Skills)
 
 | No | Nama Skill | Kategori | Fokus Utama |
 | :--- | :--- | :--- | :--- |
@@ -159,7 +171,7 @@ Contoh prompt singkat:
 | 15 | `redis-cache-aside-architecture` | Backend / Caching | Pola *Cache-Aside* Redis (RAM vs Disk) lengkap dengan TTL, invalidasi, pencegahan *cache stampede*, dan *graceful fallback* |
 | 16 | `codegraph-local-indexing` | Dev Tools / MCP Token Saver | **CodeGraph** (SQLite knowledge graph 100% lokal via MCP) untuk hemat token + **Peta Denah Rumah Codebase** bahasa manusia (read-only) lengkap dengan tanda titik rawan aplikasi AI |
 | 17 | `vibe-coding-security-guard` | Security / AppSec & AI Safety | 12 pilar AppSec (termasuk proteksi `/admin` & path sensitif via VPN/Zero-Trust/IP allowlist), OWASP A04:2025, mitigasi XSS/CSRF/Path Traversal/Clickjacking/Webhook HMAC/Mass Assignment, **OpenHack**, & 4 pagar anti-prompt-injection |
-| 18 | `vibe-coding-framework-selector` | Architecture / Tech Stack | Panduan pemilihan stack berbasis platform (Astro, Astro, Next.js, TanStack, Vite + React SPA + struktur folder, Laravel + Filament, Expo, Flutter, Tauri) |
+| 18 | `vibe-coding-framework-selector` | Architecture / Tech Stack | Panduan pemilihan stack berbasis platform (Astro, Next.js, TanStack, Vite + React SPA + struktur folder, Laravel + Filament, Expo, Flutter, Tauri) |
 | 19 | `idempotent-transactions-prg` | Backend / Payment Safety | 3 lapis anti-double-charge: lock tombol frontend, HTTP `303 See Other` PRG, dan `Idempotency-Key` atomik di server |
 | 20 | `saas-webapp-ui-patterns` | UI Architecture / SaaS UI | Matriks 8 pola workspace SaaS (*Modal vs Side Drawer*, *Bulk Actions*, *Inline Edit*, *Kanban Board*, *Data Table*, *Tooltip*, & *Empty-State Onboarding Checklist / Product Tours*) |
 | 21 | `file-upload-ux` | UI & Async UX / Uploads | Uploader anti-menebak berbasis blueprint: drag-over glow, progres `%` + sisa waktu per file, queue independen, Retry & Cancel di tempat, validasi pra-upload, thumbnail bukti, & QA 5 keadaan HP/desktop |
@@ -176,6 +188,9 @@ Contoh prompt singkat:
 | 32 | `named-layout-patterns` | UI / Kosakata Layout | Sebut nama polanya, bukan "bikin keren": bento grid buat fitur, marquee buat logo/testimoni, sticky stacking cards buat langkah, lengkap dengan fallback mobile dan reduced-motion |
 | 33 | `card-design-variants` | UI / Kosakata Kartu | 15 desain kartu bernama (simple, outline, accent, stacked, floating, split, fold, ticket, dashed, offset, glass, gradient, inset, cut-corner, glow) dipilih sesuai tugas konten, satu varian ekspresif per layar |
 | 34 | `web-performance-diagnosis` | Performa / Diagnosis | Ukur waktu habis di mana (DNS, koneksi, TLS, byte pertama, transfer, rendering) beberapa kali di jaringan yang sama, lalu perbaiki fase terbesar dulu |
+| 35 | `animated-ui-templates` | Frontend / Mikro-Interaksi | 11 template HTML animasi siap reskin (minuman, upload drag-drop, travel, toggle siang-malam, onboarding ritsleting, rumah pintar, dashboard AI, komplikasi jam, bank, anggaran, OTP) dengan `prefers-reduced-motion` |
+| 36 | `local-ai-media-tools` | Media / AI Lokal | Katalog engine media AI lokal gratis (WanGP, Forma, NeonClipping, Reanimate, OpenMotion, Render Anything), pipeline motion video, library 3D/motion & utilitas pendamping lengkap dengan syarat GPU/VRAM jujur |
+| 37 | `game-builder-3d` | 3D / Game Browser | Prototipe game browser 3D, voxel, dan 9:16 menggunakan templat OpenGame (`nexu-io/opengame`, Apache-2.0), tools QA MCP, tes Chrome headless, dan trailer MP4 |
 
 ---
 
@@ -266,7 +281,28 @@ q-yay/
 │   │   └── SKILL.md
 │   ├── mira-video-transcript/
 │   │   └── SKILL.md
-│   └── social-media-distribution-postiz/
+│   ├── social-media-distribution-postiz/
+│   │   └── SKILL.md
+│   ├── design-system-governance/
+│   │   └── SKILL.md
+│   ├── ui-audit-master/
+│   │   └── SKILL.md
+│   ├── csr-vs-ssr/
+│   │   └── SKILL.md
+│   ├── ux-laws-practical/
+│   │   └── SKILL.md
+│   ├── named-layout-patterns/
+│   │   └── SKILL.md
+│   ├── card-design-variants/
+│   │   └── SKILL.md
+│   ├── web-performance-diagnosis/
+│   │   └── SKILL.md
+│   ├── animated-ui-templates/
+│   │   ├── SKILL.md
+│   │   └── templates/                # 11 template HTML mikro-interaksi animasi siap pakai
+│   ├── local-ai-media-tools/
+│   │   └── SKILL.md
+│   └── game-builder-3d/
 │       └── SKILL.md
 └── vendor-skills/                    # Git Submodule ke 24 repo upstream (scripts, references, data & assets)
 ```

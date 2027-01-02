@@ -6,13 +6,17 @@
   <title>Preset E - Orbital Ring Morph OTP (Better Auth Ready)</title>
   <style>
     :root {
-      --bg: #09090b;
-      --card: #18181b;
+      --bg: #07090e;
+      --card: #12151e;
       --ink: #fafafa;
       --muted: #a1a1aa;
+      --cyan: #38bdf8;
       --green: #30d158;
       --error: #ff453a;
-      --border: #27272a;
+      --border: rgba(255, 255, 255, 0.09);
+      --glow: rgba(56, 189, 248, 0.14);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
     * { box-sizing: border-box; }
     body {
@@ -20,96 +24,295 @@
       min-height: 100dvh;
       display: flex;
       padding: 24px 16px;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 50% 24%, rgba(56, 189, 248, 0.1), transparent 46%),
+        var(--bg);
       color: var(--ink);
-      font: 500 16px/1.45 system-ui, -apple-system, sans-serif;
+      font: 500 16px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: clip;
+      overflow-y: auto;
     }
+
     .card {
+      position: relative;
       margin: auto;
       width: 100%;
-      max-width: 420px;
-      padding: 32px 24px;
-      border-radius: 28px;
-      background: var(--card);
+      max-width: 430px;
+      padding: 28px 24px 28px;
+      border-radius: 30px;
+      background:
+        linear-gradient(165deg, rgba(255, 255, 255, 0.06), transparent 40%),
+        var(--card);
       border: 1px solid var(--border);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.09) inset,
+        0 32px 72px rgba(0, 0, 0, 0.58),
+        0 0 80px -24px var(--glow);
       text-align: center;
+      transition: border-color 320ms ease, box-shadow 360ms ease;
     }
-    h1 { margin: 0 0 6px; font-size: 22px; }
-    .sub { margin: 0 0 24px; font-size: 14px; color: var(--muted); }
+    .card.is-success {
+      --glow: rgba(48, 209, 88, 0.32);
+      border-color: rgba(48, 209, 88, 0.42);
+    }
+    .card.is-error {
+      --glow: rgba(255, 69, 58, 0.32);
+      border-color: rgba(255, 69, 58, 0.46);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    .card.is-success .pill {
+      color: var(--green);
+      background: rgba(48, 209, 88, 0.12);
+      border-color: rgba(48, 209, 88, 0.3);
+    }
+    .demo-chip {
+      min-height: 32px;
+      padding: 0 11px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #e4e4e7;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 150ms ease, transform 130ms var(--ease-spring);
+    }
+    .demo-chip:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-1px); }
+    .demo-chip:active { transform: scale(0.95); }
+    .demo-chip:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+    h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.025em; }
+    .sub { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+    .sub strong { color: var(--ink); }
+
+    /* Orbital stage with concentric guide rings */
     .stage {
       position: relative;
-      height: 150px;
+      height: 176px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
+    .orbit-guides {
+      position: absolute;
+      width: 176px;
+      height: 176px;
+      pointer-events: none;
+    }
+    .guide-ring {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.08);
+      stroke-width: 1;
+      stroke-dasharray: 4 6;
+      transform-origin: 88px 88px;
+      animation: slowSpin 28s linear infinite;
+    }
+    .guide-arc {
+      fill: none;
+      stroke: var(--green);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-dasharray: 95 260;
+      opacity: 0;
+      transform-origin: 88px 88px;
+      transition: opacity 240ms ease;
+    }
+    .card.is-orbiting .guide-arc {
+      opacity: 0.9;
+      animation: arcSpin 860ms linear infinite;
+    }
+    @keyframes slowSpin { to { transform: rotate(360deg); } }
+    @keyframes arcSpin { to { transform: rotate(360deg); } }
+
+    .stage.shake { animation: shake 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+    @keyframes shake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      20%, 60% { transform: translate3d(-8px, 0, 0); }
+      40%, 80% { transform: translate3d(8px, 0, 0); }
+    }
+
     .orbit-box {
       position: absolute;
       width: 48px;
-      height: 54px;
+      height: 56px;
       border-radius: 14px;
       border: 1.5px solid #3f3f46;
-      background: #09090b;
+      background: linear-gradient(180deg, #181c26 0%, #0b0e14 100%);
       color: var(--ink);
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 21px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
       text-align: center;
       outline: none;
-      transition: border-color 180ms ease, box-shadow 220ms ease, opacity 220ms ease;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: border-color 180ms ease, box-shadow 220ms ease, opacity 220ms ease, color 180ms ease;
     }
-    .orbit-box:focus { border-color: #38bdf8; }
-    .orbit-box.is-green { border-color: var(--green); box-shadow: 0 0 18px rgba(48, 209, 88, 0.45); color: var(--green); }
-    .orbit-box.is-error { border-color: var(--error); color: var(--error); }
+    .orbit-box:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2), 0 10px 22px rgba(0, 0, 0, 0.45);
+    }
+    .orbit-box.is-green {
+      border-color: var(--green);
+      box-shadow: 0 0 20px rgba(48, 209, 88, 0.55);
+      color: var(--green);
+    }
+    .orbit-box.is-error {
+      border-color: var(--error);
+      box-shadow: 0 0 16px rgba(255, 69, 58, 0.42);
+      color: var(--error);
+    }
+
+    .ripple {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      border-radius: 24px;
+      border: 2px solid var(--green);
+      opacity: 0;
+      transform: scale(0.7);
+      pointer-events: none;
+    }
+    .card.is-success .ripple {
+      animation: rippleWave 780ms var(--ease-out) forwards;
+    }
+    @keyframes rippleWave {
+      0% { transform: scale(0.7); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
     .check-tile {
       position: absolute;
-      width: 68px;
-      height: 68px;
-      border-radius: 20px;
+      width: 76px;
+      height: 76px;
+      border-radius: 24px;
       background: rgba(48, 209, 88, 0.16);
       border: 2px solid var(--green);
       color: var(--green);
       display: grid;
       place-items: center;
       opacity: 0;
-      transform: scale(0.5);
-      box-shadow: 0 0 28px rgba(48, 209, 88, 0.4);
-      transition: opacity 280ms ease, transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: scale(0.42);
+      box-shadow: 0 0 36px rgba(48, 209, 88, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: opacity 280ms ease, transform 420ms var(--ease-spring);
       pointer-events: none;
     }
     .check-tile.show { opacity: 1; transform: scale(1); }
-    .status { min-height: 22px; margin: 0 0 16px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .check-tile path {
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+    }
+    .check-tile.show path {
+      animation: drawCheck 420ms 120ms var(--ease-out) forwards;
+    }
+    @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+
+    .status {
+      min-height: 22px;
+      margin: 0 0 18px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
     .status.err { color: var(--error); }
     .status.ok { color: var(--green); }
+
     .continue-btn {
       width: 100%;
-      min-height: 48px;
+      min-height: 50px;
       border: 0;
       border-radius: 14px;
-      background: var(--green);
+      background: linear-gradient(135deg, #34d399 0%, #16a34a 120%);
       color: #052e16;
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 12px 28px -10px rgba(48, 209, 88, 0.52);
+      transition: transform 150ms var(--ease-spring);
+    }
+    .continue-btn:hover { transform: translateY(-1.5px); }
+    .continue-btn:active { transform: scale(0.98); }
+    .continue-btn.show {
+      display: block;
+      animation: popUp 360ms var(--ease-spring);
+    }
+    @keyframes popUp {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .replay-btn {
+      margin-top: 10px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
       display: none;
     }
-    .continue-btn.show { display: block; }
+    .replay-btn:hover { color: var(--ink); }
+    .replay-btn.show { display: inline-block; }
+
+    @media (prefers-reduced-motion: reduce) {
+      :root:not([data-force-motion="true"]) *, :root:not([data-force-motion="true"]) *::before, :root:not([data-force-motion="true"]) *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      :root:not([data-force-motion="true"]) .guide-ring, :root:not([data-force-motion="true"]) .guide-arc, :root:not([data-force-motion="true"]) .ripple { animation: none !important; }
+      .rm-preview-pill { display: inline-flex; }
+    }
+    .rm-preview-pill { display: none; position: fixed; right: 14px; bottom: 14px; z-index: 9999; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2); background: rgba(15,23,42,0.92); color: #fff; font: 700 12px/1 system-ui, sans-serif; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
+    .rm-preview-pill[aria-pressed="true"] { background: #047857; border-color: #34d399; }
   </style>
 </head>
 <body>
-  <main class="card">
+  <main class="card" id="card">
+    <div class="top-bar">
+      <span class="pill" id="pill">2FA Security</span>
+      <button type="button" class="demo-chip" id="fillDemoBtn">Fill demo: 123456</button>
+    </div>
+
     <h1>Enter Passcode</h1>
     <p class="sub">Paste or type your 6-digit code. Demo: <strong>123456</strong></p>
 
     <div class="stage" id="stage" role="group" aria-label="6-digit orbital OTP">
+      <svg class="orbit-guides" viewBox="0 0 176 176" aria-hidden="true">
+        <circle class="guide-ring" cx="88" cy="88" r="58" />
+        <circle class="guide-ring" cx="88" cy="88" r="78" style="animation-direction: reverse; animation-duration: 38s;" />
+        <circle class="guide-arc" cx="88" cy="88" r="58" />
+      </svg>
+      <span class="ripple" aria-hidden="true"></span>
+
       <input class="orbit-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" />
       <input class="orbit-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" />
       <input class="orbit-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" />
       <input class="orbit-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" />
       <input class="orbit-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" />
       <input class="orbit-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" />
+
       <div class="check-tile" id="checkTile" aria-hidden="true">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="m5 13 4 4L19 7"/>
         </svg>
       </div>
@@ -117,6 +320,7 @@
 
     <p class="status" id="status" role="status" aria-live="polite"></p>
     <button type="button" class="continue-btn" id="continueBtn">Continue</button>
+    <button type="button" class="replay-btn" id="replayBtn">Replay animation</button>
   </main>
 
   <script>
@@ -124,67 +328,114 @@
     // authClient.emailOtp.verifyEmail() (email verify), or authClient.twoFactor.verifyOtp() (2FA).
     const betterAuthAdapter = {
       async verifyOtp(code) {
-        await new Promise((r) => setTimeout(r, 200));
+        await new Promise((r) => setTimeout(r, 260));
         if (code === "123456") return { ok: true };
         return { ok: false, message: "Invalid code. Please try again." };
       }
     };
 
+    const card = document.getElementById("card");
+    const pill = document.getElementById("pill");
     const stage = document.getElementById("stage");
     const boxes = [...document.querySelectorAll(".orbit-box")];
     const checkTile = document.getElementById("checkTile");
     const statusEl = document.getElementById("status");
     const continueBtn = document.getElementById("continueBtn");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const replayBtn = document.getElementById("replayBtn");
+    const prefersReduced = () => !document.documentElement.dataset.forceMotion && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const rmBtn = document.createElement("button");
+    rmBtn.type = "button"; rmBtn.className = "rm-preview-pill"; rmBtn.setAttribute("aria-pressed", "false"); rmBtn.textContent = "Play Motion Preview";
+    document.body.appendChild(rmBtn);
+    rmBtn.addEventListener("click", () => {
+      const on = document.documentElement.dataset.forceMotion === "true";
+      if (on) { delete document.documentElement.dataset.forceMotion; rmBtn.setAttribute("aria-pressed", "false"); rmBtn.textContent = "Play Motion Preview"; }
+      else { document.documentElement.dataset.forceMotion = "true"; rmBtn.setAttribute("aria-pressed", "true"); rmBtn.textContent = "Motion Preview: ON"; }
+      window.dispatchEvent(new CustomEvent("qyay-motion-change"));
+    });
     let isBusy = false;
     let isVerified = false;
 
     function layoutRow() {
-      const avail = stage.clientWidth || 295;
-      const boxW = avail < 320 ? 42 : 48;
-      const gap = Math.min(56, Math.floor((avail - boxW) / Math.max(boxes.length - 1, 1)));
+      const avail = stage.clientWidth || 300;
+      const boxW = avail < 330 ? 42 : 48;
+      const gap = Math.min(58, Math.floor((avail - boxW) / Math.max(boxes.length - 1, 1)));
       const startX = -((boxes.length - 1) * gap) / 2;
       boxes.forEach((box, i) => {
         box.style.width = `${boxW}px`;
-        box.style.transform = `translate3d(${startX + i * gap}px, 0, 0)`;
+        box.style.transform = `translate3d(${startX + i * gap}px, 0, 0) scale(1)`;
         box.style.opacity = "1";
       });
     }
 
     window.addEventListener("resize", () => {
-      if (!isVerified) layoutRow();
+      if (!isVerified && !isBusy) layoutRow();
     });
 
     function runOrbitalSuccess() {
-      boxes.forEach((b) => b.classList.add("is-green"));
-      if (reduced) {
+      boxes.forEach((b) => {
+        b.value = "•"; // mask verified OTP instead of echoing it back
+        b.classList.add("is-green");
+      });
+
+      if (prefersReduced()) {
         boxes.forEach((b) => (b.style.opacity = "0"));
+        card.classList.add("is-success");
+        pill.textContent = "Verified";
         checkTile.classList.add("show");
         continueBtn.classList.add("show");
+        replayBtn.classList.add("show");
         return;
       }
+
+      card.classList.add("is-orbiting");
       const start = performance.now();
-      const duration = 900;
+      const duration = 980;
       function frame(now) {
         const t = Math.min((now - start) / duration, 1);
-        const radius = t < 0.7 ? 54 : 54 * (1 - (t - 0.7) / 0.3);
-        const spin = t * Math.PI * 2.2;
+        const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const radius = t < 0.68
+          ? Math.sin(Math.min(1, t / 0.25) * Math.PI * 0.5) * 58
+          : 58 * (1 - (t - 0.68) / 0.32);
+        const spin = ease * Math.PI * 2.5;
         boxes.forEach((box, i) => {
           const angle = (i / boxes.length) * Math.PI * 2 + spin;
           const x = Math.cos(angle) * radius;
           const y = Math.sin(angle) * radius;
-          const scale = t < 0.7 ? 0.86 : 0.86 * (1 - (t - 0.7) / 0.3);
-          box.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${Math.max(scale, 0.05)})`;
-          if (t > 0.82) box.style.opacity = "0";
+          const scale = t < 0.68 ? 0.88 : 0.88 * (1 - (t - 0.68) / 0.32);
+          box.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${Math.max(scale, 0.05).toFixed(3)})`;
+          if (t > 0.8) box.style.opacity = String(Math.max(0, 1 - (t - 0.8) / 0.2));
         });
         if (t < 1) {
           requestAnimationFrame(frame);
         } else {
+          card.classList.remove("is-orbiting");
+          card.classList.add("is-success");
+          pill.textContent = "Verified";
           checkTile.classList.add("show");
           continueBtn.classList.add("show");
+          replayBtn.classList.add("show");
         }
       }
       requestAnimationFrame(frame);
+    }
+
+    function resetAll() {
+      isBusy = false;
+      isVerified = false;
+      card.classList.remove("is-success", "is-error", "is-orbiting");
+      pill.textContent = "2FA Security";
+      checkTile.classList.remove("show");
+      continueBtn.classList.remove("show");
+      replayBtn.classList.remove("show");
+      statusEl.className = "status";
+      statusEl.textContent = "";
+      boxes.forEach((b) => {
+        b.value = "";
+        b.disabled = false;
+        b.classList.remove("is-green", "is-error");
+      });
+      layoutRow();
+      boxes[0].focus();
     }
 
     async function verifyIfFull() {
@@ -200,17 +451,22 @@
         if (res.ok) {
           isVerified = true;
           statusEl.className = "status ok";
-          statusEl.textContent = "Code verified.";
+          statusEl.textContent = "Code verified. You're all set.";
           runOrbitalSuccess();
         } else {
+          card.classList.add("is-error");
           statusEl.className = "status err";
           statusEl.textContent = res.message;
           boxes.forEach((b) => b.classList.add("is-error"));
+          stage.classList.remove("shake");
+          void stage.offsetWidth;
+          stage.classList.add("shake");
           setTimeout(() => {
+            card.classList.remove("is-error");
             boxes.forEach((b) => { b.value = ""; b.disabled = false; b.classList.remove("is-error"); });
             isBusy = false;
             boxes[0].focus();
-          }, 420);
+          }, 500);
         }
       } catch (_) {
         boxes.forEach((b) => (b.disabled = false));
@@ -243,6 +499,21 @@
         verifyIfFull();
       });
     });
+
+    document.getElementById("fillDemoBtn").addEventListener("click", () => {
+      if (isBusy) return;
+      resetAll();
+      const step = prefersReduced() ? 0 : 65;
+      "123456".split("").forEach((d, i) => {
+        setTimeout(() => {
+          boxes[i].value = d;
+          boxes[Math.min(i + 1, 5)].focus();
+          if (i === 5) verifyIfFull();
+        }, i * step);
+      });
+    });
+
+    replayBtn.addEventListener("click", resetAll);
 
     layoutRow();
     boxes[0].focus();
